@@ -653,7 +653,30 @@ function deleteAbfrage(): void {
   isDeleteDialogAbfrageOpen.value = true;
 }
 
-function statusUebergang(transition: TransitionDto): void {
+async function statusUebergang(transition: TransitionDto): Promise<void> {
+  // Wenn Formular ungespeichert ist, sofort abbrechen (wie bisher in startStatusUebergang)
+  if (isFormDirty.value) {
+    toast.error("Bitte speichern vor einem Statusübergang");
+    return;
+  }
+
+  // Zuerst Formular-Validierung (Vuetify etc.)
+  const validationResult = await form.value?.validate();
+  if (!validationResult?.valid) {
+    // Falls Fehler existieren: direkte Fehlermeldung statt Dialog öffnen
+    toast.error("Es gibt noch Validierungsfehler");
+    return;
+  }
+
+  // Fachliche vollständige Prüfung vor dem Statusübergang
+  const validationMessage: string | null = findFaultInAbfrageForSave(abfrage.value);
+  if (!_.isNil(validationMessage)) {
+    // Zeige ausführliche fachliche Fehlermeldung (bleibt konsistent mit Start-Workflow)
+    toast.error(validationMessage, { timeout: false });
+    return;
+  }
+
+  // Wenn alles validiert ist: Dialog vorbereiten und öffnen
   currentTransition = transition;
   anmerkungMaxLength.value = 0;
   dialogTextStatus.value = transition.dialogText as string;
