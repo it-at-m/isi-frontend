@@ -2881,6 +2881,8 @@
             "type": "string",
             "enum": ["UNSPECIFIED", "BESTAND", "UNGESICHERTE_PLANUNG", "GESICHERTE_PLANUNG", "PLANUNG_ZURUECKGEZOGEN"]
           },
+          "flaecheGesamtgrundstueck": { "type": "number" },
+          "flaecheTeilgrundstueck": { "type": "number" },
           "idKibigWeb": { "type": "string" },
           "anlassPlanung": {
             "type": "string",
