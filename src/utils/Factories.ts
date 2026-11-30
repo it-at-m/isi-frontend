@@ -653,6 +653,8 @@ export function createInfrastruktureinrichtungDto(): InfrastruktureinrichtungDto
     nameEinrichtung: "",
     fertigstellungsjahr: Number.NaN,
     status: InfrastruktureinrichtungDtoStatusEnum.Unspecified,
+    flaecheGesamtgrundstueck: undefined,
+    flaecheTeilgrundstueck: undefined,
     anlassPlanung: InfrastruktureinrichtungDtoAnlassPlanungEnum.Unspecified,
   };
 }
@@ -761,6 +763,8 @@ export function createHausFuerKinderDto(): HausFuerKinderDto {
     fertigstellungsjahr: Number.NaN,
     status: InfrastruktureinrichtungDtoStatusEnum.Unspecified,
     einrichtungstraeger: HausFuerKinderDtoEinrichtungstraegerEnum.Unspecified,
+    flaecheGesamtgrundstueck: undefined,
+    flaecheTeilgrundstueck: undefined,
     anzahlKinderkrippePlaetze: Number.NaN,
     anzahlKindergartenPlaetze: Number.NaN,
     anzahlHortPlaetze: Number.NaN,
@@ -792,6 +796,8 @@ export function createGsNachmittagBetreuungDto(): GsNachmittagBetreuungDto {
     fertigstellungsjahr: Number.NaN,
     status: InfrastruktureinrichtungDtoStatusEnum.Unspecified,
     einrichtungstraeger: GsNachmittagBetreuungDtoEinrichtungstraegerEnum.Unspecified,
+    flaecheGesamtgrundstueck: undefined,
+    flaecheTeilgrundstueck: undefined,
     artGsNachmittagBetreuung: undefined,
     anzahlHortGruppen: Number.NaN,
     anzahlHortPlaetze: Number.NaN,
@@ -816,6 +822,8 @@ export function createGrundschuleDto(): GrundschuleDto {
     nameEinrichtung: "",
     fertigstellungsjahr: Number.NaN,
     status: InfrastruktureinrichtungDtoStatusEnum.Unspecified,
+    flaecheGesamtgrundstueck: undefined,
+    flaecheTeilgrundstueck: undefined,
     anlassPlanung: InfrastruktureinrichtungDtoAnlassPlanungEnum.Unspecified,
     schule: createSchuleDto(),
   };
@@ -838,6 +846,8 @@ export function createMittelschuleDto(): MittelschuleDto {
     nameEinrichtung: "",
     fertigstellungsjahr: Number.NaN,
     status: InfrastruktureinrichtungDtoStatusEnum.Unspecified,
+    flaecheGesamtgrundstueck: undefined,
+    flaecheTeilgrundstueck: undefined,
     anlassPlanung: InfrastruktureinrichtungDtoAnlassPlanungEnum.Unspecified,
     schule: createSchuleDto(),
   };
