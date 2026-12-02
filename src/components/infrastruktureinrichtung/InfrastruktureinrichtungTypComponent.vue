@@ -98,7 +98,7 @@ const props = withDefaults(defineProps<Props>(), { isEditable: false });
 const infrastruktureinrichtungTyp = defineModel<string>({ required: true });
 const lfdNrInfrastruktureinrichtung = computed(() => props.lfdNr);
 const isNewInfrastruktureinrichtung = computed(() => props.mode === DisplayMode.NEU);
-const { isRoleAdmin, isRoleAdminOrBedarfsmeldungSozialplanung } = useSecurity();
+const { isRoleAdmin, isRoleAdminOrBedarfsmeldungSozialplanung, isRoleAdminOrBedarfsmeldungKita } = useSecurity();
 const infrastruktureinrichtungArt = ref<string>("UNSPECIFIED");
 const artToTypKeys: Record<string, string[]> = {
   KINDERTAGESBETREUUNG: ["UNSPECIFIED", "HAUS_FUER_KINDER", "KINDERKRIPPE", "KINDERGARTEN"],
@@ -160,11 +160,21 @@ function infrastruktureinrichtungTypByPermission(): LookupEntryDto[] {
         infrastruktureinrichtungTyp.key === InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Unspecified,
     );
   }
+  if (isRoleAdminOrBedarfsmeldungKita.value) {
+    return lookupStore.infrastruktureinrichtungTyp.filter(
+      (infrastruktureinrichtungTyp) =>
+        infrastruktureinrichtungTyp.key === InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe ||
+        infrastruktureinrichtungTyp.key === InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten ||
+        infrastruktureinrichtungTyp.key === InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Unspecified,
+    );
+  }
   // Alle anderen sehen alle ohne Nachbarschaftstreff
   return lookupStore.infrastruktureinrichtungTyp.filter(
     (infrastruktureinrichtungTyp) =>
       infrastruktureinrichtungTyp.key !==
-      InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Nachbarschaftstreff,
+        InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Nachbarschaftstreff &&
+      infrastruktureinrichtungTyp.key !== InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe &&
+      infrastruktureinrichtungTyp.key !== InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten,
   );
 }
 
