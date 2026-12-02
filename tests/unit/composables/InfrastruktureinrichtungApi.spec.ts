@@ -112,6 +112,53 @@ beforeEach(async () => {
   useInfrastruktureinrichtungApi = mod.useInfrastruktureinrichtungApi;
 });
 
+// Tests senden Mengen der Verortung als Listen
+
+describe("useInfrastruktureinrichtungApi - Serialisierung der Verortung", () => {
+  function createKindergarten() {
+    return {
+      infrastruktureinrichtungTyp: "KINDERGARTEN",
+      nameEinrichtung: "Test",
+      anzahlKindergartenPlaetze: 10,
+      anzahlKindergartenGruppen: 1,
+      verortung: {
+        stadtbezirke: new Set([{ nummer: "08", name: "Schwanthalerhöhe" }]),
+        bezirksteile: new Set(),
+        viertel: new Set(),
+        gemarkungen: new Set(),
+        kitaplanungsbereiche: new Set(),
+        grundschulsprengel: new Set(),
+        mittelschulsprengel: new Set(),
+        point: { type: "Point", coordinates: [11.549078, 48.127491] },
+      },
+    };
+  }
+
+  function sentVerortung(rawMethod: any) {
+    return rawMethod.mock.calls[0][0].updateInfrastruktureinrichtungRequest.verortung;
+  }
+
+  it("createInfrastruktureinrichtung sendet die Mengen der Verortung als Listen", async () => {
+    mockMethods.createInfrastruktureinrichtungRaw.mockResolvedValue(makeRawResponse({}));
+
+    await useInfrastruktureinrichtungApi().createInfrastruktureinrichtung(createKindergarten());
+
+    const verortung = sentVerortung(mockMethods.createInfrastruktureinrichtungRaw);
+    expect(verortung.stadtbezirke).toEqual([{ nummer: "08", name: "Schwanthalerhöhe" }]);
+    expect(verortung.grundschulsprengel).toEqual([]);
+    expect(verortung.mittelschulsprengel).toEqual([]);
+  });
+
+  it("updateInfrastruktureinrichtung sendet die Mengen der Verortung als Listen", async () => {
+    mockMethods.updateInfrastruktureinrichtungRaw.mockResolvedValue(makeRawResponse({}));
+    await useInfrastruktureinrichtungApi().updateInfrastruktureinrichtung(createKindergarten());
+
+    const verortung = sentVerortung(mockMethods.updateInfrastruktureinrichtungRaw);
+    expect(Array.isArray(verortung.stadtbezirke)).toBe(true);
+    expect(Array.isArray(verortung.gemarkungen)).toBe(true);
+  });
+});
+
 // --- Tests ---
 describe("useInfrastruktureinrichtungApi", () => {
   it("getInfrastruktureinrichtungById - sollte die API aufrufen und das gemappte DTO zurückgeben", async () => {

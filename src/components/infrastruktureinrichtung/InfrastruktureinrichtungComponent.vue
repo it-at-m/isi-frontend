@@ -147,12 +147,6 @@
           />
         </v-col>
         <v-col
-          v-if="nameTraegerVisible"
-          cols="12"
-          md="6"
-        >
-        </v-col>
-        <v-col
           cols="12"
           md="12"
         >
@@ -212,7 +206,7 @@ watch(
 
 const isEinrichtungstraegerRequired = computed(() => false);
 const einrichtungstraegerList = computed(() =>
-  isKinderkrippeOrKindergarten
+  isKinderkrippeOrKindergarten.value
     ? lookupStore.einrichtungstraegerKinderkrippeKindergarten
     : lookupStore.einrichtungstraeger,
 );

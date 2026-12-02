@@ -78,7 +78,7 @@ export function useInfrastruktureinrichtungApi() {
   ): Promise<InfrastruktureinrichtungDto> {
     // create
     const requestObject: CreateInfrastruktureinrichtungBedarfsmeldungKitaRequest = {
-      updateInfrastruktureinrichtungRequest: dto as unknown as UpdateInfrastruktureinrichtungRequest,
+      updateInfrastruktureinrichtungRequest: toBackendJson(dto) as unknown as UpdateInfrastruktureinrichtungRequest,
     };
     try {
       const response = await infrastruktureinrichtungApi.createInfrastruktureinrichtungBedarfsmeldungKitaRaw(
@@ -138,7 +138,7 @@ export function useInfrastruktureinrichtungApi() {
   ): Promise<InfrastruktureinrichtungDto> {
     // update
     const requestObject: UpdateInfrastruktureinrichtungBedarfsmeldungKitaRequest = {
-      updateInfrastruktureinrichtungRequest: dto as unknown as UpdateInfrastruktureinrichtungRequest,
+      updateInfrastruktureinrichtungRequest: toBackendJson(dto) as unknown as UpdateInfrastruktureinrichtungRequest,
     };
     try {
       const response = await infrastruktureinrichtungApi.updateInfrastruktureinrichtungBedarfsmeldungKitaRaw(
