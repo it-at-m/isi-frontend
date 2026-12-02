@@ -41,10 +41,10 @@ vi.mock("@/composables/requests/ErrorHandler", () => {
   };
 });
 
-// Serialisierungsfunktion mocken
-vi.mock("@/utils/SerializationUtils", () => ({
-  toBackendJson: (dto: any) => dto,
-}));
+vi.mock("@/utils/SerializationUtils", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/utils/SerializationUtils")>();
+  return { toBackendJson: vi.fn(actual.toBackendJson) };
+});
 
 // Backend-Client und Mapper mocken.
 // Das interne Methodenobjekt wird bereitgestellt, damit die Tests es steuern können.
@@ -110,6 +110,115 @@ beforeEach(async () => {
   // Das Composable importieren, nachdem die Mocks eingerichtet wurden
   const mod = await import("@/composables/requests/InfrastruktureinrichtungApi");
   useInfrastruktureinrichtungApi = mod.useInfrastruktureinrichtungApi;
+});
+
+// Tests senden Mengen der Verortung als Listen
+
+describe("useInfrastruktureinrichtungApi - Serialisierung der Verortung", () => {
+  function createKindergarten() {
+    return {
+      infrastruktureinrichtungTyp: "KINDERGARTEN",
+      nameEinrichtung: "Test",
+      anzahlKindergartenPlaetze: 10,
+      anzahlKindergartenGruppen: 1,
+      verortung: {
+        stadtbezirke: new Set([{ nummer: "08", name: "Schwanthalerhöhe" }]),
+        bezirksteile: new Set(),
+        viertel: new Set(),
+        gemarkungen: new Set(),
+        kitaplanungsbereiche: new Set(),
+        grundschulsprengel: new Set(),
+        mittelschulsprengel: new Set(),
+        point: { type: "Point", coordinates: [11.549078, 48.127491] },
+      },
+    };
+  }
+
+  function createNachbarschaftstreff() {
+    return {
+      infrastruktureinrichtungTyp: "NACHBARSCHAFTSTREFF",
+      nameEinrichtung: "Nachbarschaftstreff",
+      sobonRelevant: true,
+      verortung: {
+        stadtbezirke: new Set([{ nummer: "08", name: "Schwanthalerhöhe" }]),
+        bezirksteile: new Set(),
+        viertel: new Set(),
+        gemarkungen: new Set(),
+        kitaplanungsbereiche: new Set(),
+        grundschulsprengel: new Set(),
+        mittelschulsprengel: new Set(),
+        point: { type: "Point", coordinates: [11.549078, 48.127491] },
+      },
+    };
+  }
+
+  function sentVerortung(rawMethod: any) {
+    return rawMethod.mock.calls[0][0].updateInfrastruktureinrichtungRequest.verortung;
+  }
+
+  it("createInfrastruktureinrichtung sendet die Mengen der Verortung als Listen", async () => {
+    mockMethods.createInfrastruktureinrichtungRaw.mockResolvedValue(makeRawResponse({}));
+
+    await useInfrastruktureinrichtungApi().createInfrastruktureinrichtung(createKindergarten());
+
+    const verortung = sentVerortung(mockMethods.createInfrastruktureinrichtungRaw);
+    expect(verortung.stadtbezirke).toEqual([{ nummer: "08", name: "Schwanthalerhöhe" }]);
+    expect(verortung.grundschulsprengel).toEqual([]);
+    expect(verortung.mittelschulsprengel).toEqual([]);
+  });
+
+  it("createInfrastruktureinrichtungBedarfsmeldungKita sendet die Mengen der Verortung als Listen", async () => {
+    mockMethods.createInfrastruktureinrichtungBedarfsmeldungKitaRaw.mockResolvedValue(makeRawResponse({}));
+
+    await useInfrastruktureinrichtungApi().createInfrastruktureinrichtungBedarfsmeldungKita(createKindergarten());
+
+    const verortung = sentVerortung(mockMethods.createInfrastruktureinrichtungBedarfsmeldungKitaRaw);
+    expect(verortung.stadtbezirke).toEqual([{ nummer: "08", name: "Schwanthalerhöhe" }]);
+    expect(verortung.grundschulsprengel).toEqual([]);
+    expect(verortung.mittelschulsprengel).toEqual([]);
+  });
+
+  it("createInfrastruktureinrichtungBedarfsmeldungSozialplanung sendet die Mengen der Verortung als Listen", async () => {
+    mockMethods.createInfrastruktureinrichtungBedarfsmeldungSozialplanungRaw.mockResolvedValue(makeRawResponse({}));
+
+    await useInfrastruktureinrichtungApi().createInfrastruktureinrichtungBedarfsmeldungSozialplanung(
+      createNachbarschaftstreff(),
+    );
+
+    const verortung = sentVerortung(mockMethods.createInfrastruktureinrichtungBedarfsmeldungSozialplanungRaw);
+    expect(verortung.stadtbezirke).toEqual([{ nummer: "08", name: "Schwanthalerhöhe" }]);
+    expect(verortung.grundschulsprengel).toEqual([]);
+    expect(verortung.mittelschulsprengel).toEqual([]);
+  });
+
+  it("updateInfrastruktureinrichtung sendet die Mengen der Verortung als Listen", async () => {
+    mockMethods.updateInfrastruktureinrichtungRaw.mockResolvedValue(makeRawResponse({}));
+    await useInfrastruktureinrichtungApi().updateInfrastruktureinrichtung(createKindergarten());
+
+    const verortung = sentVerortung(mockMethods.updateInfrastruktureinrichtungRaw);
+    expect(Array.isArray(verortung.stadtbezirke)).toBe(true);
+    expect(Array.isArray(verortung.gemarkungen)).toBe(true);
+  });
+
+  it("updateInfrastruktureinrichtungBedarfsmeldungKita sendet die Mengen der Verortung als Listen", async () => {
+    mockMethods.updateInfrastruktureinrichtungBedarfsmeldungKitaRaw.mockResolvedValue(makeRawResponse({}));
+    await useInfrastruktureinrichtungApi().updateInfrastruktureinrichtungBedarfsmeldungKita(createKindergarten());
+
+    const verortung = sentVerortung(mockMethods.updateInfrastruktureinrichtungBedarfsmeldungKitaRaw);
+    expect(Array.isArray(verortung.stadtbezirke)).toBe(true);
+    expect(Array.isArray(verortung.gemarkungen)).toBe(true);
+  });
+
+  it("updateInfrastruktureinrichtungBedarfsmeldungSozialplanung sendet die Mengen der Verortung als Listen", async () => {
+    mockMethods.updateInfrastruktureinrichtungBedarfsmeldungSozialplanungRaw.mockResolvedValue(makeRawResponse({}));
+    await useInfrastruktureinrichtungApi().updateInfrastruktureinrichtungBedarfsmeldungSozialplanung(
+      createNachbarschaftstreff(),
+    );
+
+    const verortung = sentVerortung(mockMethods.updateInfrastruktureinrichtungBedarfsmeldungSozialplanungRaw);
+    expect(Array.isArray(verortung.stadtbezirke)).toBe(true);
+    expect(Array.isArray(verortung.gemarkungen)).toBe(true);
+  });
 });
 
 // --- Tests ---
