@@ -485,6 +485,7 @@ async function saveInfrastruktureinrichtung(): Promise<void> {
           switch (infrastruktureinrichtung.value.infrastruktureinrichtungTyp) {
             case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe:
             case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten:
+            case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder:
               savedInfrastruktureinrichtung = await createInfrastruktureinrichtungBedarfsmeldungKita(
                 infrastruktureinrichtung.value,
               );
@@ -504,6 +505,7 @@ async function saveInfrastruktureinrichtung(): Promise<void> {
           switch (infrastruktureinrichtung.value.infrastruktureinrichtungTyp) {
             case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe:
             case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten:
+            case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder:
               savedInfrastruktureinrichtung = await updateInfrastruktureinrichtungBedarfsmeldungKita(
                 infrastruktureinrichtung.value,
               );
@@ -533,6 +535,7 @@ async function deleteInfrastruktureinrichtung(): Promise<void> {
     switch (infrastruktureinrichtung.value.infrastruktureinrichtungTyp) {
       case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe:
       case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten:
+      case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder:
         await deleteInfrastruktureinrichtungBedarfsmeldungKitaById(infrastruktureinrichtungId);
         break;
       case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Nachbarschaftstreff:

@@ -467,53 +467,18 @@ export function findFaultInBauvorhaben(bauvorhaben: BauvorhabenDto): string | nu
 export function findFaultInKinderkrippeForSave(kinderkrippe: KinderkrippeDto): string | null {
   let validationMessage: string | null;
   validationMessage = findFaultInInfrastruktureinrichtung(kinderkrippe);
-  if (_.isNil(validationMessage)) {
-    validationMessage = findFaultForWohnungsnahePlaetze(
-      "Kinderkrippenplätze",
-      kinderkrippe.anzahlKinderkrippePlaetze,
-      kinderkrippe.wohnungsnaheKinderkrippePlaetze,
-    );
-  }
   return validationMessage;
 }
 
 export function findFaultInKindergartenForSave(kindergarten: KindergartenDto): string | null {
   let validationMessage: string | null;
   validationMessage = findFaultInInfrastruktureinrichtung(kindergarten);
-  if (_.isNil(validationMessage)) {
-    validationMessage = findFaultForWohnungsnahePlaetze(
-      "Kindergartenplätze",
-      kindergarten.anzahlKindergartenPlaetze,
-      kindergarten.wohnungsnaheKindergartenPlaetze,
-    );
-  }
   return validationMessage;
 }
 
 export function findFaultInHausFuerKinderForSave(hausFuerKinder: HausFuerKinderDto): string | null {
   let validationMessage: string | null;
   validationMessage = findFaultInInfrastruktureinrichtung(hausFuerKinder);
-  if (_.isNil(validationMessage)) {
-    validationMessage = findFaultForWohnungsnahePlaetze(
-      "Kinderkrippenplätze",
-      hausFuerKinder.anzahlKinderkrippePlaetze,
-      hausFuerKinder.wohnungsnaheKinderkrippePlaetze,
-    );
-  }
-  if (_.isNil(validationMessage)) {
-    validationMessage = findFaultForWohnungsnahePlaetze(
-      "Kindergartenplätze",
-      hausFuerKinder.anzahlKindergartenPlaetze,
-      hausFuerKinder.wohnungsnaheKindergartenPlaetze,
-    );
-  }
-  if (_.isNil(validationMessage)) {
-    validationMessage = findFaultForWohnungsnahePlaetze(
-      "Hortplätze",
-      hausFuerKinder.anzahlHortPlaetze,
-      hausFuerKinder.wohnungsnaheHortPlaetze,
-    );
-  }
   return validationMessage;
 }
 
