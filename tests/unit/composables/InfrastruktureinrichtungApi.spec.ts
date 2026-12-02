@@ -41,10 +41,10 @@ vi.mock("@/composables/requests/ErrorHandler", () => {
   };
 });
 
-// Serialisierungsfunktion mocken
-vi.mock("@/utils/SerializationUtils", () => ({
-  toBackendJson: (dto: any) => dto,
-}));
+vi.mock("@/utils/SerializationUtils", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/utils/SerializationUtils")>();
+  return { toBackendJson: vi.fn(actual.toBackendJson) };
+});
 
 // Backend-Client und Mapper mocken.
 // Das interne Methodenobjekt wird bereitgestellt, damit die Tests es steuern können.
