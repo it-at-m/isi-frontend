@@ -114,6 +114,14 @@ export interface InfrastruktureinrichtungDto {
     /**
      * 
      */
+    flaecheGesamtgrundstueck?: number;
+    /**
+     * 
+     */
+    flaecheTeilgrundstueck?: number;
+    /**
+     * 
+     */
     idKibigWeb?: string;
     /**
      * 
@@ -223,6 +231,8 @@ export function InfrastruktureinrichtungDtoFromJSONTyped(json: any, ignoreDiscri
         'nameEinrichtung': json['nameEinrichtung'],
         'fertigstellungsjahr': json['fertigstellungsjahr'] == null ? undefined : json['fertigstellungsjahr'],
         'status': json['status'],
+        'flaecheGesamtgrundstueck': json['flaecheGesamtgrundstueck'] == null ? undefined : json['flaecheGesamtgrundstueck'],
+        'flaecheTeilgrundstueck': json['flaecheTeilgrundstueck'] == null ? undefined : json['flaecheTeilgrundstueck'],
         'idKibigWeb': json['idKibigWeb'] == null ? undefined : json['idKibigWeb'],
         'anlassPlanung': json['anlassPlanung'],
     };
@@ -274,6 +284,8 @@ export function InfrastruktureinrichtungDtoToJSONTyped(value?: Infrastruktureinr
         'nameEinrichtung': value['nameEinrichtung'],
         'fertigstellungsjahr': value['fertigstellungsjahr'],
         'status': value['status'],
+        'flaecheGesamtgrundstueck': value['flaecheGesamtgrundstueck'],
+        'flaecheTeilgrundstueck': value['flaecheTeilgrundstueck'],
         'idKibigWeb': value['idKibigWeb'],
         'anlassPlanung': value['anlassPlanung'],
     };

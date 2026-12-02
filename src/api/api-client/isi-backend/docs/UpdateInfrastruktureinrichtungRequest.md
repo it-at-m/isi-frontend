@@ -20,6 +20,8 @@ Name | Type
 `nameEinrichtung` | string
 `fertigstellungsjahr` | number
 `status` | string
+`flaecheGesamtgrundstueck` | number
+`flaecheTeilgrundstueck` | number
 `idKibigWeb` | string
 `anlassPlanung` | string
 `schule` | [SchuleDto](SchuleDto.md)
@@ -85,6 +87,8 @@ const example = {
   "nameEinrichtung": null,
   "fertigstellungsjahr": null,
   "status": null,
+  "flaecheGesamtgrundstueck": null,
+  "flaecheTeilgrundstueck": null,
   "idKibigWeb": null,
   "anlassPlanung": null,
   "schule": null,

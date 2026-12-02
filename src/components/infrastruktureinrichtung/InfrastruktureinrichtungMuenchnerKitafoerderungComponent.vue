@@ -9,13 +9,14 @@
     label="Münchner Kitaförderung"
     Kitaförderung
     hide-details
+    @update:model-value="formChanged"
   />
 </template>
 
 <script setup lang="ts">
-import HausFuerKinderModel from "@/types/model/infrastruktureinrichtung/HausFuerKinderModel";
 import KinderkrippeModel from "@/types/model/infrastruktureinrichtung/KinderkrippeModel";
 import KindergartenModel from "@/types/model/infrastruktureinrichtung/KindergartenModel";
+import { useSaveLeave } from "@/composables/SaveLeave";
 
 interface Props {
   isEditable?: boolean;
@@ -25,7 +26,8 @@ withDefaults(defineProps<Props>(), {
   isEditable: false,
 });
 
-const infrastruktureinrichtung = defineModel<KinderkrippeModel | KindergartenModel | HausFuerKinderModel>({
+const { formChanged } = useSaveLeave();
+const infrastruktureinrichtung = defineModel<KinderkrippeModel | KindergartenModel>({
   required: true,
 });
 </script>
