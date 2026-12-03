@@ -303,20 +303,20 @@ export interface StartseitenRollen {
 /**
  * Ermittelt die personalisierte Startseite anhand der Rollen des Nutzers.
  * <p>
- * Bei mehreren Rollen bestimmt die erste passende Rolle in der hier festgelegten Reihenfolge Schnellfilter,
- * Suchkriterien und Stadtbezirksfilter. Das Menü "Neu" bietet die Neuanlagen aller Rollen des Nutzers an.
- * Administratoren erhalten unabhängig von weiteren Rollen die Standard-Startseite.
+ * Administratoren erhalten die Startseite der Sachbearbeitung.
+ * <p>
+ * Bei mehreren Rollen bestimmt die erste passende Rolle in der Reihenfolge Administration, Sachbearbeitung,
+ * Bedarfsmeldung, Abfrageerstellung und Anwender Schnellfilter, Suchkriterien und Stadtbezirksfilter. Das Menü "Neu"
+ * bietet die Neuanlagen aller Rollen des Nutzers an.
  *
  * @param rollen die Rollen des Nutzers.
  * @returns die Konfiguration der Startseite oder `undefined`, falls für keine Rolle eine personalisierte
  *          Startseite existiert und die Standard-Startseite angezeigt wird.
  */
 export function getStartseitenKonfiguration(rollen: StartseitenRollen): StartseitenKonfiguration | undefined {
-  if (rollen.hasRoleAdmin) {
-    return undefined;
-  }
   const konfigurationen: Array<StartseitenKonfiguration> = [];
-  if (rollen.hasRoleSachbearbeitung) {
+  // Administratoren erhalten dieselbe Startseite wie die Sachbearbeitung.
+  if (rollen.hasRoleAdmin || rollen.hasRoleSachbearbeitung) {
     konfigurationen.push(STARTSEITE_SACHBEARBEITUNG);
   }
   if (

@@ -116,17 +116,33 @@ describe("StartseitenKonfiguration.spec.ts", () => {
       expect(getStartseitenKonfiguration({ ...KEINE_ROLLEN, hasOnlyRoleAnwender: true })).toBe(STARTSEITE_ANWENDER);
     });
 
-    test("liefert Administratoren unabhängig von weiteren Rollen keine personalisierte Startseite", () => {
-      expect(getStartseitenKonfiguration({ ...KEINE_ROLLEN, hasRoleAdmin: true })).toBeUndefined();
-      expect(
-        getStartseitenKonfiguration({
-          ...KEINE_ROLLEN,
-          hasRoleAdmin: true,
-          hasRoleAbfrageerstellung: true,
-          hasRoleSachbearbeitung: true,
-          hasRoleBedarfsmeldungKita: true,
-        }),
-      ).toBeUndefined();
+    test("liefert Administratoren die Startseite der Sachbearbeitung", () => {
+      expect(getStartseitenKonfiguration({ ...KEINE_ROLLEN, hasRoleAdmin: true })).toBe(STARTSEITE_SACHBEARBEITUNG);
+    });
+
+    test("liefert Administratoren mit weiteren Rollen die Startseite der Sachbearbeitung mit allen Neuanlagen", () => {
+      const konfiguration = getStartseitenKonfiguration({
+        ...KEINE_ROLLEN,
+        hasRoleAdmin: true,
+        hasRoleAbfrageerstellung: true,
+        hasRoleBedarfsmeldungKita: true,
+      });
+
+      expect(konfiguration?.schnellfilterOptionen).toBe(STARTSEITE_SACHBEARBEITUNG.schnellfilterOptionen);
+      expect(konfiguration?.getSuchkriterien).toBe(STARTSEITE_SACHBEARBEITUNG.getSuchkriterien);
+      expect(konfiguration?.neuanlageOptionen.map((option) => option.route)).toEqual([
+        "/bauvorhaben",
+        "/infrastruktureinrichtung",
+        "/abfrage?art=BAULEITPLANVERFAHREN",
+        "/abfrage?art=BAUGENEHMIGUNGSVERFAHREN",
+        "/abfrage?art=WEITERES_VERFAHREN",
+      ]);
+    });
+
+    test("liefert Administratoren mit Sachbearbeitung die Startseite der Sachbearbeitung", () => {
+      expect(getStartseitenKonfiguration({ ...KEINE_ROLLEN, hasRoleAdmin: true, hasRoleSachbearbeitung: true })).toBe(
+        STARTSEITE_SACHBEARBEITUNG,
+      );
     });
 
     test("liefert für alle übrigen Rollen keine personalisierte Startseite", () => {
