@@ -244,7 +244,7 @@ export class KommentareApi extends runtime.BaseAPI {
         headerParameters['Content-Type'] = 'application/json';
 
 
-        let urlPath = `/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita`;
+        let urlPath = `/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche`;
 
         return {
             path: urlPath,
@@ -424,7 +424,7 @@ export class KommentareApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
 
-        let urlPath = `/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita/{id}`;
+        let urlPath = `/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/{id}`;
         urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
 
         return {
@@ -698,7 +698,7 @@ export class KommentareApi extends runtime.BaseAPI {
         headerParameters['Content-Type'] = 'application/json';
 
 
-        let urlPath = `/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita`;
+        let urlPath = `/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche`;
 
         return {
             path: urlPath,

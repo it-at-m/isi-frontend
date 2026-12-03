@@ -164,7 +164,7 @@ export class InfrastruktureinrichtungApi extends runtime.BaseAPI {
         headerParameters['Content-Type'] = 'application/json';
 
 
-        let urlPath = `/infrastruktureinrichtung/bedarfsmeldung_kita`;
+        let urlPath = `/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche`;
 
         return {
             path: urlPath,
@@ -256,7 +256,7 @@ export class InfrastruktureinrichtungApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
 
-        let urlPath = `/infrastruktureinrichtung/bedarfsmeldung_kita/{id}`;
+        let urlPath = `/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/{id}`;
         urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
 
         return {
@@ -482,7 +482,7 @@ export class InfrastruktureinrichtungApi extends runtime.BaseAPI {
         headerParameters['Content-Type'] = 'application/json';
 
 
-        let urlPath = `/infrastruktureinrichtung/bedarfsmeldung_kita`;
+        let urlPath = `/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche`;
 
         return {
             path: urlPath,
