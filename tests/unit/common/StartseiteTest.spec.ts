@@ -59,11 +59,21 @@ describe("StartseiteTest.spec.ts", () => {
       ]);
     });
 
-    test("zeigt Administratoren auch mit weiteren Rollen die bisherige Startseite", () => {
-      setRoles(["admin", "sachbearbeitung", "abfrageerstellung"]);
+    test("zeigt Administratoren die personalisierte Startseite der Sachbearbeitung", () => {
+      setRoles(["admin"]);
       const wrapper: VueWrapper = mount(Main, { shallow: true });
-      expect(wrapper.findComponent({ name: "StartseiteStandard" }).exists()).toBe(true);
-      expect(wrapper.findComponent({ name: "StartseitePersonalisiert" }).exists()).toBe(false);
+      const startseite = wrapper.findComponent({ name: "StartseitePersonalisiert" });
+      expect(startseite.exists()).toBe(true);
+      expect(startseite.props("konfiguration")).toBe(STARTSEITE_SACHBEARBEITUNG);
+      expect(wrapper.findComponent({ name: "StartseiteStandard" }).exists()).toBe(false);
+    });
+
+    test("zeigt Administratoren mit weiteren Rollen die Startseite der Sachbearbeitung", () => {
+      setRoles(["admin", "bedarfsmeldung_kita", "abfrageerstellung"]);
+      const wrapper: VueWrapper = mount(Main, { shallow: true });
+      const konfiguration = wrapper.findComponent({ name: "StartseitePersonalisiert" }).props("konfiguration");
+      expect(konfiguration.schnellfilterOptionen).toBe(STARTSEITE_SACHBEARBEITUNG.schnellfilterOptionen);
+      expect(konfiguration.getSuchkriterien).toBe(STARTSEITE_SACHBEARBEITUNG.getSuchkriterien);
     });
 
     test.each([
