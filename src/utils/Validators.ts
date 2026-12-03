@@ -89,6 +89,16 @@ export function findFaultInAbfrageForEntwurf(abfrage: AnyAbfrageModel): string |
   if (_.size(abfrage.name) > 70) {
     return "Der Name der Abfrage ist zu lang.";
   }
+  if (
+    abfrage.artAbfrage !== AbfrageDtoArtAbfrageEnum.Baugenehmigungsverfahren &&
+    (abfrage as BauleitplanverfahrenModel | WeiteresVerfahrenModel).sobonRelevant === UncertainBoolean.Unspecified
+  ) {
+    return "Bitte angeben ob die Abfrage SoBoN-relevant ist";
+  }
+  const messageFaultInFristBearbeitung = findFaultInFristBearbeitung(abfrage);
+  if (!_.isNil(messageFaultInFristBearbeitung)) {
+    return messageFaultInFristBearbeitung;
+  }
   const messageFaultInDokumente = findFaultInDokumente(abfrage.dokumente);
   if (!_.isNil(messageFaultInDokumente)) {
     return messageFaultInDokumente;
@@ -659,9 +669,13 @@ function findFaultInAbfrage(abfrage: AnyAbfrageModel): string | null {
   ) {
     return "Bitte Verfahrensstand angeben";
   }
-  const date = moment(abfrage.fristBearbeitung, "DD.MM.YYYY", true);
-  if (!date.isValid() || abfrage.fristBearbeitung?.toISOString() == new Date(0).toISOString()) {
-    return "Bearbeitungsfrist nicht angegeben oder nicht im Format TT.MM.JJJJ";
+  const messageFaultInFristBearbeitung = findFaultInFristBearbeitung(abfrage);
+  if (!_.isNil(messageFaultInFristBearbeitung)) {
+    return messageFaultInFristBearbeitung;
+  }
+  // Bei der Freigabe aus dem Status ANGELEGT muss die Bearbeitungsfrist in der Zukunft liegen.
+  if (abfrage.statusAbfrage === StatusAbfrage.Angelegt && !isFristBearbeitungInZukunft(abfrage)) {
+    return "Die Bearbeitungsfrist muss in der Zukunft liegen";
   }
 
   let validationMessage: string | null = null;
@@ -819,6 +833,21 @@ export function findFaultInKommentar(
   kommentar: KommentarBauvorhabenDto | KommentarInfrastruktureinrichtungDto,
 ): string | null {
   return findFaultInDokumente(kommentar.dokumente);
+}
+
+/**
+ * Die Bearbeitungsfrist muss angegeben sein. Der Unix Timestamp 0 ist der Platzhalter für eine fehlende Angabe.
+ */
+function findFaultInFristBearbeitung(abfrage: AnyAbfrageModel): string | null {
+  const date = moment(abfrage.fristBearbeitung, "DD.MM.YYYY", true);
+  if (!date.isValid() || abfrage.fristBearbeitung?.toISOString() == new Date(0).toISOString()) {
+    return "Bearbeitungsfrist nicht angegeben oder nicht im Format TT.MM.JJJJ";
+  }
+  return null;
+}
+
+export function isFristBearbeitungInZukunft(abfrage: AnyAbfrageModel): boolean {
+  return moment(abfrage.fristBearbeitung).isAfter(moment(), "day");
 }
 
 function findFaultInDokumente(dokumente: Array<DokumentDto> | undefined): string | null {

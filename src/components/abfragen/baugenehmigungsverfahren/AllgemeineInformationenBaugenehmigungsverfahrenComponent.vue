@@ -3,6 +3,27 @@
     <v-row justify="center">
       <v-col
         cols="12"
+        md="6"
+      >
+        <date-picker
+          id="bearbeitungsfrist_datepicker"
+          ref="bearbeitungsfristDatepicker"
+          v-model="abfrage.fristBearbeitung"
+          :disabled="!isEditable"
+          label="Bearbeitungsfrist"
+          :rules="[pflichtfeld]"
+          required
+        />
+      </v-col>
+      <v-col
+        cols="12"
+        md="6"
+      >
+      </v-col>
+    </v-row>
+    <v-row justify="center">
+      <v-col
+        cols="12"
         md="3"
       >
         <v-text-field
@@ -139,6 +160,7 @@ import {
   BauvorhabenDto,
 } from "@/api/api-client/isi-backend";
 import { pflichtfeld, notUnspecified } from "@/utils/FieldValidationRules";
+import DatePicker from "@/components/common/DatePicker.vue";
 import { useLookupStore } from "@/stores/LookupStore";
 import { useSaveLeave } from "@/composables/SaveLeave";
 
