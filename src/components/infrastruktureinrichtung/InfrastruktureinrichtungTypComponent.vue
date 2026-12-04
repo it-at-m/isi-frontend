@@ -166,7 +166,11 @@ function infrastruktureinrichtungTypByPermission(): LookupEntryDto[] {
         infrastruktureinrichtungTyp.key === InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Unspecified,
     );
   }
-  if (isRoleAdminOrBedarfsmeldungKita.value || isRole) {
+  if (
+    isRoleAdminOrBedarfsmeldungKita.value ||
+    isRoleAdminOrBedarfsmeldungSchule ||
+    isRoleAdminOrFlaechenbedarfsmeldung
+  ) {
     return lookupStore.infrastruktureinrichtungTyp.filter(
       (infrastruktureinrichtungTyp) =>
         infrastruktureinrichtungTyp.key === InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe ||
