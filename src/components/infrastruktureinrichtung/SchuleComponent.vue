@@ -59,5 +59,5 @@ interface Props {
 const lookupStore = useLookupStore();
 withDefaults(defineProps<Props>(), { isEditable: false, isEinrichtungstraegerRequired: true });
 const schule = defineModel<SchuleModel>({ required: true });
-const einrichtungstraegerList = computed(() => lookupStore.einrichtungstraeger);
+const einrichtungstraegerList = computed(() => lookupStore.einrichtungstraegerSchulen);
 </script>
