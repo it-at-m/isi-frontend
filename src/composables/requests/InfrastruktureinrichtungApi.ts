@@ -1,15 +1,15 @@
 import {
   type ApiResponse,
   type CreateInfrastruktureinrichtungRequest,
-  type CreateInfrastruktureinrichtungBedarfsmeldungKitaRequest,
+  type CreateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest,
   type CreateInfrastruktureinrichtungBedarfsmeldungSozialplanungRequest,
   type DeleteInfrastruktureinrichtungByIdRequest,
-  type DeleteInfrastruktureinrichtungBedarfsmeldungKitaByIdRequest,
+  type DeleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheByIdRequest,
   type DeleteInfrastruktureinrichtungBedarfsmeldungSozialplanungByIdRequest,
   type GetInfrastruktureinrichtungByIdRequest,
   type InfrastruktureinrichtungDto,
   type UpdateInfrastruktureinrichtungOperationRequest,
-  type UpdateInfrastruktureinrichtungBedarfsmeldungKitaRequest,
+  type UpdateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest,
   type UpdateInfrastruktureinrichtungBedarfsmeldungSozialplanungRequest,
   type UpdateInfrastruktureinrichtungRequest,
   InfrastruktureinrichtungApi,
@@ -73,18 +73,19 @@ export function useInfrastruktureinrichtungApi() {
     }
   }
 
-  async function createInfrastruktureinrichtungBedarfsmeldungKita(
+  async function createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(
     dto: InfrastruktureinrichtungDto,
   ): Promise<InfrastruktureinrichtungDto> {
     // create
-    const requestObject: CreateInfrastruktureinrichtungBedarfsmeldungKitaRequest = {
+    const requestObject: CreateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest = {
       updateInfrastruktureinrichtungRequest: toBackendJson(dto) as unknown as UpdateInfrastruktureinrichtungRequest,
     };
     try {
-      const response = await infrastruktureinrichtungApi.createInfrastruktureinrichtungBedarfsmeldungKitaRaw(
-        requestObject,
-        RequestUtils.getPOSTConfig(),
-      );
+      const response =
+        await infrastruktureinrichtungApi.createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRaw(
+          requestObject,
+          RequestUtils.getPOSTConfig(),
+        );
       const mapped = await mapResponse(response);
       resetFormDirty();
       return mapped;
@@ -133,18 +134,19 @@ export function useInfrastruktureinrichtungApi() {
     }
   }
 
-  async function updateInfrastruktureinrichtungBedarfsmeldungKita(
+  async function updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(
     dto: InfrastruktureinrichtungDto,
   ): Promise<InfrastruktureinrichtungDto> {
     // update
-    const requestObject: UpdateInfrastruktureinrichtungBedarfsmeldungKitaRequest = {
+    const requestObject: UpdateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest = {
       updateInfrastruktureinrichtungRequest: toBackendJson(dto) as unknown as UpdateInfrastruktureinrichtungRequest,
     };
     try {
-      const response = await infrastruktureinrichtungApi.updateInfrastruktureinrichtungBedarfsmeldungKitaRaw(
-        requestObject,
-        RequestUtils.getPUTConfig(),
-      );
+      const response =
+        await infrastruktureinrichtungApi.updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRaw(
+          requestObject,
+          RequestUtils.getPUTConfig(),
+        );
       const mapped = await mapResponse(response);
       resetFormDirty();
       return mapped;
@@ -189,15 +191,16 @@ export function useInfrastruktureinrichtungApi() {
     }
   }
 
-  async function deleteInfrastruktureinrichtungBedarfsmeldungKitaById(id: string): Promise<void> {
-    const requestObject: DeleteInfrastruktureinrichtungBedarfsmeldungKitaByIdRequest = {
+  async function deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById(id: string): Promise<void> {
+    const requestObject: DeleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheByIdRequest = {
       id: id,
     };
     try {
-      const response = await infrastruktureinrichtungApi.deleteInfrastruktureinrichtungBedarfsmeldungKitaById(
-        requestObject,
-        RequestUtils.getDELETEConfig(),
-      );
+      const response =
+        await infrastruktureinrichtungApi.deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById(
+          requestObject,
+          RequestUtils.getDELETEConfig(),
+        );
       resetFormDirty();
       return response;
     } catch (error) {
@@ -224,13 +227,13 @@ export function useInfrastruktureinrichtungApi() {
   return {
     getInfrastruktureinrichtungById,
     createInfrastruktureinrichtung,
-    createInfrastruktureinrichtungBedarfsmeldungKita,
+    createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche,
     createInfrastruktureinrichtungBedarfsmeldungSozialplanung,
     updateInfrastruktureinrichtung,
-    updateInfrastruktureinrichtungBedarfsmeldungKita,
+    updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche,
     updateInfrastruktureinrichtungBedarfsmeldungSozialplanung,
     deleteInfrastruktureinrichtungById,
-    deleteInfrastruktureinrichtungBedarfsmeldungKitaById,
+    deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById,
     deleteInfrastruktureinrichtungBedarfsmeldungSozialplanungById,
   };
 }

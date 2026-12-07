@@ -5,14 +5,14 @@ All URIs are relative to *http://localhost:8089*
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
 | [**createInfrastruktureinrichtung**](InfrastruktureinrichtungApi.md#createinfrastruktureinrichtung) | **POST** /infrastruktureinrichtung | Anlegen einer neuen Infrastruktureinrichtung |
-| [**createInfrastruktureinrichtungBedarfsmeldungKita**](InfrastruktureinrichtungApi.md#createinfrastruktureinrichtungbedarfsmeldungkita) | **POST** /infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche | Anlegen einer neuen Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita |
+| [**createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche**](InfrastruktureinrichtungApi.md#createinfrastruktureinrichtungbedarfsmeldungkitaschuleflaeche) | **POST** /infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche | Anlegen einer neuen Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung |
 | [**createInfrastruktureinrichtungBedarfsmeldungSozialplanung**](InfrastruktureinrichtungApi.md#createinfrastruktureinrichtungbedarfsmeldungsozialplanung) | **POST** /infrastruktureinrichtung/bedarfsmeldung_sozialplanung | Anlegen einer neuen Infrastruktureinrichtung für die Rolle Bedarfsmeldung Sozialplanung |
-| [**deleteInfrastruktureinrichtungBedarfsmeldungKitaById**](InfrastruktureinrichtungApi.md#deleteinfrastruktureinrichtungbedarfsmeldungkitabyid) | **DELETE** /infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/{id} | Löschen einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita |
+| [**deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById**](InfrastruktureinrichtungApi.md#deleteinfrastruktureinrichtungbedarfsmeldungkitaschuleflaechebyid) | **DELETE** /infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/{id} | Löschen einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung |
 | [**deleteInfrastruktureinrichtungBedarfsmeldungSozialplanungById**](InfrastruktureinrichtungApi.md#deleteinfrastruktureinrichtungbedarfsmeldungsozialplanungbyid) | **DELETE** /infrastruktureinrichtung/bedarfsmeldung_sozialplanung/{id} | Löschen einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Sozialplanung |
 | [**deleteInfrastruktureinrichtungById**](InfrastruktureinrichtungApi.md#deleteinfrastruktureinrichtungbyid) | **DELETE** /infrastruktureinrichtung/{id} | Löschen einer Infrastruktureinrichtung |
 | [**getInfrastruktureinrichtungById**](InfrastruktureinrichtungApi.md#getinfrastruktureinrichtungbyid) | **GET** /infrastruktureinrichtung/{id} | Lesen einer Infrastruktureinrichtung |
 | [**updateInfrastruktureinrichtung**](InfrastruktureinrichtungApi.md#updateinfrastruktureinrichtungoperation) | **PUT** /infrastruktureinrichtung | Aktualisierung einer Infrastruktureinrichtung |
-| [**updateInfrastruktureinrichtungBedarfsmeldungKita**](InfrastruktureinrichtungApi.md#updateinfrastruktureinrichtungbedarfsmeldungkita) | **PUT** /infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche | Aktualisierung einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita |
+| [**updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche**](InfrastruktureinrichtungApi.md#updateinfrastruktureinrichtungbedarfsmeldungkitaschuleflaeche) | **PUT** /infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche | Aktualisierung einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung |
 | [**updateInfrastruktureinrichtungBedarfsmeldungSozialplanung**](InfrastruktureinrichtungApi.md#updateinfrastruktureinrichtungbedarfsmeldungsozialplanung) | **PUT** /infrastruktureinrichtung/bedarfsmeldung_sozialplanung | Aktualisierung einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Sozialplanung |
 
 
@@ -84,11 +84,11 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
-## createInfrastruktureinrichtungBedarfsmeldungKita
+## createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche
 
-> UpdateInfrastruktureinrichtungRequest createInfrastruktureinrichtungBedarfsmeldungKita(updateInfrastruktureinrichtungRequest)
+> UpdateInfrastruktureinrichtungRequest createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(updateInfrastruktureinrichtungRequest)
 
-Anlegen einer neuen Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita
+Anlegen einer neuen Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung
 
 ### Example
 
@@ -97,7 +97,7 @@ import {
   Configuration,
   InfrastruktureinrichtungApi,
 } from '';
-import type { CreateInfrastruktureinrichtungBedarfsmeldungKitaRequest } from '';
+import type { CreateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest } from '';
 
 async function example() {
   console.log("🚀 Testing  SDK...");
@@ -106,10 +106,10 @@ async function example() {
   const body = {
     // UpdateInfrastruktureinrichtungRequest
     updateInfrastruktureinrichtungRequest: ...,
-  } satisfies CreateInfrastruktureinrichtungBedarfsmeldungKitaRequest;
+  } satisfies CreateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest;
 
   try {
-    const data = await api.createInfrastruktureinrichtungBedarfsmeldungKita(body);
+    const data = await api.createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(body);
     console.log(data);
   } catch (error) {
     console.error(error);
@@ -220,11 +220,11 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
-## deleteInfrastruktureinrichtungBedarfsmeldungKitaById
+## deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById
 
-> deleteInfrastruktureinrichtungBedarfsmeldungKitaById(id)
+> deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById(id)
 
-Löschen einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita
+Löschen einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung
 
 ### Example
 
@@ -233,7 +233,7 @@ import {
   Configuration,
   InfrastruktureinrichtungApi,
 } from '';
-import type { DeleteInfrastruktureinrichtungBedarfsmeldungKitaByIdRequest } from '';
+import type { DeleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheByIdRequest } from '';
 
 async function example() {
   console.log("🚀 Testing  SDK...");
@@ -242,10 +242,10 @@ async function example() {
   const body = {
     // string
     id: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
-  } satisfies DeleteInfrastruktureinrichtungBedarfsmeldungKitaByIdRequest;
+  } satisfies DeleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheByIdRequest;
 
   try {
-    const data = await api.deleteInfrastruktureinrichtungBedarfsmeldungKitaById(body);
+    const data = await api.deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById(body);
     console.log(data);
   } catch (error) {
     console.error(error);
@@ -557,11 +557,11 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
-## updateInfrastruktureinrichtungBedarfsmeldungKita
+## updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche
 
-> UpdateInfrastruktureinrichtungRequest updateInfrastruktureinrichtungBedarfsmeldungKita(updateInfrastruktureinrichtungRequest)
+> UpdateInfrastruktureinrichtungRequest updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(updateInfrastruktureinrichtungRequest)
 
-Aktualisierung einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita
+Aktualisierung einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung
 
 ### Example
 
@@ -570,7 +570,7 @@ import {
   Configuration,
   InfrastruktureinrichtungApi,
 } from '';
-import type { UpdateInfrastruktureinrichtungBedarfsmeldungKitaRequest } from '';
+import type { UpdateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest } from '';
 
 async function example() {
   console.log("🚀 Testing  SDK...");
@@ -579,10 +579,10 @@ async function example() {
   const body = {
     // UpdateInfrastruktureinrichtungRequest
     updateInfrastruktureinrichtungRequest: ...,
-  } satisfies UpdateInfrastruktureinrichtungBedarfsmeldungKitaRequest;
+  } satisfies UpdateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest;
 
   try {
-    const data = await api.updateInfrastruktureinrichtungBedarfsmeldungKita(body);
+    const data = await api.updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(body);
     console.log(data);
   } catch (error) {
     console.error(error);

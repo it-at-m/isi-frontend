@@ -52,13 +52,13 @@ vi.mock("@/api/api-client/isi-backend", () => {
   const methods = {
     getInfrastruktureinrichtungByIdRaw: vi.fn(),
     createInfrastruktureinrichtungRaw: vi.fn(),
-    createInfrastruktureinrichtungBedarfsmeldungKitaRaw: vi.fn(),
+    createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRaw: vi.fn(),
     createInfrastruktureinrichtungBedarfsmeldungSozialplanungRaw: vi.fn(),
     updateInfrastruktureinrichtungRaw: vi.fn(),
-    updateInfrastruktureinrichtungBedarfsmeldungKitaRaw: vi.fn(),
+    updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRaw: vi.fn(),
     updateInfrastruktureinrichtungBedarfsmeldungSozialplanungRaw: vi.fn(),
     deleteInfrastruktureinrichtungById: vi.fn(),
-    deleteInfrastruktureinrichtungBedarfsmeldungKitaById: vi.fn(),
+    deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById: vi.fn(),
     deleteInfrastruktureinrichtungBedarfsmeldungSozialplanungById: vi.fn(),
   };
 
@@ -167,12 +167,14 @@ describe("useInfrastruktureinrichtungApi - Serialisierung der Verortung", () => 
     expect(verortung.mittelschulsprengel).toEqual([]);
   });
 
-  it("createInfrastruktureinrichtungBedarfsmeldungKita sendet die Mengen der Verortung als Listen", async () => {
-    mockMethods.createInfrastruktureinrichtungBedarfsmeldungKitaRaw.mockResolvedValue(makeRawResponse({}));
+  it("createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche sendet die Mengen der Verortung als Listen", async () => {
+    mockMethods.createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRaw.mockResolvedValue(makeRawResponse({}));
 
-    await useInfrastruktureinrichtungApi().createInfrastruktureinrichtungBedarfsmeldungKita(createKindergarten());
+    await useInfrastruktureinrichtungApi().createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(
+      createKindergarten(),
+    );
 
-    const verortung = sentVerortung(mockMethods.createInfrastruktureinrichtungBedarfsmeldungKitaRaw);
+    const verortung = sentVerortung(mockMethods.createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRaw);
     expect(verortung.stadtbezirke).toEqual([{ nummer: "08", name: "Schwanthalerhöhe" }]);
     expect(verortung.grundschulsprengel).toEqual([]);
     expect(verortung.mittelschulsprengel).toEqual([]);
@@ -200,11 +202,13 @@ describe("useInfrastruktureinrichtungApi - Serialisierung der Verortung", () => 
     expect(Array.isArray(verortung.gemarkungen)).toBe(true);
   });
 
-  it("updateInfrastruktureinrichtungBedarfsmeldungKita sendet die Mengen der Verortung als Listen", async () => {
-    mockMethods.updateInfrastruktureinrichtungBedarfsmeldungKitaRaw.mockResolvedValue(makeRawResponse({}));
-    await useInfrastruktureinrichtungApi().updateInfrastruktureinrichtungBedarfsmeldungKita(createKindergarten());
+  it("updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche sendet die Mengen der Verortung als Listen", async () => {
+    mockMethods.updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRaw.mockResolvedValue(makeRawResponse({}));
+    await useInfrastruktureinrichtungApi().updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(
+      createKindergarten(),
+    );
 
-    const verortung = sentVerortung(mockMethods.updateInfrastruktureinrichtungBedarfsmeldungKitaRaw);
+    const verortung = sentVerortung(mockMethods.updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRaw);
     expect(Array.isArray(verortung.stadtbezirke)).toBe(true);
     expect(Array.isArray(verortung.gemarkungen)).toBe(true);
   });
@@ -255,16 +259,18 @@ describe("useInfrastruktureinrichtungApi", () => {
     expect(SaveLeaveMock.useSaveLeave().resetFormDirty).toHaveBeenCalled();
   });
 
-  it("createInfrastruktureinrichtungBedarfsmeldungKita - sollte die entsprechende API aufrufen und das Formular zurücksetzen", async () => {
-    const { createInfrastruktureinrichtungBedarfsmeldungKita } = useInfrastruktureinrichtungApi();
+  it("createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche - sollte die entsprechende API aufrufen und das Formular zurücksetzen", async () => {
+    const { createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche } = useInfrastruktureinrichtungApi();
     const dto = { name: "Kita" };
     const returned = { id: "kita", ...dto };
 
-    mockMethods.createInfrastruktureinrichtungBedarfsmeldungKitaRaw.mockResolvedValue(makeRawResponse(returned));
+    mockMethods.createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRaw.mockResolvedValue(
+      makeRawResponse(returned),
+    );
 
-    const result = await createInfrastruktureinrichtungBedarfsmeldungKita(dto as any);
+    const result = await createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(dto as any);
 
-    expect(mockMethods.createInfrastruktureinrichtungBedarfsmeldungKitaRaw).toHaveBeenCalled();
+    expect(mockMethods.createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRaw).toHaveBeenCalled();
     expect(result).toEqual(returned);
     expect(SaveLeaveMock.useSaveLeave().resetFormDirty).toHaveBeenCalled();
   });
@@ -300,16 +306,18 @@ describe("useInfrastruktureinrichtungApi", () => {
     expect(SaveLeaveMock.useSaveLeave().resetFormDirty).toHaveBeenCalled();
   });
 
-  it("updateInfrastruktureinrichtungBedarfsmeldungKita - sollte die entsprechende API aufrufen und das Formular zurücksetzen", async () => {
-    const { updateInfrastruktureinrichtungBedarfsmeldungKita } = useInfrastruktureinrichtungApi();
+  it("updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche - sollte die entsprechende API aufrufen und das Formular zurücksetzen", async () => {
+    const { updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche } = useInfrastruktureinrichtungApi();
     const dto = { id: "u2", name: "UK" };
     const returned = { ...dto };
 
-    mockMethods.updateInfrastruktureinrichtungBedarfsmeldungKitaRaw.mockResolvedValue(makeRawResponse(returned));
+    mockMethods.updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRaw.mockResolvedValue(
+      makeRawResponse(returned),
+    );
 
-    const result = await updateInfrastruktureinrichtungBedarfsmeldungKita(dto as any);
+    const result = await updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(dto as any);
 
-    expect(mockMethods.updateInfrastruktureinrichtungBedarfsmeldungKitaRaw).toHaveBeenCalled();
+    expect(mockMethods.updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRaw).toHaveBeenCalled();
     expect(result).toEqual(returned);
     expect(SaveLeaveMock.useSaveLeave().resetFormDirty).toHaveBeenCalled();
   });
@@ -344,16 +352,16 @@ describe("useInfrastruktureinrichtungApi", () => {
     expect(SaveLeaveMock.useSaveLeave().resetFormDirty).toHaveBeenCalled();
   });
 
-  it("deleteInfrastruktureinrichtungBedarfsmeldungKitaById - sollte die Lösch-API aufrufen und das Formular zurücksetzen", async () => {
-    const { deleteInfrastruktureinrichtungBedarfsmeldungKitaById } = useInfrastruktureinrichtungApi();
+  it("deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById - sollte die Lösch-API aufrufen und das Formular zurücksetzen", async () => {
+    const { deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById } = useInfrastruktureinrichtungApi();
     const id = "del-k";
     const returned = { success: true };
 
-    mockMethods.deleteInfrastruktureinrichtungBedarfsmeldungKitaById.mockResolvedValue(returned as any);
+    mockMethods.deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById.mockResolvedValue(returned as any);
 
-    const result = await deleteInfrastruktureinrichtungBedarfsmeldungKitaById(id);
+    const result = await deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById(id);
 
-    expect(mockMethods.deleteInfrastruktureinrichtungBedarfsmeldungKitaById).toHaveBeenCalled();
+    expect(mockMethods.deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById).toHaveBeenCalled();
     expect(result).toEqual(returned);
     expect(SaveLeaveMock.useSaveLeave().resetFormDirty).toHaveBeenCalled();
   });

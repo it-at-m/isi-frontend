@@ -297,8 +297,8 @@
     "/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche": {
       "put": {
         "tags": ["Kommentare"],
-        "summary": "Aktualisierung eines Kommentars für eine Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita",
-        "operationId": "updateKommentarForInfrastruktureinrichtungBedarfsmeldungKita",
+        "summary": "Aktualisierung eines Kommentars für eine Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung",
+        "operationId": "updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche",
         "requestBody": {
           "content": {
             "application/json": { "schema": { "$ref": "#/components/schemas/KommentarInfrastruktureinrichtungDto" } }
@@ -330,8 +330,8 @@
       },
       "post": {
         "tags": ["Kommentare"],
-        "summary": "Anlegen eines neuen Kommentars für eine Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita",
-        "operationId": "createKommentarForInfrastruktureinrichtungBedarfsmeldungKita",
+        "summary": "Anlegen eines neuen Kommentars für eine Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung",
+        "operationId": "createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche",
         "requestBody": {
           "content": {
             "application/json": { "schema": { "$ref": "#/components/schemas/KommentarInfrastruktureinrichtungDto" } }
@@ -637,8 +637,8 @@
     "/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche": {
       "put": {
         "tags": ["Infrastruktureinrichtung"],
-        "summary": "Aktualisierung einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita",
-        "operationId": "updateInfrastruktureinrichtungBedarfsmeldungKita",
+        "summary": "Aktualisierung einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung",
+        "operationId": "updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche",
         "requestBody": {
           "content": {
             "application/json": {
@@ -696,8 +696,8 @@
       },
       "post": {
         "tags": ["Infrastruktureinrichtung"],
-        "summary": "Anlegen einer neuen Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita",
-        "operationId": "createInfrastruktureinrichtungBedarfsmeldungKita",
+        "summary": "Anlegen einer neuen Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung",
+        "operationId": "createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche",
         "requestBody": {
           "content": {
             "application/json": {
@@ -2331,8 +2331,8 @@
     "/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/{id}": {
       "delete": {
         "tags": ["Kommentare"],
-        "summary": "Löschen eines Kommentars einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita",
-        "operationId": "deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKita",
+        "summary": "Löschen eines Kommentars einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung",
+        "operationId": "deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche",
         "parameters": [
           { "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }
         ],
@@ -2402,8 +2402,8 @@
     "/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/{id}": {
       "delete": {
         "tags": ["Infrastruktureinrichtung"],
-        "summary": "Löschen einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita",
-        "operationId": "deleteInfrastruktureinrichtungBedarfsmeldungKitaById",
+        "summary": "Löschen einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung",
+        "operationId": "deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById",
         "parameters": [
           { "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }
         ],

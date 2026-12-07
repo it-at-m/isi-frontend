@@ -1,11 +1,11 @@
 import {
   type CreateKommentarForBauvorhabenRequest,
   type CreateKommentarForInfrastruktureinrichtungRequest,
-  type CreateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequest,
+  type CreateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest,
   type CreateKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanungRequest,
   type DeleteKommentarForBauvorhabenRequest,
   type DeleteKommentarForInfrastruktureinrichtungRequest,
-  type DeleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequest,
+  type DeleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest,
   type DeleteKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanungRequest,
   type GetKommentareForBauvorhabenRequest,
   type GetKommentareForInfrastruktureinrichtungRequest,
@@ -13,7 +13,7 @@ import {
   type KommentarInfrastruktureinrichtungDto,
   type UpdateKommentarForBauvorhabenRequest,
   type UpdateKommentarForInfrastruktureinrichtungRequest,
-  type UpdateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequest,
+  type UpdateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest,
   type UpdateKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanungRequest,
   KommentareApi,
 } from "@/api/api-client/isi-backend";
@@ -89,14 +89,14 @@ export function useKommentarApi() {
     }
   }
 
-  async function createKommentarForInfrastruktureinrichtungBedarfsmeldungKita(
+  async function createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(
     kommentarInfrastruktureinrichtungDto: KommentarInfrastruktureinrichtungDto,
   ): Promise<KommentarInfrastruktureinrichtungDto> {
-    const requestObject: CreateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequest = {
+    const requestObject: CreateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest = {
       kommentarInfrastruktureinrichtungDto: kommentarInfrastruktureinrichtungDto,
     };
     try {
-      const response = await kommentareApi.createKommentarForInfrastruktureinrichtungBedarfsmeldungKita(
+      const response = await kommentareApi.createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(
         requestObject,
         RequestUtils.getPOSTConfig(),
       );
@@ -158,14 +158,14 @@ export function useKommentarApi() {
     }
   }
 
-  async function updateKommentarForInfrastruktureinrichtungBedarfsmeldungKita(
+  async function updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(
     kommentarInfrastruktureinrichtungDto: KommentarInfrastruktureinrichtungDto,
   ): Promise<KommentarInfrastruktureinrichtungDto> {
-    const requestObject: UpdateKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanungRequest = {
+    const requestObject: UpdateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest = {
       kommentarInfrastruktureinrichtungDto: kommentarInfrastruktureinrichtungDto,
     };
     try {
-      const response = await kommentareApi.updateKommentarForInfrastruktureinrichtungBedarfsmeldungKita(
+      const response = await kommentareApi.updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(
         requestObject,
         RequestUtils.getPUTConfig(),
       );
@@ -223,12 +223,12 @@ export function useKommentarApi() {
     }
   }
 
-  async function deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKita(id: string): Promise<void> {
-    const requestObject: DeleteKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanungRequest = {
+  async function deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(id: string): Promise<void> {
+    const requestObject: DeleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest = {
       id: id,
     };
     try {
-      const response = await kommentareApi.deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKita(
+      const response = await kommentareApi.deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(
         requestObject,
         RequestUtils.getDELETEConfig(),
       );
@@ -260,15 +260,15 @@ export function useKommentarApi() {
     getKommentareForInfrastruktureinrichtung,
     createKommentarForBauvorhaben,
     createKommentarForInfrastruktureinrichtung,
-    createKommentarForInfrastruktureinrichtungBedarfsmeldungKita,
+    createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche,
     createKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanung,
     updateKommentarForBauvorhaben,
     updateKommentarForInfrastruktureinrichtung,
-    updateKommentarForInfrastruktureinrichtungBedarfsmeldungKita,
+    updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche,
     updateKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanung,
     deleteKommentarForBauvorhaben,
     deleteKommentarForInfrastruktureinrichtung,
-    deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKita,
+    deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche,
     deleteKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanung,
   };
 }

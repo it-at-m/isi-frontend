@@ -43,7 +43,7 @@ export interface CreateKommentarForInfrastruktureinrichtungRequest {
     kommentarInfrastruktureinrichtungDto: KommentarInfrastruktureinrichtungDto;
 }
 
-export interface CreateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequest {
+export interface CreateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest {
     /**
      * 
      */
@@ -71,7 +71,7 @@ export interface DeleteKommentarForInfrastruktureinrichtungRequest {
     id: string;
 }
 
-export interface DeleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequest {
+export interface DeleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest {
     /**
      * 
      */
@@ -113,7 +113,7 @@ export interface UpdateKommentarForInfrastruktureinrichtungRequest {
     kommentarInfrastruktureinrichtungDto: KommentarInfrastruktureinrichtungDto;
 }
 
-export interface UpdateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequest {
+export interface UpdateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest {
     /**
      * 
      */
@@ -227,13 +227,13 @@ export class KommentareApi extends runtime.BaseAPI {
     }
 
     /**
-     * Creates request options for createKommentarForInfrastruktureinrichtungBedarfsmeldungKita without sending the request
+     * Creates request options for createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche without sending the request
      */
-    async createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequestOpts(requestParameters: CreateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequest): Promise<runtime.RequestOpts> {
+    async createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequestOpts(requestParameters: CreateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['kommentarInfrastruktureinrichtungDto'] == null) {
             throw new runtime.RequiredError(
                 'kommentarInfrastruktureinrichtungDto',
-                'Required parameter "kommentarInfrastruktureinrichtungDto" was null or undefined when calling createKommentarForInfrastruktureinrichtungBedarfsmeldungKita().'
+                'Required parameter "kommentarInfrastruktureinrichtungDto" was null or undefined when calling createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche().'
             );
         }
 
@@ -256,20 +256,20 @@ export class KommentareApi extends runtime.BaseAPI {
     }
 
     /**
-     * Anlegen eines neuen Kommentars für eine Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita
+     * Anlegen eines neuen Kommentars für eine Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung
      */
-    async createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRaw(requestParameters: CreateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KommentarInfrastruktureinrichtungDto>> {
-        const requestOptions = await this.createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequestOpts(requestParameters);
+    async createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRaw(requestParameters: CreateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KommentarInfrastruktureinrichtungDto>> {
+        const requestOptions = await this.createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => KommentarInfrastruktureinrichtungDtoFromJSON(jsonValue));
     }
 
     /**
-     * Anlegen eines neuen Kommentars für eine Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita
+     * Anlegen eines neuen Kommentars für eine Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung
      */
-    async createKommentarForInfrastruktureinrichtungBedarfsmeldungKita(requestParameters: CreateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KommentarInfrastruktureinrichtungDto> {
-        const response = await this.createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRaw(requestParameters, initOverrides);
+    async createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(requestParameters: CreateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KommentarInfrastruktureinrichtungDto> {
+        const response = await this.createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -409,13 +409,13 @@ export class KommentareApi extends runtime.BaseAPI {
     }
 
     /**
-     * Creates request options for deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKita without sending the request
+     * Creates request options for deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche without sending the request
      */
-    async deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequestOpts(requestParameters: DeleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequest): Promise<runtime.RequestOpts> {
+    async deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequestOpts(requestParameters: DeleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
-                'Required parameter "id" was null or undefined when calling deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKita().'
+                'Required parameter "id" was null or undefined when calling deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche().'
             );
         }
 
@@ -436,20 +436,20 @@ export class KommentareApi extends runtime.BaseAPI {
     }
 
     /**
-     * Löschen eines Kommentars einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita
+     * Löschen eines Kommentars einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung
      */
-    async deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRaw(requestParameters: DeleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
-        const requestOptions = await this.deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequestOpts(requestParameters);
+    async deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRaw(requestParameters: DeleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.VoidApiResponse(response);
     }
 
     /**
-     * Löschen eines Kommentars einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita
+     * Löschen eines Kommentars einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung
      */
-    async deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKita(requestParameters: DeleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
-        await this.deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRaw(requestParameters, initOverrides);
+    async deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(requestParameters: DeleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRaw(requestParameters, initOverrides);
     }
 
     /**
@@ -681,13 +681,13 @@ export class KommentareApi extends runtime.BaseAPI {
     }
 
     /**
-     * Creates request options for updateKommentarForInfrastruktureinrichtungBedarfsmeldungKita without sending the request
+     * Creates request options for updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche without sending the request
      */
-    async updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequestOpts(requestParameters: UpdateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequest): Promise<runtime.RequestOpts> {
+    async updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequestOpts(requestParameters: UpdateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['kommentarInfrastruktureinrichtungDto'] == null) {
             throw new runtime.RequiredError(
                 'kommentarInfrastruktureinrichtungDto',
-                'Required parameter "kommentarInfrastruktureinrichtungDto" was null or undefined when calling updateKommentarForInfrastruktureinrichtungBedarfsmeldungKita().'
+                'Required parameter "kommentarInfrastruktureinrichtungDto" was null or undefined when calling updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche().'
             );
         }
 
@@ -710,20 +710,20 @@ export class KommentareApi extends runtime.BaseAPI {
     }
 
     /**
-     * Aktualisierung eines Kommentars für eine Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita
+     * Aktualisierung eines Kommentars für eine Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung
      */
-    async updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRaw(requestParameters: UpdateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KommentarInfrastruktureinrichtungDto>> {
-        const requestOptions = await this.updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequestOpts(requestParameters);
+    async updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRaw(requestParameters: UpdateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KommentarInfrastruktureinrichtungDto>> {
+        const requestOptions = await this.updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => KommentarInfrastruktureinrichtungDtoFromJSON(jsonValue));
     }
 
     /**
-     * Aktualisierung eines Kommentars für eine Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita
+     * Aktualisierung eines Kommentars für eine Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung
      */
-    async updateKommentarForInfrastruktureinrichtungBedarfsmeldungKita(requestParameters: UpdateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KommentarInfrastruktureinrichtungDto> {
-        const response = await this.updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRaw(requestParameters, initOverrides);
+    async updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(requestParameters: UpdateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KommentarInfrastruktureinrichtungDto> {
+        const response = await this.updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
