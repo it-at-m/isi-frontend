@@ -294,7 +294,7 @@
         }
       }
     },
-    "/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita": {
+    "/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche": {
       "put": {
         "tags": ["Kommentare"],
         "summary": "Aktualisierung eines Kommentars für eine Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita",
@@ -634,7 +634,7 @@
         }
       }
     },
-    "/infrastruktureinrichtung/bedarfsmeldung_kita": {
+    "/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche": {
       "put": {
         "tags": ["Infrastruktureinrichtung"],
         "summary": "Aktualisierung einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita",
@@ -2328,7 +2328,7 @@
         }
       }
     },
-    "/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita/{id}": {
+    "/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/{id}": {
       "delete": {
         "tags": ["Kommentare"],
         "summary": "Löschen eines Kommentars einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita",
@@ -2399,7 +2399,7 @@
         }
       }
     },
-    "/infrastruktureinrichtung/bedarfsmeldung_kita/{id}": {
+    "/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/{id}": {
       "delete": {
         "tags": ["Infrastruktureinrichtung"],
         "summary": "Löschen einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita",

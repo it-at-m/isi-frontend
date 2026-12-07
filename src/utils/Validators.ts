@@ -470,9 +470,8 @@ export function findFaultInKinderkrippeForSave(kinderkrippe: KinderkrippeDto): s
   validationMessage = findFaultInInfrastruktureinrichtung(kinderkrippe);
   if (_.isNil(validationMessage)) {
     if (
-      (kinderkrippe.anlassPlanung === InfrastruktureinrichtungDtoAnlassPlanungEnum.NeubauBebauungsplan &&
-        _.isNil(kinderkrippe.sobonRelevant)) ||
-      kinderkrippe.sobonRelevant === UncertainBoolean.Unspecified
+      kinderkrippe.anlassPlanung === InfrastruktureinrichtungDtoAnlassPlanungEnum.NeubauBebauungsplan &&
+      (_.isNil(kinderkrippe.sobonRelevant) || kinderkrippe.sobonRelevant === UncertainBoolean.Unspecified)
     ) {
       validationMessage = "Bitte angeben, ob die Einrichtung SoBoN-relevant ist";
     }
@@ -485,9 +484,8 @@ export function findFaultInKindergartenForSave(kindergarten: KindergartenDto): s
   validationMessage = findFaultInInfrastruktureinrichtung(kindergarten);
   if (_.isNil(validationMessage)) {
     if (
-      (kindergarten.anlassPlanung === InfrastruktureinrichtungDtoAnlassPlanungEnum.NeubauBebauungsplan &&
-        _.isNil(kindergarten.sobonRelevant)) ||
-      kindergarten.sobonRelevant === UncertainBoolean.Unspecified
+      kindergarten.anlassPlanung === InfrastruktureinrichtungDtoAnlassPlanungEnum.NeubauBebauungsplan &&
+      (_.isNil(kindergarten.sobonRelevant) || kindergarten.sobonRelevant === UncertainBoolean.Unspecified)
     ) {
       validationMessage = "Bitte angeben, ob die Einrichtung SoBoN-relevant ist";
     }
