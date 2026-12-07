@@ -498,9 +498,8 @@ export function findFaultInHausFuerKinderForSave(hausFuerKinder: HausFuerKinderD
   validationMessage = findFaultInInfrastruktureinrichtung(hausFuerKinder);
   if (_.isNil(validationMessage)) {
     if (
-      (hausFuerKinder.anlassPlanung === InfrastruktureinrichtungDtoAnlassPlanungEnum.NeubauBebauungsplan &&
-        _.isNil(hausFuerKinder.sobonRelevant)) ||
-      hausFuerKinder.sobonRelevant === UncertainBoolean.Unspecified
+      hausFuerKinder.anlassPlanung === InfrastruktureinrichtungDtoAnlassPlanungEnum.NeubauBebauungsplan &&
+      (_.isNil(hausFuerKinder.sobonRelevant) || hausFuerKinder.sobonRelevant === UncertainBoolean.Unspecified)
     ) {
       validationMessage = "Bitte angeben, ob die Einrichtung SoBoN-relevant ist";
     }

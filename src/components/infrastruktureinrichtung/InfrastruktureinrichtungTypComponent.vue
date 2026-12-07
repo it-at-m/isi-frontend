@@ -175,6 +175,7 @@ function infrastruktureinrichtungTypByPermission(): LookupEntryDto[] {
       (infrastruktureinrichtungTyp) =>
         infrastruktureinrichtungTyp.key === InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe ||
         infrastruktureinrichtungTyp.key === InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten ||
+        infrastruktureinrichtungTyp.key === InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder ||
         infrastruktureinrichtungTyp.key === InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Unspecified,
     );
   }
