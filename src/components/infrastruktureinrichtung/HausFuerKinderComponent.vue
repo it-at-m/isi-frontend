@@ -244,7 +244,7 @@
         md="6"
       >
         <num-field
-          id="infrastruktureinrichtung_hausFuerKinder_hortlaetze_nach_be"
+          id="infrastruktureinrichtung_hausFuerKinder_hortplaetze_nach_be"
           v-model="hausFuerKinder.hortplaetzeNachBE"
           class="mx-3"
           label="Hortplätze nach BE"
@@ -300,10 +300,10 @@
         md="6"
       >
         <num-field
-          id="infrastruktureinrichtung_hausFuerKinder_ueberregionale_hortlaetze"
+          id="infrastruktureinrichtung_hausFuerKinder_ueberregionale_hortplaetze"
           v-model="hausFuerKinder.ueberregionaleHortplaetze"
           class="mx-3"
-          label="Überregionale Hortlätze"
+          label="Überregionale Hortplätze"
           integer
           :readonly="!isEditable"
           :class="isEditable ? '' : 'text-grey-lighten-1'"
