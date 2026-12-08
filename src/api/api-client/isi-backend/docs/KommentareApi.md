@@ -6,17 +6,17 @@ All URIs are relative to *http://localhost:8089*
 |------------- | ------------- | -------------|
 | [**createKommentarForBauvorhaben**](KommentareApi.md#createkommentarforbauvorhaben) | **POST** /kommentar/bauvorhaben | Anlegen eines neuen Kommentars für ein Bauvorhaben |
 | [**createKommentarForInfrastruktureinrichtung**](KommentareApi.md#createkommentarforinfrastruktureinrichtung) | **POST** /kommentar/infrastruktureinrichtung | Anlegen eines neuen Kommentars für eine Infrastruktureinrichtung |
-| [**createKommentarForInfrastruktureinrichtungBedarfsmeldungKita**](KommentareApi.md#createkommentarforinfrastruktureinrichtungbedarfsmeldungkita) | **POST** /kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche | Anlegen eines neuen Kommentars für eine Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita |
+| [**createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche**](KommentareApi.md#createkommentarforinfrastruktureinrichtungbedarfsmeldungkitaschuleflaeche) | **POST** /kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche | Anlegen eines neuen Kommentars für eine Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung |
 | [**createKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanung**](KommentareApi.md#createkommentarforinfrastruktureinrichtungbedarfsmeldungsozialplanung) | **POST** /kommentar/infrastruktureinrichtung/bedarfsmeldung_sozialplanung | Anlegen eines neuen Kommentars für eine Infrastruktureinrichtung für die Rolle Bedarfsmeldung Sozialplanung |
 | [**deleteKommentarForBauvorhaben**](KommentareApi.md#deletekommentarforbauvorhaben) | **DELETE** /kommentar/bauvorhaben/{id} | Löschen eines Kommentars eines Bauvorhabens |
 | [**deleteKommentarForInfrastruktureinrichtung**](KommentareApi.md#deletekommentarforinfrastruktureinrichtung) | **DELETE** /kommentar/infrastruktureinrichtung/{id} | Löschen eines Kommentars einer Infrastruktureinrichtung |
-| [**deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKita**](KommentareApi.md#deletekommentarforinfrastruktureinrichtungbedarfsmeldungkita) | **DELETE** /kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/{id} | Löschen eines Kommentars einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita |
+| [**deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche**](KommentareApi.md#deletekommentarforinfrastruktureinrichtungbedarfsmeldungkitaschuleflaeche) | **DELETE** /kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/{id} | Löschen eines Kommentars einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung |
 | [**deleteKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanung**](KommentareApi.md#deletekommentarforinfrastruktureinrichtungbedarfsmeldungsozialplanung) | **DELETE** /kommentar/infrastruktureinrichtung/bedarfsmeldung_sozialplanung/{id} | Löschen eines Kommentars einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Sozialplanung |
 | [**getKommentareForBauvorhaben**](KommentareApi.md#getkommentareforbauvorhaben) | **GET** /kommentar/all/bauvorhaben/{bauvorhabenId} | Holen der Kommentare eines Bauvorhabens |
 | [**getKommentareForInfrastruktureinrichtung**](KommentareApi.md#getkommentareforinfrastruktureinrichtung) | **GET** /kommentar/all/infrastruktureinrichtung/{infrastruktureinrichtungId} | Holen der Kommentare einer Infrastruktureinrichtung |
 | [**updateKommentarForBauvorhaben**](KommentareApi.md#updatekommentarforbauvorhaben) | **PUT** /kommentar/bauvorhaben | Aktualisierung eines Kommentars eines Bauvorhabens |
 | [**updateKommentarForInfrastruktureinrichtung**](KommentareApi.md#updatekommentarforinfrastruktureinrichtung) | **PUT** /kommentar/infrastruktureinrichtung | Aktualisierung eines Kommentars für eine Infrastruktureinrichtung |
-| [**updateKommentarForInfrastruktureinrichtungBedarfsmeldungKita**](KommentareApi.md#updatekommentarforinfrastruktureinrichtungbedarfsmeldungkita) | **PUT** /kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche | Aktualisierung eines Kommentars für eine Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita |
+| [**updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche**](KommentareApi.md#updatekommentarforinfrastruktureinrichtungbedarfsmeldungkitaschuleflaeche) | **PUT** /kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche | Aktualisierung eines Kommentars für eine Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung |
 | [**updateKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanung**](KommentareApi.md#updatekommentarforinfrastruktureinrichtungbedarfsmeldungsozialplanung) | **PUT** /kommentar/infrastruktureinrichtung/bedarfsmeldung_sozialplanung | Aktualisierung eines Kommentars für eine Infrastruktureinrichtung für die Rolle Bedarfsmeldung Sozialplanung |
 
 
@@ -155,11 +155,11 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
-## createKommentarForInfrastruktureinrichtungBedarfsmeldungKita
+## createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche
 
-> KommentarInfrastruktureinrichtungDto createKommentarForInfrastruktureinrichtungBedarfsmeldungKita(kommentarInfrastruktureinrichtungDto)
+> KommentarInfrastruktureinrichtungDto createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(kommentarInfrastruktureinrichtungDto)
 
-Anlegen eines neuen Kommentars für eine Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita
+Anlegen eines neuen Kommentars für eine Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung
 
 ### Example
 
@@ -168,7 +168,7 @@ import {
   Configuration,
   KommentareApi,
 } from '';
-import type { CreateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequest } from '';
+import type { CreateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest } from '';
 
 async function example() {
   console.log("🚀 Testing  SDK...");
@@ -177,10 +177,10 @@ async function example() {
   const body = {
     // KommentarInfrastruktureinrichtungDto
     kommentarInfrastruktureinrichtungDto: ...,
-  } satisfies CreateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequest;
+  } satisfies CreateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest;
 
   try {
-    const data = await api.createKommentarForInfrastruktureinrichtungBedarfsmeldungKita(body);
+    const data = await api.createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(body);
     console.log(data);
   } catch (error) {
     console.error(error);
@@ -425,11 +425,11 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
-## deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKita
+## deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche
 
-> deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKita(id)
+> deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(id)
 
-Löschen eines Kommentars einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita
+Löschen eines Kommentars einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung
 
 ### Example
 
@@ -438,7 +438,7 @@ import {
   Configuration,
   KommentareApi,
 } from '';
-import type { DeleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequest } from '';
+import type { DeleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest } from '';
 
 async function example() {
   console.log("🚀 Testing  SDK...");
@@ -447,10 +447,10 @@ async function example() {
   const body = {
     // string
     id: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
-  } satisfies DeleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequest;
+  } satisfies DeleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest;
 
   try {
-    const data = await api.deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKita(body);
+    const data = await api.deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(body);
     console.log(data);
   } catch (error) {
     console.error(error);
@@ -827,11 +827,11 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
-## updateKommentarForInfrastruktureinrichtungBedarfsmeldungKita
+## updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche
 
-> KommentarInfrastruktureinrichtungDto updateKommentarForInfrastruktureinrichtungBedarfsmeldungKita(kommentarInfrastruktureinrichtungDto)
+> KommentarInfrastruktureinrichtungDto updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(kommentarInfrastruktureinrichtungDto)
 
-Aktualisierung eines Kommentars für eine Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita
+Aktualisierung eines Kommentars für eine Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung
 
 ### Example
 
@@ -840,7 +840,7 @@ import {
   Configuration,
   KommentareApi,
 } from '';
-import type { UpdateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequest } from '';
+import type { UpdateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest } from '';
 
 async function example() {
   console.log("🚀 Testing  SDK...");
@@ -849,10 +849,10 @@ async function example() {
   const body = {
     // KommentarInfrastruktureinrichtungDto
     kommentarInfrastruktureinrichtungDto: ...,
-  } satisfies UpdateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaRequest;
+  } satisfies UpdateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest;
 
   try {
-    const data = await api.updateKommentarForInfrastruktureinrichtungBedarfsmeldungKita(body);
+    const data = await api.updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(body);
     console.log(data);
   } catch (error) {
     console.error(error);

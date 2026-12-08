@@ -254,13 +254,13 @@ const {
 const {
   getInfrastruktureinrichtungById,
   createInfrastruktureinrichtung,
-  createInfrastruktureinrichtungBedarfsmeldungKita,
+  createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche,
   createInfrastruktureinrichtungBedarfsmeldungSozialplanung,
   updateInfrastruktureinrichtung,
-  updateInfrastruktureinrichtungBedarfsmeldungKita,
+  updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche,
   updateInfrastruktureinrichtungBedarfsmeldungSozialplanung,
   deleteInfrastruktureinrichtungById,
-  deleteInfrastruktureinrichtungBedarfsmeldungKitaById,
+  deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById,
   deleteInfrastruktureinrichtungBedarfsmeldungSozialplanungById,
 } = useInfrastruktureinrichtungApi();
 const toast = useToast();
@@ -486,7 +486,7 @@ async function saveInfrastruktureinrichtung(): Promise<void> {
             case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe:
             case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten:
             case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder:
-              savedInfrastruktureinrichtung = await createInfrastruktureinrichtungBedarfsmeldungKita(
+              savedInfrastruktureinrichtung = await createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(
                 infrastruktureinrichtung.value,
               );
               break;
@@ -506,7 +506,7 @@ async function saveInfrastruktureinrichtung(): Promise<void> {
             case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe:
             case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten:
             case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder:
-              savedInfrastruktureinrichtung = await updateInfrastruktureinrichtungBedarfsmeldungKita(
+              savedInfrastruktureinrichtung = await updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(
                 infrastruktureinrichtung.value,
               );
               break;
@@ -536,7 +536,7 @@ async function deleteInfrastruktureinrichtung(): Promise<void> {
       case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe:
       case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten:
       case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder:
-        await deleteInfrastruktureinrichtungBedarfsmeldungKitaById(infrastruktureinrichtungId);
+        await deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById(infrastruktureinrichtungId);
         break;
       case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Nachbarschaftstreff:
         await deleteInfrastruktureinrichtungBedarfsmeldungSozialplanungById(infrastruktureinrichtungId);
