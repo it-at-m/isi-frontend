@@ -136,6 +136,15 @@
           />
         </v-col>
         <v-col
+          id="filler_01"
+          v-if="filler01Visible"
+          cols="12"
+          md="6"
+        >
+        </v-col>
+      </v-row>
+      <v-row justify="center">
+        <v-col
           v-if="einrichtungstraegerVisible"
           cols="12"
           md="6"
@@ -157,6 +166,8 @@
             :is-editable="isEditable"
           />
         </v-col>
+      </v-row>
+      <v-row justify="center">
         <v-col
           cols="12"
           md="12"
@@ -249,4 +260,9 @@ const kibigWebIdVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
 const miniKitaVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
 const integrationseinrichtungVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
 const linkKePlusVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
+const filler01Visible = computed(
+  () =>
+    infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
+    InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten,
+);
 </script>
