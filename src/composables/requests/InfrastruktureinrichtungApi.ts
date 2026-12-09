@@ -1,12 +1,15 @@
 import {
   type ApiResponse,
   type CreateInfrastruktureinrichtungRequest,
+  type CreateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest,
   type CreateInfrastruktureinrichtungBedarfsmeldungSozialplanungRequest,
   type DeleteInfrastruktureinrichtungByIdRequest,
+  type DeleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheByIdRequest,
   type DeleteInfrastruktureinrichtungBedarfsmeldungSozialplanungByIdRequest,
   type GetInfrastruktureinrichtungByIdRequest,
   type InfrastruktureinrichtungDto,
   type UpdateInfrastruktureinrichtungOperationRequest,
+  type UpdateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest,
   type UpdateInfrastruktureinrichtungBedarfsmeldungSozialplanungRequest,
   type UpdateInfrastruktureinrichtungRequest,
   InfrastruktureinrichtungApi,
@@ -70,6 +73,27 @@ export function useInfrastruktureinrichtungApi() {
     }
   }
 
+  async function createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(
+    dto: InfrastruktureinrichtungDto,
+  ): Promise<InfrastruktureinrichtungDto> {
+    // create
+    const requestObject: CreateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest = {
+      updateInfrastruktureinrichtungRequest: toBackendJson(dto) as unknown as UpdateInfrastruktureinrichtungRequest,
+    };
+    try {
+      const response =
+        await infrastruktureinrichtungApi.createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRaw(
+          requestObject,
+          RequestUtils.getPOSTConfig(),
+        );
+      const mapped = await mapResponse(response);
+      resetFormDirty();
+      return mapped;
+    } catch (error) {
+      throw handleError(error);
+    }
+  }
+
   async function createInfrastruktureinrichtungBedarfsmeldungSozialplanung(
     dto: InfrastruktureinrichtungDto,
   ): Promise<InfrastruktureinrichtungDto> {
@@ -102,6 +126,27 @@ export function useInfrastruktureinrichtungApi() {
         requestObject,
         RequestUtils.getPUTConfig(),
       );
+      const mapped = await mapResponse(response);
+      resetFormDirty();
+      return mapped;
+    } catch (error) {
+      throw handleError(error);
+    }
+  }
+
+  async function updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(
+    dto: InfrastruktureinrichtungDto,
+  ): Promise<InfrastruktureinrichtungDto> {
+    // update
+    const requestObject: UpdateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest = {
+      updateInfrastruktureinrichtungRequest: toBackendJson(dto) as unknown as UpdateInfrastruktureinrichtungRequest,
+    };
+    try {
+      const response =
+        await infrastruktureinrichtungApi.updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRaw(
+          requestObject,
+          RequestUtils.getPUTConfig(),
+        );
       const mapped = await mapResponse(response);
       resetFormDirty();
       return mapped;
@@ -146,6 +191,23 @@ export function useInfrastruktureinrichtungApi() {
     }
   }
 
+  async function deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById(id: string): Promise<void> {
+    const requestObject: DeleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheByIdRequest = {
+      id: id,
+    };
+    try {
+      const response =
+        await infrastruktureinrichtungApi.deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById(
+          requestObject,
+          RequestUtils.getDELETEConfig(),
+        );
+      resetFormDirty();
+      return response;
+    } catch (error) {
+      throw handleError(error);
+    }
+  }
+
   async function deleteInfrastruktureinrichtungBedarfsmeldungSozialplanungById(id: string): Promise<void> {
     const requestObject: DeleteInfrastruktureinrichtungBedarfsmeldungSozialplanungByIdRequest = {
       id: id,
@@ -165,10 +227,13 @@ export function useInfrastruktureinrichtungApi() {
   return {
     getInfrastruktureinrichtungById,
     createInfrastruktureinrichtung,
+    createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche,
     createInfrastruktureinrichtungBedarfsmeldungSozialplanung,
     updateInfrastruktureinrichtung,
+    updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche,
     updateInfrastruktureinrichtungBedarfsmeldungSozialplanung,
     deleteInfrastruktureinrichtungById,
+    deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById,
     deleteInfrastruktureinrichtungBedarfsmeldungSozialplanungById,
   };
 }
