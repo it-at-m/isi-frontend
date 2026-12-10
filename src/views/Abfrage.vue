@@ -264,6 +264,15 @@
         >
           Datenübernahme
         </v-btn>
+        <v-alert
+          v-if="isEntwurfHinweisVisible && isEditableByAbfrageerstellung"
+          id="abfrage_entwurf_hinweis"
+          type="info"
+          density="compact"
+          style="width: 200px; flex: 0 0 auto"
+        >
+          {{ entwurfHinweis }}
+        </v-alert>
         <v-spacer />
         <v-btn
           v-for="(transition, index) in possibleTransitions"
@@ -511,6 +520,17 @@ const isBaugenehmigungsverfahren = computed(
   () => artAbfrage.value === AbfrageDtoArtAbfrageEnum.Baugenehmigungsverfahren,
 );
 const isWeiteresVerfahren = computed(() => artAbfrage.value === AbfrageDtoArtAbfrageEnum.WeiteresVerfahren);
+/**
+ * Hinweis, welche Angaben zum Speichern als Entwurf erforderlich sind. Er wird nach dem ersten erfolgreichen Speichern ausgeblendet.
+ * Ein Baugenehmigungsverfahren hat keine Angabe zur SoBoN-Relevanz.
+ */
+const isEntwurfHinweisVisible = ref(true);
+const entwurfHinweis = computed(() => {
+  const pflichtangaben = isBaugenehmigungsverfahren.value
+    ? "Name der Abfrage und Bearbeitungsfrist"
+    : "Name der Abfrage, SoBoN-relevant und Bearbeitungsfrist";
+  return `Zum Speichern als Entwurf genügen: ${pflichtangaben}. Alle weiteren Pflichtfelder (*) werden erst bei der Freigabe geprüft.`;
+});
 const isBauleitplanverfahrenFormularOpen = computed(() => openForm.value === AbfrageFormType.BAULEITPLANVERFAHREN);
 const isBaugenehmigungsverfahrenFormularOpen = computed(
   () => openForm.value === AbfrageFormType.BAUGENEHMIGUNGSVERFAHREN,
@@ -917,6 +937,7 @@ async function handleSuccess(dto: AnyAbfrageDto, showToast: boolean): Promise<vo
   restoreSelectionAfterSave();
   // Beim Speichern eines Entwurfs blockieren fehlende Pflichtangaben nicht. Deren Markierungen werden daher entfernt.
   form.value?.resetValidation();
+  isEntwurfHinweisVisible.value = false;
   commonStore.enableButton();
 }
 

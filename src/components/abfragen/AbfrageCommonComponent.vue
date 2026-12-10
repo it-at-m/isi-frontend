@@ -2,15 +2,6 @@
   <div>
     <statusleiste-component :status="abfrage.statusAbfrage" />
     <field-group-card>
-      <v-alert
-        v-if="isEditable"
-        id="abfrage_entwurf_hinweis"
-        type="info"
-        density="compact"
-        class="mb-4"
-      >
-        {{ entwurfHinweis }}
-      </v-alert>
       <v-row justify="center">
         <v-col cols="12">
           <v-text-field
@@ -36,9 +27,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from "vue";
 import AbfrageModel from "@/types/model/abfrage/AbfrageModel";
-import { AbfrageDtoArtAbfrageEnum } from "@/api/api-client/isi-backend";
 import { pflichtfeld } from "@/utils/FieldValidationRules";
 import FieldGroupCard from "@/components/common/FieldGroupCard.vue";
 import StatusleisteComponent from "./StatusleisteComponent.vue";
@@ -53,16 +42,4 @@ const { formChanged } = useSaveLeave();
 const abfrage = defineModel<AbfrageModel>({ required: true });
 
 withDefaults(defineProps<Props>(), { isEditable: false, isNew: false });
-
-/**
- * Hinweis, welche Angaben zum Speichern als Entwurf erforderlich sind.
- * Ein Baugenehmigungsverfahren hat keine Angabe zur SoBoN-Relevanz.
- */
-const entwurfHinweis = computed(() => {
-  const pflichtangaben =
-    abfrage.value.artAbfrage === AbfrageDtoArtAbfrageEnum.Baugenehmigungsverfahren
-      ? "der Name der Abfrage und die Bearbeitungsfrist"
-      : "der Name der Abfrage, die Angabe 'SoBoN-relevant' und die Bearbeitungsfrist";
-  return `Zum Speichern als Entwurf sind nur ${pflichtangaben} erforderlich. Alle weiteren Pflichtfelder (*) werden erst bei der Freigabe geprüft.`;
-});
 </script>
