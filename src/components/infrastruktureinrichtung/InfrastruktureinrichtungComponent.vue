@@ -135,6 +135,8 @@
             :is-editable="isEditable"
           />
         </v-col>
+        <!-- Je nach ausgewähltem Infrastruktureinrichtungstyp wird eine unterschiedliche Anzahl von Eingabefeldern angezeigt.
+          Dies kann bei ungerader Anzahl dazu führen, dass ein einzelnes Element in einer Row mittig und nicht linksbündig dargestellt werden würde -->
         <v-col
           id="filler_01"
           v-if="filler01Visible"

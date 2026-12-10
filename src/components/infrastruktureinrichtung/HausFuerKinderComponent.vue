@@ -6,7 +6,7 @@
         md="6"
       >
         <num-field
-          id="infrastruktureinrichtung_kinderkrippe_gesamtplaetze_nach_be"
+          id="infrastruktureinrichtung_haus_fuer_kinder_gesamtplaetze_nach_be"
           v-model="hausFuerKinder.gesamtplaetzeNachBE"
           class="mx-3"
           label="Gesamtplätze nach BE"
@@ -20,7 +20,7 @@
         md="6"
       >
         <num-field
-          id="infrastruktureinrichtung_hausFuerKinder_kinderkrippenplaetze_nach_be"
+          id="infrastruktureinrichtung_haus_fuer_kinder_kinderkrippenplaetze_nach_be"
           v-model="hausFuerKinder.kinderkrippenplaetzeNachBE"
           class="mx-3"
           label="Kinderkrippenplätze nach BE"
@@ -34,7 +34,7 @@
         md="6"
       >
         <num-field
-          id="infrastruktureinrichtung_kinderkrippe_soll_belegung_kinderkrippenplaetze_ke_plus"
+          id="infrastruktureinrichtung_haus_fuer_kinder_soll_belegung_kinderkrippenplaetze_ke_plus"
           v-model="hausFuerKinder.sollBelegungKinderkrippenplaetzeKePlus"
           class="mx-3"
           label="Soll-Belegung Kinderkrippenplätze lt. ke+"
@@ -48,7 +48,7 @@
         md="6"
       >
         <num-field
-          id="infrastruktureinrichtung_kinderkrippe_soll_belegung_kinderkrippenplaetze"
+          id="infrastruktureinrichtung_haus_fuer_kinder_soll_belegung_kinderkrippenplaetze"
           v-model="hausFuerKinder.sollBelegungKinderkrippenplaetze"
           class="mx-3"
           label="Soll-Belegung Kinderkrippenplätze"
@@ -62,7 +62,7 @@
         md="6"
       >
         <num-field
-          id="infrastruktureinrichtung_kinderkrippe_belegung_kinderkrippenplaetze"
+          id="infrastruktureinrichtung_haus_fuer_kinder_belegung_kinderkrippenplaetze"
           v-model="hausFuerKinder.belegungKinderkrippenplaetze"
           class="mx-3"
           label="Belegung Kinderkrippenplätze"
@@ -76,7 +76,7 @@
         md="6"
       >
         <num-field
-          id="infrastruktureinrichtung_kinderkrippe_ueberregionale_kinderkrippenplaetze"
+          id="infrastruktureinrichtung_haus_fuer_kinder_ueberregionale_kinderkrippenplaetze"
           v-model="hausFuerKinder.ueberregionaleKinderkrippenplaetze"
           class="mx-3"
           label="Überregionale Kinderkrippenplätze"
@@ -90,7 +90,7 @@
         md="6"
       >
         <num-field
-          id="infrastruktureinrichtung_kinderkrippe_integrationsplaetze_kinderkrippe_ke_plus"
+          id="infrastruktureinrichtung_haus_fuer_kinder_integrationsplaetze_kinderkrippe_ke_plus"
           v-model="hausFuerKinder.integrationsplaetzeKinderkrippeKePlus"
           class="mx-3"
           label="Integrationsplätze Kinderkrippe lt. ke+"
@@ -104,7 +104,7 @@
         md="6"
       >
         <num-field
-          id="infrastruktureinrichtung_kinderkrippe_integrationsplaetze_kinderkirppe"
+          id="infrastruktureinrichtung_haus_fuer_kinder_integrationsplaetze_kinderkrippe"
           v-model="hausFuerKinder.integrationsplaetzeKinderkrippe"
           class="mx-3"
           label="Integrationsplätze Kinderkrippe"
@@ -118,7 +118,7 @@
         md="6"
       >
         <num-field
-          id="infrastruktureinrichtung_kinderkrippe_belegung_integrationsplaetze_kinderkrippe_ke_plus"
+          id="infrastruktureinrichtung_haus_fuer_kinder_belegung_integrationsplaetze_kinderkrippe"
           v-model="hausFuerKinder.belegungIntegrationsplaetzeKinderkrippe"
           class="mx-3"
           label="Belegung Integrationsplätze Kinderkrippe"
@@ -132,7 +132,7 @@
         md="6"
       >
         <num-field
-          id="infrastruktureinrichtung_kindergarten_kindergartenplaetze_nach_be"
+          id="infrastruktureinrichtung_haus_fuer_kinder_kindergartenplaetze_nach_be"
           v-model="hausFuerKinder.kindergartenplaetzeNachBE"
           class="mx-3"
           label="Kindergartenplätze nach BE"
@@ -146,7 +146,7 @@
         md="6"
       >
         <num-field
-          id="infrastruktureinrichtung_kindergarten_soll_belegung_kindergartenplaetze_ke_plus"
+          id="infrastruktureinrichtung_haus_fuer_kinder_soll_belegung_kindergartenplaetze_ke_plus"
           v-model="hausFuerKinder.sollBelegungKindergartenplaetzeKePlus"
           class="mx-3"
           label="Soll-Belegung Kindergartenplätze lt. ke+"
@@ -160,7 +160,7 @@
         md="6"
       >
         <num-field
-          id="infrastruktureinrichtung_kindergarten_soll_belegung_kindergartenplaetze"
+          id="infrastruktureinrichtung_haus_fuer_kinder_soll_belegung_kindergartenplaetze"
           v-model="hausFuerKinder.sollBelegungKindergartenplaetze"
           class="mx-3"
           label="Soll-Belegung Kindergartenplätze"
@@ -174,7 +174,7 @@
         md="6"
       >
         <num-field
-          id="infrastruktureinrichtung_kindergarten_belegung_kindergartenplaetze"
+          id="infrastruktureinrichtung_haus_fuer_kinder_belegung_kindergartenplaetze"
           v-model="hausFuerKinder.belegungKindergartenplaetze"
           class="mx-3"
           label="Belegung Kindergartenplätze"
@@ -188,7 +188,7 @@
         md="6"
       >
         <num-field
-          id="infrastruktureinrichtung_kindergarten_ueberregionale_kindergartenplaetze"
+          id="infrastruktureinrichtung_haus_fuer_kinder_ueberregionale_kindergartenplaetze"
           v-model="hausFuerKinder.ueberregionaleKindergartenplaetze"
           class="mx-3"
           label="Überregionale Kindergartenplätze"
@@ -202,7 +202,7 @@
         md="6"
       >
         <num-field
-          id="infrastruktureinrichtung_kindergarten_integrationsplaetze_kindergarten_ke_plus"
+          id="infrastruktureinrichtung_haus_fuer_kinder_integrationsplaetze_kindergarten_ke_plus"
           v-model="hausFuerKinder.integrationsplaetzeKindergartenKePlus"
           class="mx-3"
           label="Integrationsplätze Kindergarten lt. ke+"
@@ -216,7 +216,7 @@
         md="6"
       >
         <num-field
-          id="infrastruktureinrichtung_kindergarten_integrationsplaetze_kindergarten"
+          id="infrastruktureinrichtung_haus_fuer_kinder_integrationsplaetze_kindergarten"
           v-model="hausFuerKinder.integrationsplaetzeKindergarten"
           class="mx-3"
           label="Integrationsplätze Kindergarten"
@@ -230,7 +230,7 @@
         md="6"
       >
         <num-field
-          id="infrastruktureinrichtung_kindergarten_belegung_integrationsplaetze_kindergarten_ke_plus"
+          id="infrastruktureinrichtung_haus_fuer_kinder_belegung_integrationsplaetze_kindergarten"
           v-model="hausFuerKinder.belegungIntegrationsplaetzeKindergarten"
           class="mx-3"
           label="Belegung Integrationsplätze Kindergarten"
@@ -351,6 +351,7 @@
           :class="isEditable ? '' : 'text-grey-lighten-1'"
         />
       </v-col>
+      <!-- Platzhalter (Fülltext), damit „Belegung der Integrationsplätze im Hort“ nicht mittig, sondern linksbündig dargestellt wird -->
       <v-col
         cols="12"
         md="6"
@@ -362,15 +363,12 @@
 <script setup lang="ts">
 import HausFuerKinderModel from "@/types/model/infrastruktureinrichtung/HausFuerKinderModel";
 import FieldGroupCard from "@/components/common/FieldGroupCard.vue";
-import { useLookupStore } from "@/stores/LookupStore";
 import NumField from "@/components/common/NumField.vue";
 
 interface Props {
   isEditable?: boolean;
-  isEinrichtungstraegerRequired?: boolean;
 }
 
-const lookupStore = useLookupStore();
-withDefaults(defineProps<Props>(), { isEditable: false, isEinrichtungstraegerRequired: false });
+withDefaults(defineProps<Props>(), { isEditable: false });
 const hausFuerKinder = defineModel<HausFuerKinderModel>({ required: true });
 </script>
