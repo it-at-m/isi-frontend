@@ -4,7 +4,6 @@
     ref="miniKitaCheckbox"
     v-model="infrastruktureinrichtung.miniKita"
     :disabled="!isEditable"
-    class="mx-3"
     color="primary"
     label="Mini-Kita"
     hide-details

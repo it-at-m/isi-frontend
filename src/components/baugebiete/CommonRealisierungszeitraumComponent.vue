@@ -10,7 +10,6 @@
           v-model="baugebiet.realisierungVon"
           :readonly="!isEditable"
           label="Realisierung von (JJJJ)"
-          class="mx-3"
           :min="abfragevarianteRealisierungVonOr1900"
           :max="2100"
           integer
@@ -32,7 +31,6 @@
           v-model="calcRealisierungBis"
           :disabled="true"
           label="Realisierung bis (JJJJ)"
-          class="mx-3"
           year
           maxlength="4"
         />

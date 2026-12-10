@@ -9,7 +9,6 @@
           <num-field
             id="infrastruktureinrichtung_kinderkrippe_gesamtplaetze_nach_be"
             v-model="kinderkrippe.gesamtplaetzeNachBE"
-            class="mx-3"
             label="Gesamtplätze nach BE"
             integer
             :readonly="!isEditable"
@@ -23,7 +22,6 @@
           <num-field
             id="infrastruktureinrichtung_kinderkrippe_kinderkrippenplaetze_nach_be"
             v-model="kinderkrippe.kinderkrippenplaetzeNachBE"
-            class="mx-3"
             label="Kinderkrippenplätze nach BE"
             integer
             :readonly="!isEditable"
@@ -37,7 +35,6 @@
           <num-field
             id="infrastruktureinrichtung_kinderkrippe_soll_belegung_kinderkrippenplaetze_ke_plus"
             v-model="kinderkrippe.sollBelegungKinderkrippenplaetzeKePlus"
-            class="mx-3"
             label="Soll-Belegung Kinderkrippenplätze lt. ke+"
             integer
             :readonly="!isEditable"
@@ -51,7 +48,6 @@
           <num-field
             id="infrastruktureinrichtung_kinderkrippe_soll_belegung_kinderkrippenplaetze"
             v-model="kinderkrippe.sollBelegungKinderkrippenplaetze"
-            class="mx-3"
             label="Soll-Belegung Kinderkrippenplätze"
             integer
             :readonly="!isEditable"
@@ -65,7 +61,6 @@
           <num-field
             id="infrastruktureinrichtung_kinderkrippe_belegung_kinderkrippenplaetze"
             v-model="kinderkrippe.belegungKinderkrippenplaetze"
-            class="mx-3"
             label="Belegung Kinderkrippenplätze"
             integer
             :readonly="!isEditable"
@@ -79,7 +74,6 @@
           <num-field
             id="infrastruktureinrichtung_kinderkrippe_ueberregionale_kinderkrippenplaetze"
             v-model="kinderkrippe.ueberregionaleKinderkrippenplaetze"
-            class="mx-3"
             label="Überregionale Kinderkrippenplätze"
             integer
             :readonly="!isEditable"
@@ -93,7 +87,6 @@
           <num-field
             id="infrastruktureinrichtung_kinderkrippe_integrationsplaetze_kinderkrippe_ke_plus"
             v-model="kinderkrippe.integrationsplaetzeKinderkrippeKePlus"
-            class="mx-3"
             label="Integrationsplätze Kinderkrippe lt. ke+"
             integer
             :readonly="!isEditable"
@@ -107,7 +100,6 @@
           <num-field
             id="infrastruktureinrichtung_kinderkrippe_integrationsplaetze_kinderkirppe"
             v-model="kinderkrippe.integrationsplaetzeKinderkrippe"
-            class="mx-3"
             label="Integrationsplätze Kinderkrippe"
             integer
             :readonly="!isEditable"
@@ -121,7 +113,6 @@
           <num-field
             id="infrastruktureinrichtung_kinderkrippe_belegung_integrationsplaetze_kinderkrippe_ke_plus"
             v-model="kinderkrippe.belegungIntegrationsplaetzeKinderkrippe"
-            class="mx-3"
             label="Belegung Integrationsplätze Kinderkrippe"
             integer
             :readonly="!isEditable"

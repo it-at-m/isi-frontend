@@ -11,7 +11,6 @@
           v-model="baugebiet.weGeplant"
           :readonly="!isEditable"
           :rules="[validateWohneinheiten(abfragevariante)]"
-          class="mx-3"
           label="Geplante Anzahl Wohneinheiten"
           integer
           :class="isEditable ? '' : 'text-grey-lighten-1'"
@@ -26,7 +25,6 @@
           ref="weBaurechtlichGenehmigtField"
           v-model="baugebiet.weBaurechtlichGenehmigt"
           :readonly="!isEditable"
-          class="mx-3"
           label="Baurechtlich genehmigt"
           integer
           :class="isEditable ? '' : 'text-grey-lighten-1'"
@@ -41,7 +39,6 @@
           ref="weBaurechtlichFestgesetztField"
           v-model="baugebiet.weBaurechtlichFestgesetzt"
           :readonly="!isEditable"
-          class="mx-3"
           label="Baurechtlich festgesetzt"
           integer
           :class="isEditable ? '' : 'text-grey-lighten-1'"
