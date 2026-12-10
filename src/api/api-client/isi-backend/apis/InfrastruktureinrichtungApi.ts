@@ -31,11 +31,25 @@ export interface CreateInfrastruktureinrichtungRequest {
     updateInfrastruktureinrichtungRequest: UpdateInfrastruktureinrichtungRequest;
 }
 
+export interface CreateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest {
+    /**
+     * 
+     */
+    updateInfrastruktureinrichtungRequest: UpdateInfrastruktureinrichtungRequest;
+}
+
 export interface CreateInfrastruktureinrichtungBedarfsmeldungSozialplanungRequest {
     /**
      * 
      */
     updateInfrastruktureinrichtungRequest: UpdateInfrastruktureinrichtungRequest;
+}
+
+export interface DeleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheByIdRequest {
+    /**
+     * 
+     */
+    id: string;
 }
 
 export interface DeleteInfrastruktureinrichtungBedarfsmeldungSozialplanungByIdRequest {
@@ -60,6 +74,13 @@ export interface GetInfrastruktureinrichtungByIdRequest {
 }
 
 export interface UpdateInfrastruktureinrichtungOperationRequest {
+    /**
+     * 
+     */
+    updateInfrastruktureinrichtungRequest: UpdateInfrastruktureinrichtungRequest;
+}
+
+export interface UpdateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest {
     /**
      * 
      */
@@ -126,6 +147,53 @@ export class InfrastruktureinrichtungApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche without sending the request
+     */
+    async createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequestOpts(requestParameters: CreateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['updateInfrastruktureinrichtungRequest'] == null) {
+            throw new runtime.RequiredError(
+                'updateInfrastruktureinrichtungRequest',
+                'Required parameter "updateInfrastruktureinrichtungRequest" was null or undefined when calling createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: UpdateInfrastruktureinrichtungRequestToJSON(requestParameters['updateInfrastruktureinrichtungRequest']),
+        };
+    }
+
+    /**
+     * Anlegen einer neuen Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung
+     */
+    async createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRaw(requestParameters: CreateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateInfrastruktureinrichtungRequest>> {
+        const requestOptions = await this.createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => UpdateInfrastruktureinrichtungRequestFromJSON(jsonValue));
+    }
+
+    /**
+     * Anlegen einer neuen Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung
+     */
+    async createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(requestParameters: CreateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateInfrastruktureinrichtungRequest> {
+        const response = await this.createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for createInfrastruktureinrichtungBedarfsmeldungSozialplanung without sending the request
      */
     async createInfrastruktureinrichtungBedarfsmeldungSozialplanungRequestOpts(requestParameters: CreateInfrastruktureinrichtungBedarfsmeldungSozialplanungRequest): Promise<runtime.RequestOpts> {
@@ -170,6 +238,50 @@ export class InfrastruktureinrichtungApi extends runtime.BaseAPI {
     async createInfrastruktureinrichtungBedarfsmeldungSozialplanung(requestParameters: CreateInfrastruktureinrichtungBedarfsmeldungSozialplanungRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateInfrastruktureinrichtungRequest> {
         const response = await this.createInfrastruktureinrichtungBedarfsmeldungSozialplanungRaw(requestParameters, initOverrides);
         return await response.value();
+    }
+
+    /**
+     * Creates request options for deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById without sending the request
+     */
+    async deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheByIdRequestOpts(requestParameters: DeleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheByIdRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Löschen einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung
+     */
+    async deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheByIdRaw(requestParameters: DeleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheByIdRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Löschen einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung
+     */
+    async deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById(requestParameters: DeleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheByIdRaw(requestParameters, initOverrides);
     }
 
     /**
@@ -349,6 +461,53 @@ export class InfrastruktureinrichtungApi extends runtime.BaseAPI {
      */
     async updateInfrastruktureinrichtung(requestParameters: UpdateInfrastruktureinrichtungOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateInfrastruktureinrichtungRequest> {
         const response = await this.updateInfrastruktureinrichtungRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche without sending the request
+     */
+    async updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequestOpts(requestParameters: UpdateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['updateInfrastruktureinrichtungRequest'] == null) {
+            throw new runtime.RequiredError(
+                'updateInfrastruktureinrichtungRequest',
+                'Required parameter "updateInfrastruktureinrichtungRequest" was null or undefined when calling updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche`;
+
+        return {
+            path: urlPath,
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: UpdateInfrastruktureinrichtungRequestToJSON(requestParameters['updateInfrastruktureinrichtungRequest']),
+        };
+    }
+
+    /**
+     * Aktualisierung einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung
+     */
+    async updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRaw(requestParameters: UpdateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateInfrastruktureinrichtungRequest>> {
+        const requestOptions = await this.updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => UpdateInfrastruktureinrichtungRequestFromJSON(jsonValue));
+    }
+
+    /**
+     * Aktualisierung einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung
+     */
+    async updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(requestParameters: UpdateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateInfrastruktureinrichtungRequest> {
+        const response = await this.updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

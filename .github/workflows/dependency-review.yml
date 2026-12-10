@@ -9,4 +9,4 @@ jobs:
   dependency-review:
     runs-on: ubuntu-latest
     steps:
-      - uses: it-at-m/lhm_actions/action-templates/actions/action-dependency-review@808f574bd8867b31524b254679fc34fb1fd78ea2 # v1.6.2
+      - uses: it-at-m/lhm_actions/action-templates/actions/action-dependency-review@4485daa4781dde13e7d9d5f4d8acbe33f993299c # v1.7.0

@@ -46,6 +46,13 @@
           <v-icon size="x-large">{{ expanded ? "mdi-arrow-collapse" : "mdi-arrow-expand" }}</v-icon>
         </button>
       </l-control>
+      <!-- Liegt innerhalb des Karten-Containers, damit der Inhalt auch in der erweiterten Ansicht sichtbar ist. -->
+      <div
+        v-if="$slots.overlay"
+        class="map-overlay"
+      >
+        <slot name="overlay" />
+      </div>
     </div>
   </v-sheet>
   <v-dialog
@@ -72,9 +79,8 @@ import type { Feature } from "geojson";
 import L, { type GeoJSONOptions, type LatLngBoundsLiteral, type LatLngLiteral, Layer, LatLngBounds } from "leaflet";
 import LControl from "./LControl.vue";
 import "leaflet.nontiledlayer";
-import "leaflet.markercluster";
+import { MarkerClusterGroup } from "leaflet.markercluster";
 import "leaflet.markercluster/dist/MarkerCluster.Default.css";
-import "leaflet.markercluster/dist/MarkerCluster.css";
 import "leaflet/dist/leaflet.css";
 import "leaflet-groupedlayercontrol";
 import "leaflet-groupedlayercontrol/dist/leaflet.groupedlayercontrol.min.css";
@@ -144,7 +150,7 @@ let map: L.Map;
 let layerControl: L.Control.Layers;
 let alreadyAddedLayersForLayerControl: Map<string, Layer> | undefined;
 let firstGeoJsonFeatureAdded = false;
-let mapMarkerClusterGroup = L.markerClusterGroup();
+let mapMarkerClusterGroup = new MarkerClusterGroup();
 let mapResizeObserver: ResizeObserver | undefined;
 
 onMounted(() => {
@@ -198,7 +204,7 @@ watch(() => props.layersForLayerControl, updateLayerControlWithCustomLayers, { d
 
 function addGeoJsonToMap(): void {
   (map as L.Map).removeLayer(mapMarkerClusterGroup);
-  mapMarkerClusterGroup = L.markerClusterGroup().addTo(map);
+  mapMarkerClusterGroup = new MarkerClusterGroup().addTo(map);
   L.geoJSON(props.geoJson, props.geoJsonOptions).addTo(mapMarkerClusterGroup);
 }
 
@@ -286,6 +292,18 @@ function onAcceptSelectedGeoJson(event: MouseEvent): void {
 </script>
 
 <style scoped>
+/* Oben mittig über der Karte (z-index über Leaflet-Panes und -Controls). Klicks gehen an die Karte durch. */
+.map-overlay {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 140px);
+  max-width: 420px;
+  z-index: 1000;
+  pointer-events: none;
+}
+
 .map-control {
   width: 44px;
   height: 44px;

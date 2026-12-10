@@ -2,7 +2,7 @@
   "_comment": "TEMPORARY TRANSITIVE DEPENDENCY OVERRIDES FOR SECURITY FIXES",
   "overrides": {
     "vitepress": {
-      "vite": "6.4.5"
+      "vite": "6.4.6"
     },
     "vitepress-plugin-mermaid": {
       "mermaid": "$mermaid"
@@ -14,7 +14,7 @@
       "re2js": "2.10.0"
     },
     "markdownlint-cli": {
-      "minimatch": "11.0.8"
+      "minimatch": "11.0.12"
     }
   },
   "name": "refarch-templates-docs",
@@ -23,7 +23,7 @@
   "private": true,
   "license": "MIT",
   "engines": {
-    "node": ">=24.11 <25",
+    "node": ">=24.11 <27",
     "npm": ">=11.6 <13"
   },
   "scripts": {
@@ -34,9 +34,9 @@
   },
   "devDependencies": {
     "@muenchen/prettier-codeformat": "1.0.2",
-    "markdownlint-cli": "0.50.0",
+    "markdownlint-cli": "0.50.1",
     "mermaid": "12.3.0",
-    "prettier": "3.9.10",
+    "prettier": "3.10.1",
     "vitepress": "1.6.4",
     "vitepress-plugin-mermaid": "2.0.17"
   }

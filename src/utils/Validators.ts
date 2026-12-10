@@ -12,6 +12,7 @@ import {
   GsNachmittagBetreuungDto,
   HausFuerKinderDto,
   InfrastruktureinrichtungDto,
+  InfrastruktureinrichtungDtoAnlassPlanungEnum,
   InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum,
   KindergartenDto,
   KinderkrippeDto,
@@ -211,7 +212,7 @@ export function findFaultInAbfragevariante(
       abfragevariante.sobonOrientierungswertJahrPlanungsursaechlich ===
         AbfragevarianteBauleitplanverfahrenDtoSobonOrientierungswertJahrPlanungsursaechlichEnum.Unspecified
     ) {
-      return "Bitte für die Bedarfsberechnung das Jahr für die SoBoN-Orientierungwerte angeben";
+      return "Bitte für die Bedarfsberechnung das Jahr für die SoBoN-Orientierungswerte angeben";
     }
   }
   if (
@@ -468,11 +469,12 @@ export function findFaultInKinderkrippeForSave(kinderkrippe: KinderkrippeDto): s
   let validationMessage: string | null;
   validationMessage = findFaultInInfrastruktureinrichtung(kinderkrippe);
   if (_.isNil(validationMessage)) {
-    validationMessage = findFaultForWohnungsnahePlaetze(
-      "Kinderkrippenplätze",
-      kinderkrippe.anzahlKinderkrippePlaetze,
-      kinderkrippe.wohnungsnaheKinderkrippePlaetze,
-    );
+    if (
+      kinderkrippe.anlassPlanung === InfrastruktureinrichtungDtoAnlassPlanungEnum.NeubauBebauungsplan &&
+      (_.isNil(kinderkrippe.sobonRelevant) || kinderkrippe.sobonRelevant === UncertainBoolean.Unspecified)
+    ) {
+      validationMessage = "Bitte angeben, ob die Einrichtung SoBoN-relevant ist";
+    }
   }
   return validationMessage;
 }
@@ -481,11 +483,12 @@ export function findFaultInKindergartenForSave(kindergarten: KindergartenDto): s
   let validationMessage: string | null;
   validationMessage = findFaultInInfrastruktureinrichtung(kindergarten);
   if (_.isNil(validationMessage)) {
-    validationMessage = findFaultForWohnungsnahePlaetze(
-      "Kindergartenplätze",
-      kindergarten.anzahlKindergartenPlaetze,
-      kindergarten.wohnungsnaheKindergartenPlaetze,
-    );
+    if (
+      kindergarten.anlassPlanung === InfrastruktureinrichtungDtoAnlassPlanungEnum.NeubauBebauungsplan &&
+      (_.isNil(kindergarten.sobonRelevant) || kindergarten.sobonRelevant === UncertainBoolean.Unspecified)
+    ) {
+      validationMessage = "Bitte angeben, ob die Einrichtung SoBoN-relevant ist";
+    }
   }
   return validationMessage;
 }
