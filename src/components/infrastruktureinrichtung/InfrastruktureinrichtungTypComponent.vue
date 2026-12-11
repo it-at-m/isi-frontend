@@ -9,7 +9,6 @@
           <v-select
             id="infrastruktureinrichtung_infrastruktureinrichtungart_dropdown"
             v-model="infrastruktureinrichtungArt"
-            class="mx-3"
             :items="infrastruktureinrichtungArtList"
             variant="underlined"
             item-value="key"
@@ -25,7 +24,6 @@
           <v-select
             id="infrastruktureinrichtung_infrastruktureinrichtungtyp_dropdown"
             v-model="infrastruktureinrichtungTyp"
-            class="mx-3"
             :items="infrastruktureinrichtungTypList"
             variant="underlined"
             item-value="key"

@@ -4,7 +4,6 @@
     ref="muenchnerKitafoerderungCheckbox"
     v-model="infrastruktureinrichtung.muenchnerKitafoerderung"
     :disabled="!isEditable"
-    class="mx-3"
     color="primary"
     label="Münchner Kitaförderung"
     Kitaförderung
