@@ -98,7 +98,7 @@
           md="6"
         >
           <num-field
-            id="infrastruktureinrichtung_kinderkrippe_integrationsplaetze_kinderkirppe"
+            id="infrastruktureinrichtung_kinderkrippe_integrationsplaetze_kinderkrippe"
             v-model="kinderkrippe.integrationsplaetzeKinderkrippe"
             label="Integrationsplätze Kinderkrippe"
             integer

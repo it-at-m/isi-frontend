@@ -497,25 +497,12 @@ export function findFaultInHausFuerKinderForSave(hausFuerKinder: HausFuerKinderD
   let validationMessage: string | null;
   validationMessage = findFaultInInfrastruktureinrichtung(hausFuerKinder);
   if (_.isNil(validationMessage)) {
-    validationMessage = findFaultForWohnungsnahePlaetze(
-      "Kinderkrippenplätze",
-      hausFuerKinder.anzahlKinderkrippePlaetze,
-      hausFuerKinder.wohnungsnaheKinderkrippePlaetze,
-    );
-  }
-  if (_.isNil(validationMessage)) {
-    validationMessage = findFaultForWohnungsnahePlaetze(
-      "Kindergartenplätze",
-      hausFuerKinder.anzahlKindergartenPlaetze,
-      hausFuerKinder.wohnungsnaheKindergartenPlaetze,
-    );
-  }
-  if (_.isNil(validationMessage)) {
-    validationMessage = findFaultForWohnungsnahePlaetze(
-      "Hortplätze",
-      hausFuerKinder.anzahlHortPlaetze,
-      hausFuerKinder.wohnungsnaheHortPlaetze,
-    );
+    if (
+      hausFuerKinder.anlassPlanung === InfrastruktureinrichtungDtoAnlassPlanungEnum.NeubauBebauungsplan &&
+      (_.isNil(hausFuerKinder.sobonRelevant) || hausFuerKinder.sobonRelevant === UncertainBoolean.Unspecified)
+    ) {
+      validationMessage = "Bitte angeben, ob die Einrichtung SoBoN-relevant ist";
+    }
   }
   return validationMessage;
 }

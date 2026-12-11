@@ -141,6 +141,7 @@ async function saveKommentar(
         switch (props.infrastruktureinrichtungTyp) {
           case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe:
           case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten:
+          case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder:
             savedKommentar =
               await kommentarApi.createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(kommentar);
             break;
@@ -165,6 +166,7 @@ async function saveKommentar(
         switch (props.infrastruktureinrichtungTyp) {
           case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe:
           case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten:
+          case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder:
             savedKommentar =
               await kommentarApi.updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(kommentar);
             break;
@@ -219,6 +221,7 @@ async function deleteKommentar(
       switch (props.infrastruktureinrichtungTyp) {
         case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe:
         case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten:
+        case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder:
           await kommentarApi.deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(kommentar.id);
           break;
         case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Nachbarschaftstreff:
