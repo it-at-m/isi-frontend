@@ -80,6 +80,9 @@ describe("Validators Test", () => {
     entwurf.sobonRelevant = UncertainBoolean.Unspecified;
     expect(findFaultInAbfrageForEntwurf(entwurf)).toBe("Bitte angeben ob die Abfrage SoBoN-relevant ist");
 
+    entwurf.sobonRelevant = undefined;
+    expect(findFaultInAbfrageForEntwurf(entwurf)).toBe("Bitte angeben ob die Abfrage SoBoN-relevant ist");
+
     entwurf.sobonRelevant = UncertainBoolean.True;
     entwurf.fristBearbeitung = new Date(0);
     expect(findFaultInAbfrageForEntwurf(entwurf)).toBe(

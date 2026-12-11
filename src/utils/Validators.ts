@@ -77,6 +77,10 @@ export function findFaultInAbfrageForSave(abfrage: AnyAbfrageModel): string | nu
   }
 }
 
+function isSobonRelevantUnspecified(abfrage: BauleitplanverfahrenModel | WeiteresVerfahrenModel): boolean {
+  return _.isNil(abfrage.sobonRelevant) || abfrage.sobonRelevant === UncertainBoolean.Unspecified;
+}
+
 /**
  * Prüfung beim Speichern einer Abfrage als Entwurf im Status ANGELEGT.
  * Die Pflichtangaben werden erst vor dem Statusübergang über {@link findFaultInAbfrageForSave} geprüft.
@@ -91,7 +95,7 @@ export function findFaultInAbfrageForEntwurf(abfrage: AnyAbfrageModel): string |
   }
   if (
     abfrage.artAbfrage !== AbfrageDtoArtAbfrageEnum.Baugenehmigungsverfahren &&
-    (abfrage as BauleitplanverfahrenModel | WeiteresVerfahrenModel).sobonRelevant === UncertainBoolean.Unspecified
+    isSobonRelevantUnspecified(abfrage as BauleitplanverfahrenModel | WeiteresVerfahrenModel)
   ) {
     return "Bitte angeben ob die Abfrage SoBoN-relevant ist";
   }

@@ -154,11 +154,7 @@
 import { ref, watch, computed } from "vue";
 import FieldGroupCard from "@/components/common/FieldGroupCard.vue";
 import BaugenehmigungsverfahrenModel from "@/types/model/abfrage/BaugenehmigungsverfahrenModel";
-import {
-  AbfrageDto,
-  BaugenehmigungsverfahrenDtoVerfahrensstandEnum,
-  BauvorhabenDto,
-} from "@/api/api-client/isi-backend";
+import { BaugenehmigungsverfahrenDtoVerfahrensstandEnum, BauvorhabenDto } from "@/api/api-client/isi-backend";
 import { pflichtfeld, notUnspecified } from "@/utils/FieldValidationRules";
 import DatePicker from "@/components/common/DatePicker.vue";
 import { useLookupStore } from "@/stores/LookupStore";

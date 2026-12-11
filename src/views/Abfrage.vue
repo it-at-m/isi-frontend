@@ -342,7 +342,6 @@ import {
   BaugenehmigungsverfahrenEinplanungBedarfeDto,
   WeiteresVerfahrenEinplanungBedarfeDto,
   WeiteresVerfahrenAngelegtDto,
-  BauleitplanverfahrenDto,
 } from "@/api/api-client/isi-backend";
 import AbfrageNavigationTree from "@/components/abfragen/AbfrageNavigationTree.vue";
 import BauleitplanverfahrenComponent from "@/components/abfragen/bauleitplanverfahren/BauleitplanverfahrenComponent.vue";
@@ -529,7 +528,7 @@ const entwurfHinweis = computed(() => {
   const pflichtangaben = isBaugenehmigungsverfahren.value
     ? "Name der Abfrage und Bearbeitungsfrist"
     : "Name der Abfrage, SoBoN-relevant und Bearbeitungsfrist";
-  return `Zum Speichern als Entwurf genügen: ${pflichtangaben}. Alle weiteren Pflichtfelder (*) werden erst bei der Freigabe geprüft.`;
+  return `Zum Speichern als Entwurf genügen: ${pflichtangaben}. Angelegte Bauabschnitte, Baugebiete und Bauraten müssen vollständig sein, alle weiteren Pflichtfelder (*) werden erst bei der Freigabe geprüft.`;
 });
 const isBauleitplanverfahrenFormularOpen = computed(() => openForm.value === AbfrageFormType.BAULEITPLANVERFAHREN);
 const isBaugenehmigungsverfahrenFormularOpen = computed(
