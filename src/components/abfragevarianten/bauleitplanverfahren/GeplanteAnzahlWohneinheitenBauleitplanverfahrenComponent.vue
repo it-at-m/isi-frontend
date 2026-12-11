@@ -10,7 +10,6 @@
           ref="weGesamtField"
           v-model="abfragevariante.weGesamt"
           :readonly="!isEditable"
-          class="mx-3"
           label="Gesamt"
           integer
           :class="isEditable ? '' : 'text-grey-lighten-1'"
@@ -35,7 +34,6 @@
             ref="weSonderwohnformenCheckbox"
             v-model="abfragevariante.weSonderwohnformen"
             :disabled="!isEditable"
-            class="mx-3"
             color="primary"
             label="Zusätzlich Sonderwohnformen"
             hide-details
@@ -78,7 +76,6 @@
               ref="weStudentenwohnungenField"
               v-model="abfragevariante.weStudentischesWohnen"
               :readonly="!isEditable"
-              class="mx-3"
               label="Studierendenwohnungen"
               integer
               :class="isEditable ? '' : 'text-grey-lighten-1'"
@@ -93,7 +90,6 @@
               ref="weSeniorInnenWohnungenField"
               v-model="abfragevariante.weSeniorinnenWohnen"
               :readonly="!isEditable"
-              class="mx-3"
               label="Senior*innenwohnungen"
               integer
               :class="isEditable ? '' : 'text-grey-lighten-1'"
@@ -117,7 +113,6 @@
               ref="weNichtInfrastrukturRelevanteWohnungenField"
               v-model="abfragevariante.weWeiteresNichtInfrastrukturrelevantesWohnen"
               :readonly="!isEditable"
-              class="mx-3"
               label="Weitere nicht-infrastrukturrelevante Wohnungen"
               integer
               :class="isEditable ? '' : 'text-grey-lighten-1'"

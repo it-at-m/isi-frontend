@@ -15,7 +15,6 @@
           <num-field
             id="infrastruktureinrichtung_schule_anzahlKlassen"
             v-model="schule.anzahlKlassen"
-            class="mx-3"
             label="Anzahl der Klassen"
             integer
             required
@@ -30,7 +29,6 @@
           <num-field
             id="infrastruktureinrichtung_schule_anzahlPlaetze"
             v-model="schule.anzahlPlaetze"
-            class="mx-3"
             label="Anzahl der Plätze"
             integer
             required

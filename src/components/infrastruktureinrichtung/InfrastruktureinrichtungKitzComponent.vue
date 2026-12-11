@@ -4,7 +4,6 @@
     ref="kitzCheckbox"
     v-model="infrastruktureinrichtung.kitz"
     :disabled="!isEditable"
-    class="mx-3"
     color="primary"
     label="KiTZ"
     hide-details

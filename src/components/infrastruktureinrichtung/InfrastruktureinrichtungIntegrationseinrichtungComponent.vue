@@ -4,7 +4,6 @@
     ref="integrationseinrichtungKitaCheckbox"
     v-model="infrastruktureinrichtung.integrationseinrichtung"
     :disabled="!isEditable"
-    class="mx-3"
     color="primary"
     label="Integrationseinrichtung"
     hide-details

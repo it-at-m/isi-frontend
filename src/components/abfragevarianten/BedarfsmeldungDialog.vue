@@ -15,7 +15,6 @@
             <v-select
               id="bedarfsmeldung_infrastruktureinrichtung_typ"
               v-model="bedarfsmeldung.infrastruktureinrichtungTyp"
-              class="mx-3"
               :items="infrastruktureinrichtungenTypList"
               item-value="key"
               item-title="value"
@@ -33,7 +32,6 @@
             <num-field
               id="bedarfsmeldung_anzahl_einrichtungen"
               v-model="bedarfsmeldung.anzahlEinrichtungen"
-              class="mx-3"
               label="Anzahl der Einrichtungen einer Größe"
               integer
               required
@@ -48,7 +46,6 @@
             <num-field
               id="bedarfsmeldung_anzahl_anzahlKinderkrippengruppen"
               v-model="bedarfsmeldung.anzahlKinderkrippengruppen"
-              class="mx-3"
               label="Anzahl der Kinderkrippengruppen"
               integer
             />
@@ -60,7 +57,6 @@
             <num-field
               id="bedarfsmeldung_anzahl_anzahlKindergartengruppen"
               v-model="bedarfsmeldung.anzahlKindergartengruppen"
-              class="mx-3"
               label="Anzahl der Kindergartengruppen"
               integer
             />
@@ -74,7 +70,6 @@
             <num-field
               id="bedarfsmeldung_anzahl_anzahlHortgruppen"
               v-model="bedarfsmeldung.anzahlHortgruppen"
-              class="mx-3"
               label="Anzahl der Hortgruppen"
               integer
             />
@@ -86,7 +81,6 @@
             <num-field
               id="bedarfsmeldung_anzahl_anzahlGrundschulzuege"
               v-model="bedarfsmeldung.anzahlGrundschulzuege"
-              class="mx-3"
               label="Anzahl der Grundschulzüge"
               integer
             />
