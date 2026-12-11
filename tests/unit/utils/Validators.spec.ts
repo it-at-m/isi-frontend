@@ -1,13 +1,137 @@
 import { describe, expect, test } from "vitest";
 import BaurateModel from "@/types/model/bauraten/BaurateModel";
-import { findFaultInBaurate, findFaultInBauleitplanverfahrenForSave } from "@/utils/Validators";
-import { UncertainBoolean } from "@/api/api-client/isi-backend";
+import {
+  findFaultInAbfrageForEntwurf,
+  findFaultInAbfrageForSave,
+  findFaultInBaurate,
+  findFaultInBauleitplanverfahrenForSave,
+} from "@/utils/Validators";
+import {
+  BaugenehmigungsverfahrenDtoVerfahrensstandEnum,
+  StatusAbfrage,
+  UncertainBoolean,
+} from "@/api/api-client/isi-backend";
+import type BaugenehmigungsverfahrenModel from "@/types/model/abfrage/BaugenehmigungsverfahrenModel";
+import moment from "moment";
 import type BauleitplanverfahrenModel from "@/types/model/abfrage/BauleitplanverfahrenModel";
+import {
+  createAbfragevarianteBauleitplanverfahrenDto,
+  createBauabschnittDto,
+  createBaugenehmigungsverfahrenDto,
+  createBauleitplanverfahrenDto,
+} from "@/utils/Factories";
+
+const MORGEN = moment().add(1, "day").startOf("day").toDate();
+const HEUTE = moment().startOf("day").toDate();
+
+/**
+ * Entwurf mit den zum Speichern erforderlichen Angaben: Name, SoBoN-relevant und Bearbeitungsfrist.
+ */
+function createEntwurf(): BauleitplanverfahrenModel {
+  return {
+    ...createBauleitplanverfahrenDto(),
+    name: "Entwurf",
+    sobonRelevant: UncertainBoolean.False,
+    fristBearbeitung: MORGEN,
+  } as BauleitplanverfahrenModel;
+}
+
+/**
+ * Baugenehmigungsverfahren, bei dem bis zur Prüfung der Bearbeitungsfrist alle Angaben gesetzt sind.
+ */
+function createBaugenehmigungsverfahren(fristBearbeitung: Date, statusAbfrage: StatusAbfrage) {
+  return {
+    ...createBaugenehmigungsverfahrenDto(),
+    name: "Baugenehmigungsverfahren",
+    statusAbfrage,
+    adresse: { angabeLageErgaenzendeAdressinformation: "Lage" },
+    verfahrensstand: BaugenehmigungsverfahrenDtoVerfahrensstandEnum.VorbereitungFruehzeitigeBeteiligung,
+    fristBearbeitung,
+  } as BaugenehmigungsverfahrenModel;
+}
 
 const ENTWEDER_ODER_FEHLERMELDUNG =
   "Bitte 'Start 4.2-Verfahren' angeben oder 'Datum unbekannt / nicht zutreffend' ankreuzen";
 
 describe("Validators Test", () => {
+  test("should findFaultInAbfrageForEntwurf allow Entwurf without Pflichtangaben", () => {
+    const entwurf = createEntwurf();
+    expect(findFaultInAbfrageForEntwurf(entwurf)).toBeNull();
+
+    // Abfragevariante ohne Pflichtangaben
+    entwurf.abfragevariantenBauleitplanverfahren?.push(createAbfragevarianteBauleitplanverfahrenDto());
+    expect(findFaultInAbfrageForEntwurf(entwurf)).toBeNull();
+
+    // Die Pflichtangaben werden weiterhin vor dem Statusübergang geprüft
+    expect(findFaultInAbfrageForSave(entwurf)).not.toBeNull();
+  });
+
+  test("should findFaultInAbfrageForEntwurf require Name der Abfrage", () => {
+    const entwurf = createEntwurf();
+    entwurf.name = "  ";
+    expect(findFaultInAbfrageForEntwurf(entwurf)).toBe("Der Name der Abfrage ist anzugeben.");
+
+    entwurf.name = "a".repeat(71);
+    expect(findFaultInAbfrageForEntwurf(entwurf)).toBe("Der Name der Abfrage ist zu lang.");
+  });
+
+  test("should findFaultInAbfrageForEntwurf require SoBoN-relevant und Bearbeitungsfrist", () => {
+    const entwurf = createEntwurf();
+    entwurf.sobonRelevant = UncertainBoolean.Unspecified;
+    expect(findFaultInAbfrageForEntwurf(entwurf)).toBe("Bitte angeben ob die Abfrage SoBoN-relevant ist");
+
+    entwurf.sobonRelevant = undefined;
+    expect(findFaultInAbfrageForEntwurf(entwurf)).toBe("Bitte angeben ob die Abfrage SoBoN-relevant ist");
+
+    entwurf.sobonRelevant = UncertainBoolean.True;
+    entwurf.fristBearbeitung = new Date(0);
+    expect(findFaultInAbfrageForEntwurf(entwurf)).toBe(
+      "Bearbeitungsfrist nicht angegeben oder nicht im Format TT.MM.JJJJ",
+    );
+  });
+
+  test("should findFaultInAbfrageForEntwurf not require SoBoN-relevant for Baugenehmigungsverfahren", () => {
+    const entwurf = { ...createBaugenehmigungsverfahrenDto(), name: "Entwurf" } as BaugenehmigungsverfahrenModel;
+    expect(findFaultInAbfrageForEntwurf(entwurf)).toBe(
+      "Bearbeitungsfrist nicht angegeben oder nicht im Format TT.MM.JJJJ",
+    );
+
+    entwurf.fristBearbeitung = MORGEN;
+    expect(findFaultInAbfrageForEntwurf(entwurf)).toBeNull();
+  });
+
+  test("should findFaultInAbfrageForSave require Bearbeitungsfrist in der Zukunft bei der Freigabe", () => {
+    const fehlermeldung = "Die Bearbeitungsfrist muss in der Zukunft liegen";
+    expect(findFaultInAbfrageForSave(createBaugenehmigungsverfahren(HEUTE, StatusAbfrage.Angelegt))).toBe(
+      fehlermeldung,
+    );
+    expect(findFaultInAbfrageForSave(createBaugenehmigungsverfahren(MORGEN, StatusAbfrage.Angelegt))).not.toBe(
+      fehlermeldung,
+    );
+    // Nach der Freigabe darf die Bearbeitungsfrist überschritten sein
+    expect(findFaultInAbfrageForSave(createBaugenehmigungsverfahren(HEUTE, StatusAbfrage.StartBearbeitung))).not.toBe(
+      fehlermeldung,
+    );
+  });
+
+  test("should findFaultInAbfrageForEntwurf allow at most five Abfragevarianten", () => {
+    const entwurf = createEntwurf();
+    entwurf.abfragevariantenBauleitplanverfahren = Array.from({ length: 6 }, () =>
+      createAbfragevarianteBauleitplanverfahrenDto(),
+    );
+    expect(findFaultInAbfrageForEntwurf(entwurf)).toBe(
+      "Die Abfrageerstellung kann maximal fünf Abfragevarianten erstellen.",
+    );
+  });
+
+  test("should findFaultInAbfrageForEntwurf check Bauabschnitte", () => {
+    const entwurf = createEntwurf();
+    const abfragevariante = createAbfragevarianteBauleitplanverfahrenDto();
+    abfragevariante.bauabschnitte = [{ ...createBauabschnittDto(), bezeichnung: "Bauabschnitt 1" }];
+    entwurf.abfragevariantenBauleitplanverfahren = [abfragevariante];
+    expect(findFaultInAbfrageForEntwurf(entwurf)).toBe("Die Baugebiete sind anzugeben.");
+  });
+
   test("should findFaultInBauleitplanverfahrenForSave enforce Start42Verfahren entweder-oder Regel", () => {
     const abfrage = {
       sobonRelevant: UncertainBoolean.False,
