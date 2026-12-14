@@ -1,7 +1,12 @@
 import { describe, expect, test } from "vitest";
 import BaurateModel from "@/types/model/bauraten/BaurateModel";
-import { findFaultInBaurate, findFaultInBauleitplanverfahrenForSave } from "@/utils/Validators";
-import { UncertainBoolean } from "@/api/api-client/isi-backend";
+import {
+  findFaultInBaurate,
+  findFaultInBauleitplanverfahrenForSave,
+  findFaultInHausFuerKinderForSave,
+} from "@/utils/Validators";
+import { createHausFuerKinderDto } from "@/utils/Factories";
+import { InfrastruktureinrichtungDtoStatusEnum, UncertainBoolean } from "@/api/api-client/isi-backend";
 import type BauleitplanverfahrenModel from "@/types/model/abfrage/BauleitplanverfahrenModel";
 
 const ENTWEDER_ODER_FEHLERMELDUNG =
@@ -67,5 +72,30 @@ describe("Validators Test", () => {
     const foerdermixErrorBelow = findFaultInBaurate(baurate);
 
     expect(foerdermixErrorBelow).toBe("Fördermix Gesamtanteil in Baurate 2002 ist unter 100 %");
+  });
+
+  test("findFaultInHausFuerKinderForSave prüft beide Platzverteilungen", () => {
+    const hausFuerKinder = {
+      ...createHausFuerKinderDto(),
+      nameEinrichtung: "HfK",
+      status: InfrastruktureinrichtungDtoStatusEnum.Bestand,
+      adresse: { angabeLageErgaenzendeAdressinformation: "Am Platz" },
+      verteilungKitaplanungsbereiche: [{ planungsbereich: "21_45", anteil: 100 }],
+      verteilungGrundschulsprengel: [
+        { planungsbereich: "101", anteil: 50 },
+        { planungsbereich: "102", anteil: 50 },
+      ],
+    };
+    expect(findFaultInHausFuerKinderForSave(hausFuerKinder)).toBeNull();
+
+    hausFuerKinder.verteilungGrundschulsprengel = [{ planungsbereich: "101", anteil: 70 }];
+    expect(findFaultInHausFuerKinderForSave(hausFuerKinder)).toBe(
+      "Verteilung der Hortplätze: Die Anteile ergeben 70 % statt 100 %",
+    );
+
+    hausFuerKinder.verteilungKitaplanungsbereiche = [{ planungsbereich: "21_45", anteil: 90 }];
+    expect(findFaultInHausFuerKinderForSave(hausFuerKinder)).toBe(
+      "Verteilung der Kita-Plätze: Die Anteile ergeben 90 % statt 100 %",
+    );
   });
 });

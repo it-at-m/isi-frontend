@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { PlatzverteilungEintragDto } from './PlatzverteilungEintragDto';
+import {
+    PlatzverteilungEintragDtoFromJSON,
+    PlatzverteilungEintragDtoFromJSONTyped,
+    PlatzverteilungEintragDtoToJSON,
+    PlatzverteilungEintragDtoToJSONTyped,
+} from './PlatzverteilungEintragDto';
 import type { InfrastruktureinrichtungDto } from './InfrastruktureinrichtungDto';
 import {
     InfrastruktureinrichtungDtoFromJSON,
@@ -95,6 +102,14 @@ export interface HausFuerKinderDto extends InfrastruktureinrichtungDto {
      * 
      */
     einrichtungstraeger?: HausFuerKinderDtoEinrichtungstraegerEnum;
+    /**
+     * 
+     */
+    verteilungKitaplanungsbereiche?: Array<PlatzverteilungEintragDto>;
+    /**
+     * 
+     */
+    verteilungGrundschulsprengel?: Array<PlatzverteilungEintragDto>;
 }
 
 
@@ -148,6 +163,8 @@ export function HausFuerKinderDtoFromJSONTyped(json: any, ignoreDiscriminator: b
         'wohnungsnaheKindergartenPlaetze': json['wohnungsnaheKindergartenPlaetze'] == null ? undefined : json['wohnungsnaheKindergartenPlaetze'],
         'wohnungsnaheHortPlaetze': json['wohnungsnaheHortPlaetze'] == null ? undefined : json['wohnungsnaheHortPlaetze'],
         'einrichtungstraeger': json['einrichtungstraeger'] == null ? undefined : json['einrichtungstraeger'],
+        'verteilungKitaplanungsbereiche': json['verteilungKitaplanungsbereiche'] == null ? undefined : ((json['verteilungKitaplanungsbereiche'] as Array<any>).map(PlatzverteilungEintragDtoFromJSON)),
+        'verteilungGrundschulsprengel': json['verteilungGrundschulsprengel'] == null ? undefined : ((json['verteilungGrundschulsprengel'] as Array<any>).map(PlatzverteilungEintragDtoFromJSON)),
     };
 }
 
@@ -179,6 +196,8 @@ export function HausFuerKinderDtoToJSONTyped(value?: HausFuerKinderDto | null, i
         'wohnungsnaheKindergartenPlaetze': value['wohnungsnaheKindergartenPlaetze'],
         'wohnungsnaheHortPlaetze': value['wohnungsnaheHortPlaetze'],
         'einrichtungstraeger': value['einrichtungstraeger'],
+        'verteilungKitaplanungsbereiche': value['verteilungKitaplanungsbereiche'] == null ? undefined : ((value['verteilungKitaplanungsbereiche'] as Array<any>).map(PlatzverteilungEintragDtoToJSON)),
+        'verteilungGrundschulsprengel': value['verteilungGrundschulsprengel'] == null ? undefined : ((value['verteilungGrundschulsprengel'] as Array<any>).map(PlatzverteilungEintragDtoToJSON)),
     };
 }
 

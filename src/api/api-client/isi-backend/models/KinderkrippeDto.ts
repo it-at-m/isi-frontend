@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { PlatzverteilungEintragDto } from './PlatzverteilungEintragDto';
+import {
+    PlatzverteilungEintragDtoFromJSON,
+    PlatzverteilungEintragDtoFromJSONTyped,
+    PlatzverteilungEintragDtoToJSON,
+    PlatzverteilungEintragDtoToJSONTyped,
+} from './PlatzverteilungEintragDto';
 import type { InfrastruktureinrichtungDto } from './InfrastruktureinrichtungDto';
 import {
     InfrastruktureinrichtungDtoFromJSON,
@@ -130,6 +137,10 @@ export interface KinderkrippeDto extends InfrastruktureinrichtungDto {
      * 
      */
     linkKePlus?: string;
+    /**
+     * 
+     */
+    verteilungKitaplanungsbereiche?: Array<PlatzverteilungEintragDto>;
 }
 
 
@@ -191,6 +202,7 @@ export function KinderkrippeDtoFromJSONTyped(json: any, ignoreDiscriminator: boo
         'integrationsplaetzeKinderkrippe': json['integrationsplaetzeKinderkrippe'] == null ? undefined : json['integrationsplaetzeKinderkrippe'],
         'belegungIntegrationsplaetzeKinderkrippe': json['belegungIntegrationsplaetzeKinderkrippe'] == null ? undefined : json['belegungIntegrationsplaetzeKinderkrippe'],
         'linkKePlus': json['linkKePlus'] == null ? undefined : json['linkKePlus'],
+        'verteilungKitaplanungsbereiche': json['verteilungKitaplanungsbereiche'] == null ? undefined : ((json['verteilungKitaplanungsbereiche'] as Array<any>).map(PlatzverteilungEintragDtoFromJSON)),
     };
 }
 
@@ -229,6 +241,7 @@ export function KinderkrippeDtoToJSONTyped(value?: KinderkrippeDto | null, ignor
         'integrationsplaetzeKinderkrippe': value['integrationsplaetzeKinderkrippe'],
         'belegungIntegrationsplaetzeKinderkrippe': value['belegungIntegrationsplaetzeKinderkrippe'],
         'linkKePlus': value['linkKePlus'],
+        'verteilungKitaplanungsbereiche': value['verteilungKitaplanungsbereiche'] == null ? undefined : ((value['verteilungKitaplanungsbereiche'] as Array<any>).map(PlatzverteilungEintragDtoToJSON)),
     };
 }
 

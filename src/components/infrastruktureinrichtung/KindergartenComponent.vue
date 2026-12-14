@@ -125,10 +125,23 @@
         />
       </v-row>
     </field-group-card>
+    <field-group-card card-title="Verteilung auf Planungsbereiche">
+      <platzverteilung-component
+        v-model="kindergarten.verteilungKitaplanungsbereiche"
+        :art="PlanungsbereichArt.Kitaplanungsbereich"
+        bezeichnung="der Kindergartenplätze"
+        :eigener-planungsbereich="eigenerKitaplanungsbereich(kindergarten.verortung)"
+        :is-editable="isEditable"
+        id-prefix="infrastruktureinrichtung_kindergarten_verteilung_kitaplanungsbereiche"
+      />
+    </field-group-card>
   </div>
 </template>
 
 <script setup lang="ts">
+import PlatzverteilungComponent from "@/components/infrastruktureinrichtung/PlatzverteilungComponent.vue";
+import { PlanungsbereichArt } from "@/stores/PlanungsbereichStore";
+import { eigenerKitaplanungsbereich } from "@/utils/Platzverteilung";
 import KindergartenModel from "@/types/model/infrastruktureinrichtung/KindergartenModel";
 import FieldGroupCard from "@/components/common/FieldGroupCard.vue";
 import NumField from "@/components/common/NumField.vue";

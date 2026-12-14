@@ -16,6 +16,8 @@ Name | Type
 `wohnungsnaheKindergartenPlaetze` | number
 `wohnungsnaheHortPlaetze` | number
 `einrichtungstraeger` | string
+`verteilungKitaplanungsbereiche` | [Array&lt;PlatzverteilungEintragDto&gt;](PlatzverteilungEintragDto.md)
+`verteilungGrundschulsprengel` | [Array&lt;PlatzverteilungEintragDto&gt;](PlatzverteilungEintragDto.md)
 
 ## Example
 
@@ -34,6 +36,8 @@ const example = {
   "wohnungsnaheKindergartenPlaetze": null,
   "wohnungsnaheHortPlaetze": null,
   "einrichtungstraeger": null,
+  "verteilungKitaplanungsbereiche": null,
+  "verteilungGrundschulsprengel": null,
 } satisfies HausFuerKinderDto
 
 console.log(example)

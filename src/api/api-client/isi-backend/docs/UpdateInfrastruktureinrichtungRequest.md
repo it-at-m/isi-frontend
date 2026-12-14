@@ -30,12 +30,14 @@ Name | Type
 `anzahlHortGruppen` | number
 `wohnungsnaheHortPlaetze` | number
 `einrichtungstraeger` | string
+`verteilungGrundschulsprengel` | [Array&lt;PlatzverteilungEintragDto&gt;](PlatzverteilungEintragDto.md)
 `anzahlKinderkrippePlaetze` | number
 `anzahlKindergartenPlaetze` | number
 `anzahlKinderkrippeGruppen` | number
 `anzahlKindergartenGruppen` | number
 `wohnungsnaheKinderkrippePlaetze` | number
 `wohnungsnaheKindergartenPlaetze` | number
+`verteilungKitaplanungsbereiche` | [Array&lt;PlatzverteilungEintragDto&gt;](PlatzverteilungEintragDto.md)
 `sobonRelevant` | [UncertainBoolean](UncertainBoolean.md)
 `muenchnerKitafoerderung` | boolean
 `miniKita` | boolean
@@ -94,12 +96,14 @@ const example = {
   "anzahlHortGruppen": null,
   "wohnungsnaheHortPlaetze": null,
   "einrichtungstraeger": null,
+  "verteilungGrundschulsprengel": null,
   "anzahlKinderkrippePlaetze": null,
   "anzahlKindergartenPlaetze": null,
   "anzahlKinderkrippeGruppen": null,
   "anzahlKindergartenGruppen": null,
   "wohnungsnaheKinderkrippePlaetze": null,
   "wohnungsnaheKindergartenPlaetze": null,
+  "verteilungKitaplanungsbereiche": null,
   "sobonRelevant": null,
   "muenchnerKitafoerderung": null,
   "miniKita": null,

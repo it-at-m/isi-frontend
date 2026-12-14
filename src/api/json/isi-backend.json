@@ -2793,6 +2793,10 @@
                   "PRIVATE_TRAEGERSCHAFT",
                   "KIRCHLICHE_TRAEGERSCHAFT"
                 ]
+              },
+              "verteilungGrundschulsprengel": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/PlatzverteilungEintragDto" }
               }
             }
           }
@@ -2827,6 +2831,14 @@
                   "PRIVATE_TRAEGERSCHAFT",
                   "KIRCHLICHE_TRAEGERSCHAFT"
                 ]
+              },
+              "verteilungKitaplanungsbereiche": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/PlatzverteilungEintragDto" }
+              },
+              "verteilungGrundschulsprengel": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/PlatzverteilungEintragDto" }
               }
             }
           }
@@ -2934,7 +2946,11 @@
               "integrationsplaetzeKindergartenKePlus": { "type": "integer", "format": "int32" },
               "integrationsplaetzeKindergarten": { "type": "integer", "format": "int32" },
               "belegungIntegrationsplaetzeKindergarten": { "type": "integer", "format": "int32" },
-              "linkKePlus": { "type": "string" }
+              "linkKePlus": { "type": "string" },
+              "verteilungKitaplanungsbereiche": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/PlatzverteilungEintragDto" }
+              }
             }
           }
         ],
@@ -2975,7 +2991,11 @@
               "integrationsplaetzeKinderkrippeKePlus": { "type": "integer", "format": "int32" },
               "integrationsplaetzeKinderkrippe": { "type": "integer", "format": "int32" },
               "belegungIntegrationsplaetzeKinderkrippe": { "type": "integer", "format": "int32" },
-              "linkKePlus": { "type": "string" }
+              "linkKePlus": { "type": "string" },
+              "verteilungKitaplanungsbereiche": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/PlatzverteilungEintragDto" }
+              }
             }
           }
         ],
@@ -3033,6 +3053,14 @@
           }
         ],
         "required": ["anlassPlanung", "nameEinrichtung", "sobonRelevant", "status"]
+      },
+      "PlatzverteilungEintragDto": {
+        "type": "object",
+        "properties": {
+          "planungsbereich": { "type": "string", "minLength": 1 },
+          "anteil": { "type": "integer", "format": "int32", "maximum": 100, "minimum": 1 }
+        },
+        "required": ["anteil", "planungsbereich"]
       },
       "PointGeometryDto": {
         "type": "object",
