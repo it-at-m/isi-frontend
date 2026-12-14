@@ -117,7 +117,7 @@ export interface LookupListsDto {
     /**
      * 
      */
-    einrichtungstraegerKinderkrippeKindergartenHausFuerKinder?: LookupListDto;
+    einrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort?: LookupListDto;
     /**
      * 
      */
@@ -185,7 +185,7 @@ export function LookupListsDtoFromJSONTyped(json: any, ignoreDiscriminator: bool
         'anlassPlanung': json['anlassPlanung'] == null ? undefined : LookupListDtoFromJSON(json['anlassPlanung']),
         'einrichtungstraeger': json['einrichtungstraeger'] == null ? undefined : LookupListDtoFromJSON(json['einrichtungstraeger']),
         'einrichtungstraegerSchulen': json['einrichtungstraegerSchulen'] == null ? undefined : LookupListDtoFromJSON(json['einrichtungstraegerSchulen']),
-        'einrichtungstraegerKinderkrippeKindergartenHausFuerKinder': json['einrichtungstraegerKinderkrippeKindergartenHausFuerKinder'] == null ? undefined : LookupListDtoFromJSON(json['einrichtungstraegerKinderkrippeKindergartenHausFuerKinder']),
+        'einrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort': json['einrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort'] == null ? undefined : LookupListDtoFromJSON(json['einrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort']),
         'infrastruktureinrichtungTyp': json['infrastruktureinrichtungTyp'] == null ? undefined : LookupListDtoFromJSON(json['infrastruktureinrichtungTyp']),
         'artGsNachmittagBetreuung': json['artGsNachmittagBetreuung'] == null ? undefined : LookupListDtoFromJSON(json['artGsNachmittagBetreuung']),
         'sobonOrientierungswertJahr': json['sobonOrientierungswertJahr'] == null ? undefined : LookupListDtoFromJSON(json['sobonOrientierungswertJahr']),
@@ -227,7 +227,7 @@ export function LookupListsDtoToJSONTyped(value?: LookupListsDto | null, ignoreD
         'anlassPlanung': LookupListDtoToJSON(value['anlassPlanung']),
         'einrichtungstraeger': LookupListDtoToJSON(value['einrichtungstraeger']),
         'einrichtungstraegerSchulen': LookupListDtoToJSON(value['einrichtungstraegerSchulen']),
-        'einrichtungstraegerKinderkrippeKindergartenHausFuerKinder': LookupListDtoToJSON(value['einrichtungstraegerKinderkrippeKindergartenHausFuerKinder']),
+        'einrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort': LookupListDtoToJSON(value['einrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort']),
         'infrastruktureinrichtungTyp': LookupListDtoToJSON(value['infrastruktureinrichtungTyp']),
         'artGsNachmittagBetreuung': LookupListDtoToJSON(value['artGsNachmittagBetreuung']),
         'sobonOrientierungswertJahr': LookupListDtoToJSON(value['sobonOrientierungswertJahr']),
