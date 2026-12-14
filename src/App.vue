@@ -318,4 +318,26 @@ onMounted(async () => {
   background-color: none;
   cursor: pointer;
 }
+
+/*
+ * Felder mit variant="underlined" reservieren oberhalb des Labels einen Streifen für das hochgerutschte Label.
+ * Ohne Inhalt ist dieser Streifen leer, gehört aber zur klickbaren Feldfläche, sodass ein Klick in den
+ * scheinbar freien Bereich über dem Label das Feld fokussiert. Der Streifen wird daher abgedeckt.
+ */
+.v-input__control:has(> .v-field--variant-underlined:not(.v-field--no-label, .v-field--single-line)) {
+  position: relative;
+}
+
+.v-input__control:has(> .v-field--variant-underlined:not(.v-field--no-label, .v-field--single-line))::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--v-input-padding-top);
+  z-index: 2;
+}
+
+/* Validierungs- und Hinweistexte unter dem Feld (z. B. "Pflichtfeld") sind nicht markierbar. */
+.v-input__details {
+  user-select: none;
+}
 </style>

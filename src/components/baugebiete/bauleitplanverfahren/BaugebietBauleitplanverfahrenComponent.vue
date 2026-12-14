@@ -21,7 +21,6 @@
             v-model="baugebiet.realisierungVon"
             :readonly="!isEditable"
             label="Realisierung von (JJJJ)"
-            class="mx-3"
             :min="abfragevarianteRealisierungVonOr1900"
             :max="2100"
             integer
@@ -40,7 +39,6 @@
             v-model="calcRealisierungBis"
             :disabled="true"
             label="Realisierung bis (JJJJ)"
-            class="mx-3"
             year
             maxlength="4"
           />
@@ -56,7 +54,6 @@
             v-model="baugebiet.weGeplant"
             :readonly="!isEditable"
             :rules="[validateWohneinheiten(abfragevariante)]"
-            class="mx-3"
             label="Geplante Anzahl Wohneinheiten"
             :suffix="suffixWohneinheiten()"
             integer
@@ -72,7 +69,6 @@
             v-model="baugebiet.gfWohnenGeplant"
             :readonly="!isEditable"
             :rules="[validateGeschossflaecheWohnen(abfragevariante)]"
-            class="mx-3"
             label="Geplante Geschossfläche Wohnen"
             :suffix="suffixGeschossflaecheWohnen()"
             :class="isEditable ? '' : 'text-grey-lighten-1'"

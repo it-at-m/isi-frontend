@@ -15,7 +15,6 @@
           <num-field
             id="infrastruktureinrichtung_gsNachmittagBetreuung_anzahlHortPlaetze"
             v-model="gsNachmittagBetreuung.anzahlHortPlaetze"
-            class="mx-3"
             label="Anzahl der Hortplätze"
             integer
             required
@@ -30,7 +29,6 @@
           <num-field
             id="infrastruktureinrichtung_gsNachmittagBetreuung_anzahlHortGruppen"
             v-model="gsNachmittagBetreuung.anzahlHortGruppen"
-            class="mx-3"
             label="Anzahl der Hortgruppen"
             integer
             required
@@ -47,7 +45,6 @@
           <num-field
             id="infrastruktureinrichtung_gsNachmittagBetreuung_wohnungsnaheHortPlaetze"
             v-model="gsNachmittagBetreuung.wohnungsnaheHortPlaetze"
-            class="mx-3"
             label="Anzahl der wohnungsnahen Hortplätze"
             integer
             :readonly="!isEditable"

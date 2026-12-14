@@ -6,14 +6,17 @@ All URIs are relative to *http://localhost:8089*
 |------------- | ------------- | -------------|
 | [**createKommentarForBauvorhaben**](KommentareApi.md#createkommentarforbauvorhaben) | **POST** /kommentar/bauvorhaben | Anlegen eines neuen Kommentars für ein Bauvorhaben |
 | [**createKommentarForInfrastruktureinrichtung**](KommentareApi.md#createkommentarforinfrastruktureinrichtung) | **POST** /kommentar/infrastruktureinrichtung | Anlegen eines neuen Kommentars für eine Infrastruktureinrichtung |
+| [**createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche**](KommentareApi.md#createkommentarforinfrastruktureinrichtungbedarfsmeldungkitaschuleflaeche) | **POST** /kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche | Anlegen eines neuen Kommentars für eine Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung |
 | [**createKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanung**](KommentareApi.md#createkommentarforinfrastruktureinrichtungbedarfsmeldungsozialplanung) | **POST** /kommentar/infrastruktureinrichtung/bedarfsmeldung_sozialplanung | Anlegen eines neuen Kommentars für eine Infrastruktureinrichtung für die Rolle Bedarfsmeldung Sozialplanung |
 | [**deleteKommentarForBauvorhaben**](KommentareApi.md#deletekommentarforbauvorhaben) | **DELETE** /kommentar/bauvorhaben/{id} | Löschen eines Kommentars eines Bauvorhabens |
 | [**deleteKommentarForInfrastruktureinrichtung**](KommentareApi.md#deletekommentarforinfrastruktureinrichtung) | **DELETE** /kommentar/infrastruktureinrichtung/{id} | Löschen eines Kommentars einer Infrastruktureinrichtung |
+| [**deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche**](KommentareApi.md#deletekommentarforinfrastruktureinrichtungbedarfsmeldungkitaschuleflaeche) | **DELETE** /kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/{id} | Löschen eines Kommentars einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung |
 | [**deleteKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanung**](KommentareApi.md#deletekommentarforinfrastruktureinrichtungbedarfsmeldungsozialplanung) | **DELETE** /kommentar/infrastruktureinrichtung/bedarfsmeldung_sozialplanung/{id} | Löschen eines Kommentars einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Sozialplanung |
 | [**getKommentareForBauvorhaben**](KommentareApi.md#getkommentareforbauvorhaben) | **GET** /kommentar/all/bauvorhaben/{bauvorhabenId} | Holen der Kommentare eines Bauvorhabens |
 | [**getKommentareForInfrastruktureinrichtung**](KommentareApi.md#getkommentareforinfrastruktureinrichtung) | **GET** /kommentar/all/infrastruktureinrichtung/{infrastruktureinrichtungId} | Holen der Kommentare einer Infrastruktureinrichtung |
 | [**updateKommentarForBauvorhaben**](KommentareApi.md#updatekommentarforbauvorhaben) | **PUT** /kommentar/bauvorhaben | Aktualisierung eines Kommentars eines Bauvorhabens |
 | [**updateKommentarForInfrastruktureinrichtung**](KommentareApi.md#updatekommentarforinfrastruktureinrichtung) | **PUT** /kommentar/infrastruktureinrichtung | Aktualisierung eines Kommentars für eine Infrastruktureinrichtung |
+| [**updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche**](KommentareApi.md#updatekommentarforinfrastruktureinrichtungbedarfsmeldungkitaschuleflaeche) | **PUT** /kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche | Aktualisierung eines Kommentars für eine Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung |
 | [**updateKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanung**](KommentareApi.md#updatekommentarforinfrastruktureinrichtungbedarfsmeldungsozialplanung) | **PUT** /kommentar/infrastruktureinrichtung/bedarfsmeldung_sozialplanung | Aktualisierung eines Kommentars für eine Infrastruktureinrichtung für die Rolle Bedarfsmeldung Sozialplanung |
 
 
@@ -152,6 +155,74 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche
+
+> KommentarInfrastruktureinrichtungDto createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(kommentarInfrastruktureinrichtungDto)
+
+Anlegen eines neuen Kommentars für eine Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung
+
+### Example
+
+```ts
+import {
+  Configuration,
+  KommentareApi,
+} from '';
+import type { CreateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const api = new KommentareApi();
+
+  const body = {
+    // KommentarInfrastruktureinrichtungDto
+    kommentarInfrastruktureinrichtungDto: ...,
+  } satisfies CreateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest;
+
+  try {
+    const data = await api.createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **kommentarInfrastruktureinrichtungDto** | [KommentarInfrastruktureinrichtungDto](KommentarInfrastruktureinrichtungDto.md) |  | |
+
+### Return type
+
+[**KommentarInfrastruktureinrichtungDto**](KommentarInfrastruktureinrichtungDto.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `*/*`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | CREATED -&gt; Kommentar wurde erfolgreich erstellt. |  -  |
+| **400** | BAD_REQUEST -&gt; Kommentar konnte nicht erstellt werden, überprüfen sie die Eingabe. |  -  |
+| **403** | FORBIDDEN_REQUEST -&gt; Unerwarteter Infrastruktureinrichtung Typ. |  -  |
+| **412** | PRECONDITION_FAILED -&gt; In der Anwendung ist bereits eine neuere Version der Entität gespeichert. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## createKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanung
 
 > KommentarInfrastruktureinrichtungDto createKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanung(kommentarInfrastruktureinrichtungDto)
@@ -214,6 +285,7 @@ No authorization required
 |-------------|-------------|------------------|
 | **201** | CREATED -&gt; Kommentar wurde erfolgreich erstellt. |  -  |
 | **400** | BAD_REQUEST -&gt; Kommentar konnte nicht erstellt werden, überprüfen sie die Eingabe. |  -  |
+| **403** | FORBIDDEN_REQUEST -&gt; Unerwarteter Infrastruktureinrichtung Typ. |  -  |
 | **412** | PRECONDITION_FAILED -&gt; In der Anwendung ist bereits eine neuere Version der Entität gespeichert. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
@@ -353,6 +425,74 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche
+
+> deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(id)
+
+Löschen eines Kommentars einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung
+
+### Example
+
+```ts
+import {
+  Configuration,
+  KommentareApi,
+} from '';
+import type { DeleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const api = new KommentareApi();
+
+  const body = {
+    // string
+    id: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies DeleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest;
+
+  try {
+    const data = await api.deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `string` |  | [Defaults to `undefined`] |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `*/*`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | NO CONTENT |  -  |
+| **400** | BAD_REQUEST -&gt; Kommentar konnte nicht gelöscht werden |  -  |
+| **403** | FORBIDDEN_REQUEST -&gt; Unerwarteter Infrastruktureinrichtung Typ. |  -  |
+| **404** | NOT FOUND -&gt; Kommentar mit dieser ID nicht vorhanden. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## deleteKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanung
 
 > deleteKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanung(id)
@@ -415,6 +555,7 @@ No authorization required
 |-------------|-------------|------------------|
 | **204** | NO CONTENT |  -  |
 | **400** | BAD_REQUEST -&gt; Kommentar konnte nicht gelöscht werden |  -  |
+| **403** | FORBIDDEN_REQUEST -&gt; Unerwarteter Infrastruktureinrichtung Typ. |  -  |
 | **404** | NOT FOUND -&gt; Kommentar mit dieser ID nicht vorhanden. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
@@ -686,6 +827,75 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche
+
+> KommentarInfrastruktureinrichtungDto updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(kommentarInfrastruktureinrichtungDto)
+
+Aktualisierung eines Kommentars für eine Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung
+
+### Example
+
+```ts
+import {
+  Configuration,
+  KommentareApi,
+} from '';
+import type { UpdateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const api = new KommentareApi();
+
+  const body = {
+    // KommentarInfrastruktureinrichtungDto
+    kommentarInfrastruktureinrichtungDto: ...,
+  } satisfies UpdateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheRequest;
+
+  try {
+    const data = await api.updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **kommentarInfrastruktureinrichtungDto** | [KommentarInfrastruktureinrichtungDto](KommentarInfrastruktureinrichtungDto.md) |  | |
+
+### Return type
+
+[**KommentarInfrastruktureinrichtungDto**](KommentarInfrastruktureinrichtungDto.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `*/*`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK -&gt; Kommentar wurde erfolgreich aktualisiert. |  -  |
+| **400** | BAD_REQUEST -&gt; Kommentar konnte nicht erstellt werden, überprüfen sie die Eingabe. |  -  |
+| **403** | FORBIDDEN_REQUEST -&gt; Unerwarteter Infrastruktureinrichtung Typ. |  -  |
+| **404** | NOT_FOUND -&gt; Kommentar mit dieser ID nicht vorhanden. |  -  |
+| **412** | PRECONDITION_FAILED -&gt; In der Anwendung ist bereits eine neuere Version der Entität gespeichert. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## updateKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanung
 
 > KommentarInfrastruktureinrichtungDto updateKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanung(kommentarInfrastruktureinrichtungDto)
@@ -748,6 +958,7 @@ No authorization required
 |-------------|-------------|------------------|
 | **200** | OK -&gt; Kommentar wurde erfolgreich aktualisiert. |  -  |
 | **400** | BAD_REQUEST -&gt; Kommentar konnte nicht erstellt werden, überprüfen sie die Eingabe. |  -  |
+| **403** | FORBIDDEN_REQUEST -&gt; Unerwarteter Infrastruktureinrichtung Typ. |  -  |
 | **404** | NOT_FOUND -&gt; Kommentar mit dieser ID nicht vorhanden. |  -  |
 | **412** | PRECONDITION_FAILED -&gt; In der Anwendung ist bereits eine neuere Version der Entität gespeichert. |  -  |
 

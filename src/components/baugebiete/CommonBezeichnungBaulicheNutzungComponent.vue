@@ -23,7 +23,6 @@
           id="baugebiet_art_bauliche_nutzung"
           v-model="baugebiet.artBaulicheNutzung"
           :disabled="!isEditable"
-          class="mx-3"
           :items="artBaulicheNutzungList"
           item-value="key"
           item-title="value"

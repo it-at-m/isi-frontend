@@ -15,7 +15,6 @@
           <num-field
             id="infrastruktureinrichtung_schule_anzahlKlassen"
             v-model="schule.anzahlKlassen"
-            class="mx-3"
             label="Anzahl der Klassen"
             integer
             required
@@ -30,7 +29,6 @@
           <num-field
             id="infrastruktureinrichtung_schule_anzahlPlaetze"
             v-model="schule.anzahlPlaetze"
-            class="mx-3"
             label="Anzahl der Plätze"
             integer
             required
@@ -59,5 +57,5 @@ interface Props {
 const lookupStore = useLookupStore();
 withDefaults(defineProps<Props>(), { isEditable: false, isEinrichtungstraegerRequired: true });
 const schule = defineModel<SchuleModel>({ required: true });
-const einrichtungstraegerList = computed(() => lookupStore.einrichtungstraeger);
+const einrichtungstraegerList = computed(() => lookupStore.einrichtungstraegerSchulen);
 </script>

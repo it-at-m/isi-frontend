@@ -150,10 +150,10 @@ export type InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum = typeof 
  */
 export const InfrastruktureinrichtungDtoStatusEnum = {
     Unspecified: 'UNSPECIFIED',
+    Bestand: 'BESTAND',
     UngesichertePlanung: 'UNGESICHERTE_PLANUNG',
     GesichertePlanung: 'GESICHERTE_PLANUNG',
     PlanungZurueckgezogen: 'PLANUNG_ZURUECKGEZOGEN',
-    Bestand: 'BESTAND',
 } as const;
 export type InfrastruktureinrichtungDtoStatusEnum = typeof InfrastruktureinrichtungDtoStatusEnum[keyof typeof InfrastruktureinrichtungDtoStatusEnum];
 

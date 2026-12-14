@@ -9,7 +9,6 @@
         ref="sobonBerechnungCheckbox"
         v-model="sobonBerechnung.isASobonBerechnung"
         :disabled="!isEditableBySachbearbeitung"
-        class="mx-3"
         label="SoBoN-Berechnung"
         color="primary"
         @update:model-value="sobonBerechnungChanged"

@@ -79,9 +79,8 @@ import type { Feature } from "geojson";
 import L, { type GeoJSONOptions, type LatLngBoundsLiteral, type LatLngLiteral, Layer, LatLngBounds } from "leaflet";
 import LControl from "./LControl.vue";
 import "leaflet.nontiledlayer";
-import "leaflet.markercluster";
+import { MarkerClusterGroup } from "leaflet.markercluster";
 import "leaflet.markercluster/dist/MarkerCluster.Default.css";
-import "leaflet.markercluster/dist/MarkerCluster.css";
 import "leaflet/dist/leaflet.css";
 import "leaflet-groupedlayercontrol";
 import "leaflet-groupedlayercontrol/dist/leaflet.groupedlayercontrol.min.css";
@@ -151,7 +150,7 @@ let map: L.Map;
 let layerControl: L.Control.Layers;
 let alreadyAddedLayersForLayerControl: Map<string, Layer> | undefined;
 let firstGeoJsonFeatureAdded = false;
-let mapMarkerClusterGroup = L.markerClusterGroup();
+let mapMarkerClusterGroup = new MarkerClusterGroup();
 let mapResizeObserver: ResizeObserver | undefined;
 
 onMounted(() => {
@@ -205,7 +204,7 @@ watch(() => props.layersForLayerControl, updateLayerControlWithCustomLayers, { d
 
 function addGeoJsonToMap(): void {
   (map as L.Map).removeLayer(mapMarkerClusterGroup);
-  mapMarkerClusterGroup = L.markerClusterGroup().addTo(map);
+  mapMarkerClusterGroup = new MarkerClusterGroup().addTo(map);
   L.geoJSON(props.geoJson, props.geoJsonOptions).addTo(mapMarkerClusterGroup);
 }
 

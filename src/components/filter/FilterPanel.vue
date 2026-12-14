@@ -247,7 +247,6 @@
               <v-checkbox
                 id="eigene_abfragen"
                 v-model="searchQueryAndSorting.filterNurEigeneAbfragen"
-                class="mx-3"
                 color="primary"
                 label="Nur selbst erstellte Abfragen berücksichtigen"
                 v-bind="activatorProps"
