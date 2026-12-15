@@ -1,5 +1,10 @@
 <template>
-  <field-group-card>
+  <infrastruktureinrichtung-einrichtungstraeger-component
+    id="infrastruktureinrichtung_einrichtungstraeger_component"
+    v-model="hausFuerKinder"
+    :is-editable="isEditable"
+  />
+  <field-group-card card-title="Anzahl Plätze und Belegung">
     <v-row justify="center">
       <v-col
         cols="12"
@@ -18,6 +23,13 @@
         cols="12"
         md="6"
       >
+      </v-col>
+    </v-row>
+    <v-row justify="center">
+      <v-col
+        cols="12"
+        md="6"
+      >
         <num-field
           id="infrastruktureinrichtung_haus_fuer_kinder_kinderkrippenplaetze_nach_be"
           v-model="hausFuerKinder.kinderkrippenplaetzeNachBE"
@@ -27,6 +39,13 @@
           :class="isEditable ? '' : 'text-grey-lighten-1'"
         />
       </v-col>
+      <v-col
+        cols="12"
+        md="6"
+      >
+      </v-col>
+    </v-row>
+    <v-row justify="center">
       <v-col
         cols="12"
         md="6"
@@ -53,6 +72,8 @@
           :class="isEditable ? '' : 'text-grey-lighten-1'"
         />
       </v-col>
+    </v-row>
+    <v-row justify="center">
       <v-col
         cols="12"
         md="6"
@@ -79,6 +100,8 @@
           :class="isEditable ? '' : 'text-grey-lighten-1'"
         />
       </v-col>
+    </v-row>
+    <v-row justify="center">
       <v-col
         cols="12"
         md="6"
@@ -105,6 +128,8 @@
           :class="isEditable ? '' : 'text-grey-lighten-1'"
         />
       </v-col>
+    </v-row>
+    <v-row justify="center">
       <v-col
         cols="12"
         md="6"
@@ -122,6 +147,13 @@
         cols="12"
         md="6"
       >
+      </v-col>
+    </v-row>
+    <v-row justify="center">
+      <v-col
+        cols="12"
+        md="6"
+      >
         <num-field
           id="infrastruktureinrichtung_haus_fuer_kinder_kindergartenplaetze_nach_be"
           v-model="hausFuerKinder.kindergartenplaetzeNachBE"
@@ -131,6 +163,13 @@
           :class="isEditable ? '' : 'text-grey-lighten-1'"
         />
       </v-col>
+      <v-col
+        cols="12"
+        md="6"
+      >
+      </v-col>
+    </v-row>
+    <v-row justify="center">
       <v-col
         cols="12"
         md="6"
@@ -157,6 +196,8 @@
           :class="isEditable ? '' : 'text-grey-lighten-1'"
         />
       </v-col>
+    </v-row>
+    <v-row justify="center">
       <v-col
         cols="12"
         md="6"
@@ -183,6 +224,8 @@
           :class="isEditable ? '' : 'text-grey-lighten-1'"
         />
       </v-col>
+    </v-row>
+    <v-row justify="center">
       <v-col
         cols="12"
         md="6"
@@ -209,6 +252,8 @@
           :class="isEditable ? '' : 'text-grey-lighten-1'"
         />
       </v-col>
+    </v-row>
+    <v-row justify="center">
       <v-col
         cols="12"
         md="6"
@@ -226,6 +271,13 @@
         cols="12"
         md="6"
       >
+      </v-col>
+    </v-row>
+    <v-row justify="center">
+      <v-col
+        cols="12"
+        md="6"
+      >
         <num-field
           id="infrastruktureinrichtung_hausFuerKinder_hortplaetze_nach_be"
           v-model="hausFuerKinder.hortplaetzeNachBE"
@@ -239,10 +291,17 @@
         cols="12"
         md="6"
       >
+      </v-col>
+    </v-row>
+    <v-row justify="center">
+      <v-col
+        cols="12"
+        md="6"
+      >
         <num-field
           id="infrastruktureinrichtung_hausFuerKinder_soll_belegung_hort_ke_plus"
           v-model="hausFuerKinder.sollBelegungHortKePlus"
-          label="Soll-Belegung Hort lt. ke+"
+          label="Soll-Belegung Hortplätze lt. ke+"
           integer
           :readonly="!isEditable"
           :class="isEditable ? '' : 'text-grey-lighten-1'"
@@ -255,12 +314,14 @@
         <num-field
           id="infrastruktureinrichtung_hausFuerKinder_soll_belegung_hort"
           v-model="hausFuerKinder.sollBelegungHort"
-          label="Soll-Belegung Hort"
+          label="Soll-Belegung Hortplätze"
           integer
           :readonly="!isEditable"
           :class="isEditable ? '' : 'text-grey-lighten-1'"
         />
       </v-col>
+    </v-row>
+    <v-row justify="center">
       <v-col
         cols="12"
         md="6"
@@ -268,7 +329,7 @@
         <num-field
           id="infrastruktureinrichtung_hausFuerKinder_belegung_hort"
           v-model="hausFuerKinder.belegungHort"
-          label="Belegung Hort"
+          label="Belegung Hortplätze"
           integer
           :readonly="!isEditable"
           :class="isEditable ? '' : 'text-grey-lighten-1'"
@@ -287,6 +348,8 @@
           :class="isEditable ? '' : 'text-grey-lighten-1'"
         />
       </v-col>
+    </v-row>
+    <v-row justify="center">
       <v-col
         cols="12"
         md="6"
@@ -313,6 +376,8 @@
           :class="isEditable ? '' : 'text-grey-lighten-1'"
         />
       </v-col>
+    </v-row>
+    <v-row justify="center">
       <v-col
         cols="12"
         md="6"
@@ -326,7 +391,6 @@
           :class="isEditable ? '' : 'text-grey-lighten-1'"
         />
       </v-col>
-      <!-- Platzhalter (Fülltext), damit „Belegung der Integrationsplätze im Hort“ nicht mittig, sondern linksbündig dargestellt wird -->
       <v-col
         cols="12"
         md="6"
@@ -339,6 +403,7 @@
 import HausFuerKinderModel from "@/types/model/infrastruktureinrichtung/HausFuerKinderModel";
 import FieldGroupCard from "@/components/common/FieldGroupCard.vue";
 import NumField from "@/components/common/NumField.vue";
+import InfrastruktureinrichtungEinrichtungstraegerComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungEinrichtungstraegerComponent.vue";
 
 interface Props {
   isEditable?: boolean;

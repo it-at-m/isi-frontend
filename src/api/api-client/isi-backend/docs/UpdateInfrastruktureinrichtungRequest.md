@@ -30,6 +30,7 @@ Name | Type
 `anzahlHortGruppen` | number
 `wohnungsnaheHortPlaetze` | number
 `einrichtungstraeger` | string
+`fertigstellungsmonat` | number
 `sobonRelevant` | [UncertainBoolean](UncertainBoolean.md)
 `muenchnerKitafoerderung` | boolean
 `miniKita` | boolean
@@ -62,7 +63,6 @@ Name | Type
 `integrationsplaetzeHort` | number
 `belegungIntegrationsplaetzeHort` | number
 `linkKePlus` | string
-`fertigstellungsmonat` | number
 `regionalhort` | boolean
 `belegungHortplaetze` | number
 `kooperation` | string
@@ -99,6 +99,7 @@ const example = {
   "anzahlHortGruppen": null,
   "wohnungsnaheHortPlaetze": null,
   "einrichtungstraeger": null,
+  "fertigstellungsmonat": null,
   "sobonRelevant": null,
   "muenchnerKitafoerderung": null,
   "miniKita": null,
@@ -131,7 +132,6 @@ const example = {
   "integrationsplaetzeHort": null,
   "belegungIntegrationsplaetzeHort": null,
   "linkKePlus": null,
-  "fertigstellungsmonat": null,
   "regionalhort": null,
   "belegungHortplaetze": null,
   "kooperation": null,
