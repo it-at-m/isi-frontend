@@ -2944,6 +2944,7 @@
                   "KIRCHLICHE_TRAEGERSCHAFT"
                 ]
               },
+              "fertigstellungsmonat": { "type": "integer", "format": "int32", "maximum": 12, "minimum": 1 },
               "sobonRelevant": { "$ref": "#/components/schemas/UncertainBoolean" },
               "muenchnerKitafoerderung": { "type": "boolean" },
               "miniKita": { "type": "boolean" },

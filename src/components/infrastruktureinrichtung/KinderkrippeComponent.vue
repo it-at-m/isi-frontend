@@ -1,6 +1,11 @@
 <template>
   <div>
-    <field-group-card>
+    <infrastruktureinrichtung-einrichtungstraeger-component
+      id="infrastruktureinrichtung_einrichtungstraeger_component"
+      v-model="kinderkrippe"
+      :is-editable="isEditable"
+    />
+    <field-group-card card-title="Anzahl Plätze und Belegung">
       <v-row justify="center">
         <v-col
           cols="12"
@@ -28,6 +33,8 @@
             :class="isEditable ? '' : 'text-grey-lighten-1'"
           />
         </v-col>
+      </v-row>
+      <v-row justify="center">
         <v-col
           cols="12"
           md="6"
@@ -54,6 +61,8 @@
             :class="isEditable ? '' : 'text-grey-lighten-1'"
           />
         </v-col>
+      </v-row>
+      <v-row justify="center">
         <v-col
           cols="12"
           md="6"
@@ -80,6 +89,8 @@
             :class="isEditable ? '' : 'text-grey-lighten-1'"
           />
         </v-col>
+      </v-row>
+      <v-row justify="center">
         <v-col
           cols="12"
           md="6"
@@ -106,6 +117,8 @@
             :class="isEditable ? '' : 'text-grey-lighten-1'"
           />
         </v-col>
+      </v-row>
+      <v-row justify="center">
         <v-col
           cols="12"
           md="6"
@@ -132,6 +145,7 @@
 import KinderkrippeModel from "@/types/model/infrastruktureinrichtung/KinderkrippeModel";
 import FieldGroupCard from "@/components/common/FieldGroupCard.vue";
 import NumField from "@/components/common/NumField.vue";
+import InfrastruktureinrichtungEinrichtungstraegerComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungEinrichtungstraegerComponent.vue";
 
 interface Props {
   isEditable: boolean;
