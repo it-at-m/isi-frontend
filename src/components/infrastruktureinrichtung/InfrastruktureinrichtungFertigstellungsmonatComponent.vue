@@ -14,7 +14,8 @@
 </template>
 
 <script setup lang="ts">
-import KinderkrippeModelModel from "@/types/model/infrastruktureinrichtung/KinderkrippeModel";
+import KinderkrippeModel from "@/types/model/infrastruktureinrichtung/KinderkrippeModel";
+import KindergartenModel from "@/types/model/infrastruktureinrichtung/KindergartenModel";
 import { digits, min, max } from "@/utils/FieldValidationRules";
 import { useSaveLeave } from "@/composables/SaveLeave";
 
@@ -25,5 +26,5 @@ interface Props {
 withDefaults(defineProps<Props>(), { isEditable: false });
 
 const { formChanged } = useSaveLeave();
-const infrastruktureinrichtung = defineModel<KinderkrippeModelModel>({ required: true });
+const infrastruktureinrichtung = defineModel<KinderkrippeModel | KindergartenModel>({ required: true });
 </script>
