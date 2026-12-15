@@ -69,6 +69,10 @@ export interface HausFuerKinderDto extends InfrastruktureinrichtungDto {
     /**
      * 
      */
+    fertigstellungsmonat?: number;
+    /**
+     * 
+     */
     sobonRelevant: UncertainBoolean;
     /**
      * 
@@ -239,6 +243,7 @@ export function HausFuerKinderDtoFromJSONTyped(json: any, ignoreDiscriminator: b
     return {
         ...InfrastruktureinrichtungDtoFromJSONTyped(json, true),
         'einrichtungstraeger': json['einrichtungstraeger'] == null ? undefined : json['einrichtungstraeger'],
+        'fertigstellungsmonat': json['fertigstellungsmonat'] == null ? undefined : json['fertigstellungsmonat'],
         'sobonRelevant': UncertainBooleanFromJSON(json['sobonRelevant']),
         'muenchnerKitafoerderung': json['muenchnerKitafoerderung'] == null ? undefined : json['muenchnerKitafoerderung'],
         'miniKita': json['miniKita'] == null ? undefined : json['miniKita'],
@@ -293,6 +298,7 @@ export function HausFuerKinderDtoToJSONTyped(value?: HausFuerKinderDto | null, i
     return {
         ...InfrastruktureinrichtungDtoToJSONTyped(value, true),
         'einrichtungstraeger': value['einrichtungstraeger'],
+        'fertigstellungsmonat': value['fertigstellungsmonat'],
         'sobonRelevant': UncertainBooleanToJSON(value['sobonRelevant']),
         'muenchnerKitafoerderung': value['muenchnerKitafoerderung'],
         'miniKita': value['miniKita'],
