@@ -35,6 +35,11 @@
         />
       </v-col>
     </v-row>
+    <infrastruktureinrichtung-link-ke-plus-component
+      id="infrastruktureinrichtung_link_ke_plus_component"
+      v-model="infrastruktureinrichtung"
+      :is-editable="isEditable"
+    />
   </field-group-card>
 </template>
 
@@ -46,6 +51,7 @@ import { computed } from "vue";
 import type KinderkrippeModel from "@/types/model/infrastruktureinrichtung/KinderkrippeModel";
 import type KindergartenModel from "@/types/model/infrastruktureinrichtung/KindergartenModel";
 import type HausFuerKinderModel from "@/types/model/infrastruktureinrichtung/HausFuerKinderModel";
+import InfrastruktureinrichtungLinkKePlusComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungLinkKePlusComponent.vue";
 
 interface Props {
   isEditable?: boolean;

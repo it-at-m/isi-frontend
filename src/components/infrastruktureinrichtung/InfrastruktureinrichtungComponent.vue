@@ -165,19 +165,6 @@
           />
         </v-col>
       </v-row>
-      <v-row justify="center">
-        <v-col
-          cols="12"
-          md="12"
-        >
-          <infrastruktureinrichtung-link-ke-plus-component
-            id="infrastruktureinrichtung_link_ke_plus_component"
-            v-if="linkKePlusVisible"
-            v-model="infrastruktureinrichtung"
-            :is-editable="isEditable"
-          />
-        </v-col>
-      </v-row>
     </field-group-card>
   </div>
 </template>
@@ -204,7 +191,6 @@ import InfrastruktureinrichtungMiniKitaComponent from "@/components/infrastruktu
 import InfrastruktureinrichtungKitzComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungKitzComponent.vue";
 import InfrastruktureinrichtungIntegrationseinrichtungComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungIntegrationseinrichtungComponent.vue";
 import EinrichtungstraegerComponent from "@/components/infrastruktureinrichtung/EinrichtungstraegerComponent.vue";
-import InfrastruktureinrichtungLinkKePlusComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungLinkKePlusComponent.vue";
 interface Props {
   isEditable?: boolean;
 }
@@ -246,10 +232,4 @@ const muenchnerKitafoerderungVisible = isKinderkrippeOrKindergartenOrHausFuerKin
 const kibigWebIdVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
 const miniKitaVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
 const integrationseinrichtungVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
-const linkKePlusVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
-const filler01Visible = computed(
-  () =>
-    infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
-    InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten,
-);
 </script>
