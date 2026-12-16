@@ -6,11 +6,9 @@ import { PlanungsbereichArt } from "@/stores/PlanungsbereichStore";
 import type { PlatzverteilungEintragDto } from "@/api/api-client/isi-backend";
 
 const mockFormChanged = vi.fn();
-const mockToastError = vi.fn();
 const mockLadeAuswahl = vi.fn();
 
 vi.mock("@/composables/SaveLeave", () => ({ useSaveLeave: () => ({ formChanged: mockFormChanged }) }));
-vi.mock("vue-toastification", () => ({ useToast: () => ({ error: mockToastError }) }));
 vi.mock("@/stores/PlanungsbereichStore", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/stores/PlanungsbereichStore")>()),
   usePlanungsbereichStore: () => ({ ladeAuswahl: mockLadeAuswahl }),
@@ -19,9 +17,10 @@ vi.mock("@/stores/PlanungsbereichStore", async (importOriginal) => ({
 function mountComponent(verteilung: PlatzverteilungEintragDto[] | undefined, isEditable = true): VueWrapper {
   const wrapper: VueWrapper = mount(PlatzverteilungComponent, {
     shallow: true,
+    global: { renderStubDefaultSlot: true },
     props: {
       modelValue: verteilung,
-      "onUpdate:modelValue": (wert: PlatzverteilungEintragDto[]) => wrapper.setProps({ modelValue: wert }),
+      "onUpdate:modelValue": (wert: PlatzverteilungEintragDto[] | undefined) => wrapper.setProps({ modelValue: wert }),
       art: PlanungsbereichArt.Kitaplanungsbereich,
       bezeichnung: "der Kinderkrippenplätze",
       eigenerPlanungsbereich: "21_45",
@@ -33,14 +32,13 @@ function mountComponent(verteilung: PlatzverteilungEintragDto[] | undefined, isE
 }
 
 function verteilung(wrapper: VueWrapper): PlatzverteilungEintragDto[] {
-  return wrapper.props("modelValue") as PlatzverteilungEintragDto[];
+  return (wrapper.props() as { modelValue: PlatzverteilungEintragDto[] }).modelValue;
 }
 
 describe("PlatzverteilungComponent", () => {
   beforeEach(() => {
     setActivePinia(createPinia());
     mockFormChanged.mockReset();
-    mockToastError.mockReset();
     mockLadeAuswahl.mockReset().mockResolvedValue([{ value: "22_15", title: "22_15" }]);
   });
 
@@ -68,24 +66,23 @@ describe("PlatzverteilungComponent", () => {
     expect(mockFormChanged).toHaveBeenCalledTimes(2);
   });
 
-  test("neue Zeile übernehmen, bestehende Zeile ändern und löschen", async () => {
+  test("Zeilen direkt bearbeiten, neue Zeile anlegen und löschen", async () => {
     const wrapper = mountComponent([{ planungsbereich: "21_45", anteil: 60 }]);
     const vm = wrapper.vm as any;
 
     vm.neueZeile();
-    expect(vm.entwurf.anteil).toBe(40);
-    vm.entwurf.planungsbereich = "22_15";
-    vm.uebernehmen();
     await wrapper.vm.$nextTick();
     expect(verteilung(wrapper)).toEqual([
       { planungsbereich: "21_45", anteil: 60 },
-      { planungsbereich: "22_15", anteil: 40 },
+      { planungsbereich: "", anteil: 40 },
     ]);
-    expect(vm.bearbeiteteZeile).toBeNull();
 
-    vm.bearbeiten(0);
-    vm.entwurf.anteil = 50;
-    vm.uebernehmen();
+    vm.setPlanungsbereich(1, " 22_15 ");
+    await wrapper.vm.$nextTick();
+    expect(verteilung(wrapper)[1]).toEqual({ planungsbereich: "22_15", anteil: 40 });
+    expect(vm.summeKorrekt).toBe(true);
+
+    vm.setAnteil(0, 50);
     await wrapper.vm.$nextTick();
     expect(verteilung(wrapper)[0]).toEqual({ planungsbereich: "21_45", anteil: 50 });
     expect(vm.summeKorrekt).toBe(false);
@@ -93,24 +90,30 @@ describe("PlatzverteilungComponent", () => {
     vm.loeschen(1);
     await wrapper.vm.$nextTick();
     expect(verteilung(wrapper)).toEqual([{ planungsbereich: "21_45", anteil: 50 }]);
+    expect(mockFormChanged).toHaveBeenCalledTimes(4);
   });
 
-  test("ungültiger Eintrag wird nicht übernommen", async () => {
-    const wrapper = mountComponent([{ planungsbereich: "21_45", anteil: 60 }]);
+  test("Feldregeln melden doppelte Bereiche und eine falsche Summe", () => {
+    const wrapper = mountComponent([
+      { planungsbereich: "21_45", anteil: 60 },
+      { planungsbereich: "22_15", anteil: 30 },
+    ]);
     const vm = wrapper.vm as any;
+    const pruefe = (rules: ((wert: string | null) => true | string)[], wert: string | null) =>
+      rules.map((rule) => rule(wert)).find((ergebnis) => ergebnis !== true) ?? true;
 
-    vm.neueZeile();
-    vm.entwurf.planungsbereich = "21_45";
-    vm.uebernehmen();
-    await wrapper.vm.$nextTick();
+    expect(pruefe(vm.planungsbereichRules(1), "21_45")).toBe("Bereits in der Verteilung enthalten");
+    expect(pruefe(vm.planungsbereichRules(1), "22_15")).toBe(true);
+    expect(pruefe(vm.planungsbereichRules(1), null)).toBe("Pflichtfeld");
+    expect(vm.anteilRules(0)).toHaveLength(0);
+    expect(pruefe(vm.anteilRules(1), "30")).toBe("Die Summe muss 100 % ergeben");
+  });
 
-    expect(mockToastError).toHaveBeenCalledWith("Der Planungsbereich 21_45 ist bereits in der Verteilung enthalten");
-    expect(verteilung(wrapper)).toHaveLength(1);
-    expect(vm.bearbeiteteZeile).toBe(1);
-
-    vm.abbrechen();
-    await wrapper.vm.$nextTick();
-    expect(vm.zeilen).toHaveLength(1);
+  test("ohne Bearbeitungsrecht werden die Werte nur angezeigt", () => {
+    const wrapper = mountComponent([{ planungsbereich: "21_45", anteil: 100 }], false);
+    expect(wrapper.find("#test_planungsbereich_text_0").text()).toBe("21_45");
+    expect(wrapper.find("#test_anteil_text_0").text()).toBe("100 %");
+    expect(wrapper.find("#test_loeschen_0").exists()).toBe(false);
   });
 
   test("gespeicherte Bereiche bleiben auswählbar, auch wenn die Liste sie nicht enthält", async () => {

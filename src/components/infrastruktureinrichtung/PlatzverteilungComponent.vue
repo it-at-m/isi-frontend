@@ -25,79 +25,53 @@
         </thead>
         <tbody>
           <tr
-            v-for="(eintrag, index) in zeilen"
-            :key="`${index}-${eintrag.planungsbereich}`"
+            v-for="(eintrag, index) in eintraege"
+            :key="index"
           >
-            <template v-if="index === bearbeiteteZeile">
+            <template v-if="isEditable">
               <td>
                 <v-autocomplete
                   :id="`${idPrefix}_planungsbereich_${index}`"
-                  v-model="entwurf.planungsbereich"
+                  :model-value="eintrag.planungsbereich || null"
                   :items="auswahlMitAktuellenWerten"
                   :loading="auswahlLaedt"
+                  :rules="planungsbereichRules(index)"
                   :hint="auswahlFehler ? 'Die Liste der Planungsbereiche ist aktuell nicht verfügbar' : undefined"
                   :persistent-hint="auswahlFehler"
                   density="compact"
                   variant="underlined"
                   hide-no-data
+                  @update:model-value="(wert: string | null) => setPlanungsbereich(index, wert)"
                 />
               </td>
               <td>
                 <num-field
                   :id="`${idPrefix}_anteil_${index}`"
-                  v-model="entwurf.anteil"
+                  :model-value="eintrag.anteil"
                   integer
+                  required
                   :min="1"
                   :max="100"
+                  :rules="anteilRules(index)"
                   suffix="%"
                   density="compact"
+                  @update:model-value="(wert: number | undefined) => setAnteil(index, wert)"
                 />
               </td>
               <td class="text-no-wrap">
-                <v-btn
-                  :id="`${idPrefix}_abbrechen_${index}`"
-                  icon="mdi-close"
-                  variant="text"
-                  size="small"
-                  title="Abbrechen"
-                  @click="abbrechen"
-                />
-                <v-btn
-                  :id="`${idPrefix}_uebernehmen_${index}`"
-                  icon="mdi-content-save"
-                  variant="text"
-                  size="small"
-                  title="Übernehmen"
-                  @click="uebernehmen"
-                />
-              </td>
-            </template>
-            <template v-else>
-              <td :id="`${idPrefix}_planungsbereich_text_${index}`">{{ eintrag.planungsbereich }}</td>
-              <td :id="`${idPrefix}_anteil_text_${index}`">{{ eintrag.anteil }} %</td>
-              <td
-                v-if="isEditable"
-                class="text-no-wrap"
-              >
-                <v-btn
-                  :id="`${idPrefix}_bearbeiten_${index}`"
-                  icon="mdi-pencil"
-                  variant="text"
-                  size="small"
-                  title="Bearbeiten"
-                  :disabled="bearbeiteteZeile !== null"
-                  @click="bearbeiten(index)"
-                />
                 <v-btn
                   :id="`${idPrefix}_loeschen_${index}`"
                   icon="mdi-delete"
                   variant="text"
                   size="small"
                   title="Löschen"
-                  :disabled="bearbeiteteZeile !== null"
                   @click="loeschen(index)"
                 />
               </td>
+            </template>
+            <template v-else>
+              <td :id="`${idPrefix}_planungsbereich_text_${index}`">{{ eintrag.planungsbereich }}</td>
+              <td :id="`${idPrefix}_anteil_text_${index}`">{{ eintrag.anteil }} %</td>
             </template>
           </tr>
         </tbody>
@@ -109,7 +83,6 @@
           color="primary"
           variant="flat"
           prepend-icon="mdi-plus"
-          :disabled="bearbeiteteZeile !== null"
           @click="neueZeile"
         >
           Neue Zeile
@@ -119,7 +92,7 @@
           :id="`${idPrefix}_summe`"
           :class="summeKorrekt ? '' : 'text-error'"
         >
-          Summe: {{ summe }} %
+          Summe: {{ summe }} %{{ summeKorrekt ? "" : ` (muss ${SUMME_PLATZVERTEILUNG} % ergeben)` }}
         </span>
       </div>
     </template>
@@ -130,10 +103,11 @@
 /**
  * ISI2-876: Abweichende Verteilung der Plätze einer Einrichtung auf Kitaplanungsbereiche oder Grundschulsprengel.
  * Ohne Verteilung (leere Liste) gehören alle Plätze zum Planungsbereich der Verortung.
+ *
+ * Die Zeilen sind direkt bearbeitbar. Gespeichert wird die Verteilung mit der Einrichtung.
  */
 import { computed, onMounted, ref } from "vue";
 import _ from "lodash";
-import { useToast } from "vue-toastification";
 import type { PlatzverteilungEintragDto } from "@/api/api-client/isi-backend";
 import NumField from "@/components/common/NumField.vue";
 import { useSaveLeave } from "@/composables/SaveLeave";
@@ -142,11 +116,12 @@ import {
   type PlanungsbereichAuswahl,
   usePlanungsbereichStore,
 } from "@/stores/PlanungsbereichStore";
-import { SUMME_PLATZVERTEILUNG, findFaultInPlatzverteilungEintrag, summeAnteile } from "@/utils/Platzverteilung";
+import { type Rule, pflichtfeld } from "@/utils/FieldValidationRules";
+import { SUMME_PLATZVERTEILUNG, summeAnteile } from "@/utils/Platzverteilung";
 
 interface Props {
   art: PlanungsbereichArt;
-  /** Bezeichnung der verteilten Plätze, z. B. "Hortplätze". */
+  /** Bezeichnung der verteilten Plätze, z. B. "der Hortplätze". */
   bezeichnung: string;
   /** Planungsbereich der Verortung, mit dem die Verteilung beginnt. */
   eigenerPlanungsbereich?: string;
@@ -158,13 +133,9 @@ const props = withDefaults(defineProps<Props>(), { isEditable: false, eigenerPla
 const verteilung = defineModel<PlatzverteilungEintragDto[] | undefined>({ required: true });
 
 const { formChanged } = useSaveLeave();
-const toast = useToast();
 const planungsbereichStore = usePlanungsbereichStore();
 
 const aktiviertOhneEintrag = ref(false);
-const bearbeiteteZeile = ref<number | null>(null);
-const neueZeileInBearbeitung = ref(false);
-const entwurf = ref<{ planungsbereich?: string; anteil?: number }>({});
 const auswahl = ref<PlanungsbereichAuswahl[]>([]);
 const auswahlLaedt = ref(false);
 const auswahlFehler = ref(false);
@@ -173,15 +144,7 @@ const istKita = computed(() => props.art === PlanungsbereichArt.Kitaplanungsbere
 const artBezeichnung = computed(() => (istKita.value ? "Kitaplanungsbereiche" : "Grundschulsprengel"));
 const spaltePlanungsbereich = computed(() => (istKita.value ? "Kitaplanungsbereich" : "Grundschulsprengel"));
 
-/** Die gespeicherten Einträge und während der Neuanlage zusätzlich die neue Zeile. */
-const zeilen = computed<Partial<PlatzverteilungEintragDto>[]>(() => {
-  const eintraege: Partial<PlatzverteilungEintragDto>[] = [...(verteilung.value ?? [])];
-  if (neueZeileInBearbeitung.value) {
-    eintraege.push({});
-  }
-  return eintraege;
-});
-
+const eintraege = computed<PlatzverteilungEintragDto[]>(() => verteilung.value ?? []);
 const verteilungAktiv = computed(() => !_.isEmpty(verteilung.value) || aktiviertOhneEintrag.value);
 const summe = computed(() => summeAnteile(verteilung.value));
 const summeKorrekt = computed(() => summe.value === SUMME_PLATZVERTEILUNG);
@@ -189,10 +152,7 @@ const summeKorrekt = computed(() => summe.value === SUMME_PLATZVERTEILUNG);
 /** Gespeicherte Werte bleiben anzeigbar, auch wenn sie nicht (mehr) in der Liste des Geodaten-EAI stehen. */
 const auswahlMitAktuellenWerten = computed<PlanungsbereichAuswahl[]>(() => {
   const vorhanden = new Set(auswahl.value.map((eintrag) => eintrag.value));
-  const zusaetzlich = [
-    ...(verteilung.value ?? []).map((eintrag) => eintrag.planungsbereich),
-    props.eigenerPlanungsbereich,
-  ]
+  const zusaetzlich = [...eintraege.value.map((eintrag) => eintrag.planungsbereich), props.eigenerPlanungsbereich]
     .filter((wert): wert is string => !_.isEmpty(wert) && !vorhanden.has(wert as string))
     .map((wert) => ({ value: wert, title: wert }));
   return [..._.uniqBy(zusaetzlich, "value"), ...auswahl.value];
@@ -216,9 +176,27 @@ async function ladeAuswahl(): Promise<void> {
   }
 }
 
+function planungsbereichRules(index: number): Rule[] {
+  return [
+    pflichtfeld,
+    (wert) =>
+      _.isEmpty(_.trim(wert ?? "")) ||
+      !eintraege.value.some(
+        (anderer, i) => i !== index && _.trim(anderer.planungsbereich) === _.trim(wert as string),
+      ) ||
+      "Bereits in der Verteilung enthalten",
+  ];
+}
+
+/** Die Summe wird nur an der letzten Zeile geprüft, damit der Hinweis nicht in jeder Zeile steht. */
+function anteilRules(index: number): Rule[] {
+  if (index !== eintraege.value.length - 1) {
+    return [];
+  }
+  return [() => summeKorrekt.value || `Die Summe muss ${SUMME_PLATZVERTEILUNG} % ergeben`];
+}
+
 function setVerteilungAktiv(aktiv: boolean | null): void {
-  bearbeiteteZeile.value = null;
-  neueZeileInBearbeitung.value = false;
   if (aktiv) {
     aktiviertOhneEintrag.value = true;
     if (_.isEmpty(verteilung.value) && !_.isEmpty(props.eigenerPlanungsbereich)) {
@@ -232,49 +210,29 @@ function setVerteilungAktiv(aktiv: boolean | null): void {
   }
 }
 
+/** Neue Zeile ohne Planungsbereich, vorbelegt mit dem noch fehlenden Anteil. */
 function neueZeile(): void {
-  neueZeileInBearbeitung.value = true;
-  bearbeiteteZeile.value = zeilen.value.length - 1;
-  entwurf.value = { planungsbereich: undefined, anteil: Math.max(SUMME_PLATZVERTEILUNG - summe.value, 0) || undefined };
+  const rest = Math.max(SUMME_PLATZVERTEILUNG - summe.value, 0);
+  setVerteilung([...eintraege.value, { planungsbereich: "", anteil: (rest || undefined) as number }]);
 }
 
-function bearbeiten(index: number): void {
-  const eintrag = (verteilung.value ?? [])[index];
-  entwurf.value = { planungsbereich: eintrag.planungsbereich, anteil: eintrag.anteil };
-  bearbeiteteZeile.value = index;
+function setPlanungsbereich(index: number, wert: string | null): void {
+  aendereEintrag(index, { planungsbereich: _.trim(wert ?? "") });
 }
 
-function abbrechen(): void {
-  bearbeiteteZeile.value = null;
-  neueZeileInBearbeitung.value = false;
-}
-
-function uebernehmen(): void {
-  const index = bearbeiteteZeile.value as number;
-  const andere = (verteilung.value ?? []).filter((_eintrag, i) => i !== index);
-  const fehler = findFaultInPlatzverteilungEintrag(entwurf.value, andere);
-  if (!_.isNil(fehler)) {
-    toast.error(fehler);
-    return;
+function setAnteil(index: number, wert: number | undefined): void {
+  if (eintraege.value[index]?.anteil !== wert) {
+    aendereEintrag(index, { anteil: (wert ?? undefined) as number });
   }
-  const eintrag: PlatzverteilungEintragDto = {
-    planungsbereich: _.trim(entwurf.value.planungsbereich),
-    anteil: entwurf.value.anteil as number,
-  };
-  const neu = [...(verteilung.value ?? [])];
-  if (neueZeileInBearbeitung.value) {
-    neu.push(eintrag);
-  } else {
-    neu[index] = eintrag;
-  }
-  neueZeileInBearbeitung.value = false;
-  bearbeiteteZeile.value = null;
-  setVerteilung(neu);
+}
+
+function aendereEintrag(index: number, aenderung: Partial<PlatzverteilungEintragDto>): void {
+  setVerteilung(eintraege.value.map((eintrag, i) => (i === index ? { ...eintrag, ...aenderung } : eintrag)));
 }
 
 function loeschen(index: number): void {
   aktiviertOhneEintrag.value = true;
-  setVerteilung((verteilung.value ?? []).filter((_eintrag, i) => i !== index));
+  setVerteilung(eintraege.value.filter((_eintrag, i) => i !== index));
 }
 
 function setVerteilung(neu: PlatzverteilungEintragDto[]): void {
