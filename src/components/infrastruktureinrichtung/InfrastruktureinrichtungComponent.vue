@@ -145,7 +145,18 @@
           />
         </v-col>
         <v-col
-          v-if="!kitzVisible"
+          v-if="regionalhortVisible"
+          cols="12"
+          md="3"
+        >
+          <infrastruktureinrichtung-kitz-component
+            id="infrastruktureinrichtung_kitz_component"
+            v-model="infrastruktureinrichtung"
+            :is-editable="isEditable"
+          />
+        </v-col>
+        <v-col
+          v-if="!kitzVisible && !regionalhortVisible"
           cols="12"
           md="3"
         >
@@ -211,25 +222,32 @@ watch(
 
 const isEinrichtungstraegerRequired = computed(() => false);
 const einrichtungstraegerList = computed(() => lookupStore.einrichtungstraeger);
-const isKinderkrippeOrKindergartenOrHausFuerKinder = computed(
+const isKinderkrippeOrKindergartenOrHausFuerKinderHort = computed(
   () =>
     infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
       InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe ||
     infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
       InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten ||
     infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
-      InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder,
+      InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder ||
+    infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
+      InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Hort,
 );
 const kitzVisible = computed(
   () =>
     infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
     InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder,
 );
-const fertigstellungsmonatVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
-const einrichtungstraegerVisible = !isKinderkrippeOrKindergartenOrHausFuerKinder;
-const sobonRelevantVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
-const muenchnerKitafoerderungVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
-const kibigWebIdVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
-const miniKitaVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
-const integrationseinrichtungVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
+const regionalhortVisible = computed(
+  () =>
+    infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
+    InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Hort,
+);
+const fertigstellungsmonatVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
+const einrichtungstraegerVisible = !isKinderkrippeOrKindergartenOrHausFuerKinderHort;
+const sobonRelevantVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
+const muenchnerKitafoerderungVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
+const kibigWebIdVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
+const miniKitaVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
+const integrationseinrichtungVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
 </script>

@@ -800,6 +800,44 @@ export function createHausFuerKinderDto(): HausFuerKinderDto {
 }
 
 /**
+ * HortDto
+ */
+export function createHortDto(): HortDto {
+  return {
+    id: "",
+    createdDateTime: undefined,
+    lastModifiedDateTime: undefined,
+    bearbeitendePerson: undefined,
+    infrastruktureinrichtungTyp: InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe,
+    lfdNr: undefined,
+    bauvorhaben: undefined,
+    adresse: createAdresseDto(),
+    verortung: undefined,
+    nameEinrichtung: "",
+    fertigstellungsjahr: undefined,
+    fertigstellungsmonat: undefined,
+    status: InfrastruktureinrichtungDtoStatusEnum.Unspecified,
+    anlassPlanung: InfrastruktureinrichtungDtoAnlassPlanungEnum.Unspecified,
+    einrichtungstraeger: KinderkrippeDtoEinrichtungstraegerEnum.Unspecified,
+    sobonRelevant: UncertainBoolean.Unspecified,
+    muenchnerKitafoerderung: false,
+    regionalhort: false,
+    integrationseinrichtung: false,
+    nameTraeger: "",
+    gesamtplaetzeNachBE: Number.NaN,
+    hortplaetzeNachBE: Number.NaN,
+    belegungHortplaetze: Number.NaN,
+    ueberregionaleHortplaetze: Number.NaN,
+    sollBelegungHortplaetzeKePlus: Number.NaN,
+    sollBelegungHortplaetze: Number.NaN,
+    integrationsplaetzeHortKePlus: Number.NaN,
+    integrationsplaetzeHort: Number.NaN,
+    belegungIntegrationsplaetzeHort: Number.NaN,
+    linkKePlus: "",
+  };
+}
+
+/**
  * GsNachmittagBetreuungDto (Nachmittagsbetreuung für Grundschulkinder)
  */
 export function createGsNachmittagBetreuungDto(): GsNachmittagBetreuungDto {
