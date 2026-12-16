@@ -90,7 +90,7 @@ export interface BaugenehmigungsverfahrenAngelegtDto extends AbfrageAngelegtDto 
     /**
      * 
      */
-    abfragevariantenBaugenehmigungsverfahren: Array<AbfragevarianteBaugenehmigungsverfahrenAngelegtDto>;
+    abfragevariantenBaugenehmigungsverfahren?: Array<AbfragevarianteBaugenehmigungsverfahrenAngelegtDto>;
 }
 
 
@@ -126,7 +126,6 @@ export type BaugenehmigungsverfahrenAngelegtDtoVerfahrensstandEnum = typeof Baug
 export function instanceOfBaugenehmigungsverfahrenAngelegtDto(value: object): value is BaugenehmigungsverfahrenAngelegtDto {
     if (!('verfahrensstand' in value) || value['verfahrensstand'] === undefined) return false;
     if (!('fristBearbeitung' in value) || value['fristBearbeitung'] === undefined) return false;
-    if (!('abfragevariantenBaugenehmigungsverfahren' in value) || value['abfragevariantenBaugenehmigungsverfahren'] === undefined) return false;
     return true;
 }
 
@@ -154,7 +153,7 @@ export function BaugenehmigungsverfahrenAngelegtDtoFromJSONTyped(json: any, igno
         'verortung': json['verortung'] == null ? undefined : VerortungMultiPolygonDtoFromJSON(json['verortung']),
         'dokumente': json['dokumente'] == null ? undefined : ((json['dokumente'] as Array<any>).map(DokumentDtoFromJSON)),
         'fristBearbeitung': (json['fristBearbeitung'] == null ? json['fristBearbeitung'] : parseDate(json['fristBearbeitung'])),
-        'abfragevariantenBaugenehmigungsverfahren': ((json['abfragevariantenBaugenehmigungsverfahren'] as Array<any>).map(AbfragevarianteBaugenehmigungsverfahrenAngelegtDtoFromJSON)),
+        'abfragevariantenBaugenehmigungsverfahren': json['abfragevariantenBaugenehmigungsverfahren'] == null ? undefined : ((json['abfragevariantenBaugenehmigungsverfahren'] as Array<any>).map(AbfragevarianteBaugenehmigungsverfahrenAngelegtDtoFromJSON)),
     };
 }
 
@@ -184,7 +183,7 @@ export function BaugenehmigungsverfahrenAngelegtDtoToJSONTyped(value?: Baugenehm
         'verortung': VerortungMultiPolygonDtoToJSON(value['verortung']),
         'dokumente': value['dokumente'] == null ? undefined : ((value['dokumente'] as Array<any>).map(DokumentDtoToJSON)),
         'fristBearbeitung': value['fristBearbeitung'] == null ? value['fristBearbeitung'] : serializeDate(value['fristBearbeitung']),
-        'abfragevariantenBaugenehmigungsverfahren': ((value['abfragevariantenBaugenehmigungsverfahren'] as Array<any>).map(AbfragevarianteBaugenehmigungsverfahrenAngelegtDtoToJSON)),
+        'abfragevariantenBaugenehmigungsverfahren': value['abfragevariantenBaugenehmigungsverfahren'] == null ? undefined : ((value['abfragevariantenBaugenehmigungsverfahren'] as Array<any>).map(AbfragevarianteBaugenehmigungsverfahrenAngelegtDtoToJSON)),
     };
 }
 

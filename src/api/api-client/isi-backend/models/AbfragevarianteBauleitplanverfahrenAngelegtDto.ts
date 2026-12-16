@@ -54,7 +54,7 @@ export interface AbfragevarianteBauleitplanverfahrenAngelegtDto {
     /**
      * 
      */
-    planart: Array<AbfragevarianteBauleitplanverfahrenAngelegtDtoPlanartEnum>;
+    planart?: Array<AbfragevarianteBauleitplanverfahrenAngelegtDtoPlanartEnum>;
     /**
      * 
      */
@@ -62,7 +62,7 @@ export interface AbfragevarianteBauleitplanverfahrenAngelegtDto {
     /**
      * 
      */
-    realisierungVon: number;
+    realisierungVon?: number;
     /**
      * 
      */
@@ -122,7 +122,7 @@ export interface AbfragevarianteBauleitplanverfahrenAngelegtDto {
     /**
      * 
      */
-    bauabschnitte: Array<BauabschnittDto>;
+    bauabschnitte?: Array<BauabschnittDto>;
 }
 
 
@@ -156,11 +156,8 @@ export type AbfragevarianteBauleitplanverfahrenAngelegtDtoPlanartEnum = typeof A
 export function instanceOfAbfragevarianteBauleitplanverfahrenAngelegtDto(value: object): value is AbfragevarianteBauleitplanverfahrenAngelegtDto {
     if (!('abfragevariantenNr' in value) || value['abfragevariantenNr'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
-    if (!('planart' in value) || value['planart'] === undefined) return false;
-    if (!('realisierungVon' in value) || value['realisierungVon'] === undefined) return false;
     if (!('gfWohnenSonderwohnformen' in value) || value['gfWohnenSonderwohnformen'] === undefined) return false;
     if (!('weSonderwohnformen' in value) || value['weSonderwohnformen'] === undefined) return false;
-    if (!('bauabschnitte' in value) || value['bauabschnitte'] === undefined) return false;
     return true;
 }
 
@@ -180,9 +177,9 @@ export function AbfragevarianteBauleitplanverfahrenAngelegtDtoFromJSONTyped(json
         'abfragevariantenNr': json['abfragevariantenNr'],
         'name': json['name'],
         'satzungsbeschluss': json['satzungsbeschluss'] == null ? undefined : (parseDate(json['satzungsbeschluss'])),
-        'planart': json['planart'],
+        'planart': json['planart'] == null ? undefined : json['planart'],
         'planartFreieEingabe': json['planartFreieEingabe'] == null ? undefined : json['planartFreieEingabe'],
-        'realisierungVon': json['realisierungVon'],
+        'realisierungVon': json['realisierungVon'] == null ? undefined : json['realisierungVon'],
         'gfWohnenGesamt': json['gfWohnenGesamt'] == null ? undefined : json['gfWohnenGesamt'],
         'gfWohnenSobonUrsaechlich': json['gfWohnenSobonUrsaechlich'] == null ? undefined : json['gfWohnenSobonUrsaechlich'],
         'gfWohnenBestandswohnbaurecht': json['gfWohnenBestandswohnbaurecht'] == null ? undefined : json['gfWohnenBestandswohnbaurecht'],
@@ -197,7 +194,7 @@ export function AbfragevarianteBauleitplanverfahrenAngelegtDtoFromJSONTyped(json
         'weSeniorinnenWohnen': json['weSeniorinnenWohnen'] == null ? undefined : json['weSeniorinnenWohnen'],
         'weWeiteresNichtInfrastrukturrelevantesWohnen': json['weWeiteresNichtInfrastrukturrelevantesWohnen'] == null ? undefined : json['weWeiteresNichtInfrastrukturrelevantesWohnen'],
         'weAnmerkung': json['weAnmerkung'] == null ? undefined : json['weAnmerkung'],
-        'bauabschnitte': ((json['bauabschnitte'] as Array<any>).map(BauabschnittDtoFromJSON)),
+        'bauabschnitte': json['bauabschnitte'] == null ? undefined : ((json['bauabschnitte'] as Array<any>).map(BauabschnittDtoFromJSON)),
     };
 }
 
@@ -235,7 +232,7 @@ export function AbfragevarianteBauleitplanverfahrenAngelegtDtoToJSONTyped(value?
         'weSeniorinnenWohnen': value['weSeniorinnenWohnen'],
         'weWeiteresNichtInfrastrukturrelevantesWohnen': value['weWeiteresNichtInfrastrukturrelevantesWohnen'],
         'weAnmerkung': value['weAnmerkung'],
-        'bauabschnitte': ((value['bauabschnitte'] as Array<any>).map(BauabschnittDtoToJSON)),
+        'bauabschnitte': value['bauabschnitte'] == null ? undefined : ((value['bauabschnitte'] as Array<any>).map(BauabschnittDtoToJSON)),
     };
 }
 
