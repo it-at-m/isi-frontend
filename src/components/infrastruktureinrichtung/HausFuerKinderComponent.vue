@@ -300,7 +300,7 @@
       >
         <num-field
           id="infrastruktureinrichtung_hausFuerKinder_soll_belegung_hort_ke_plus"
-          v-model="hausFuerKinder.sollBelegungHortKePlus"
+          v-model="hausFuerKinder.sollBelegungHortplaetzeKePlus"
           label="Soll-Belegung Hortplätze lt. ke+"
           integer
           :readonly="!isEditable"
@@ -313,7 +313,7 @@
       >
         <num-field
           id="infrastruktureinrichtung_hausFuerKinder_soll_belegung_hort"
-          v-model="hausFuerKinder.sollBelegungHort"
+          v-model="hausFuerKinder.sollBelegungHortplaetze"
           label="Soll-Belegung Hortplätze"
           integer
           :readonly="!isEditable"
@@ -328,7 +328,7 @@
       >
         <num-field
           id="infrastruktureinrichtung_hausFuerKinder_belegung_hort"
-          v-model="hausFuerKinder.belegungHort"
+          v-model="hausFuerKinder.belegungHortplaetze"
           label="Belegung Hortplätze"
           integer
           :readonly="!isEditable"
