@@ -93,6 +93,10 @@ export interface HortDto extends InfrastruktureinrichtungDto {
     /**
      * 
      */
+    gesamtplaetzeNachBE?: number;
+    /**
+     * 
+     */
     hortplaetzeNachBE?: number;
     /**
      * 
@@ -105,11 +109,11 @@ export interface HortDto extends InfrastruktureinrichtungDto {
     /**
      * 
      */
-    sollBelegungHortKePlus?: number;
+    sollBelegungHortplaetzeKePlus?: number;
     /**
      * 
      */
-    sollBelegungHort?: number;
+    sollBelegungHortplaetze?: number;
     /**
      * 
      */
@@ -177,11 +181,12 @@ export function HortDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean): H
         'regionalhort': json['regionalhort'] == null ? undefined : json['regionalhort'],
         'integrationseinrichtung': json['integrationseinrichtung'] == null ? undefined : json['integrationseinrichtung'],
         'nameTraeger': json['nameTraeger'] == null ? undefined : json['nameTraeger'],
+        'gesamtplaetzeNachBE': json['gesamtplaetzeNachBE'] == null ? undefined : json['gesamtplaetzeNachBE'],
         'hortplaetzeNachBE': json['hortplaetzeNachBE'] == null ? undefined : json['hortplaetzeNachBE'],
         'belegungHortplaetze': json['belegungHortplaetze'] == null ? undefined : json['belegungHortplaetze'],
         'ueberregionaleHortplaetze': json['ueberregionaleHortplaetze'] == null ? undefined : json['ueberregionaleHortplaetze'],
-        'sollBelegungHortKePlus': json['sollBelegungHortKePlus'] == null ? undefined : json['sollBelegungHortKePlus'],
-        'sollBelegungHort': json['sollBelegungHort'] == null ? undefined : json['sollBelegungHort'],
+        'sollBelegungHortplaetzeKePlus': json['sollBelegungHortplaetzeKePlus'] == null ? undefined : json['sollBelegungHortplaetzeKePlus'],
+        'sollBelegungHortplaetze': json['sollBelegungHortplaetze'] == null ? undefined : json['sollBelegungHortplaetze'],
         'integrationsplaetzeHortKePlus': json['integrationsplaetzeHortKePlus'] == null ? undefined : json['integrationsplaetzeHortKePlus'],
         'integrationsplaetzeHort': json['integrationsplaetzeHort'] == null ? undefined : json['integrationsplaetzeHort'],
         'belegungIntegrationsplaetzeHort': json['belegungIntegrationsplaetzeHort'] == null ? undefined : json['belegungIntegrationsplaetzeHort'],
@@ -214,11 +219,12 @@ export function HortDtoToJSONTyped(value?: HortDto | null, ignoreDiscriminator: 
         'regionalhort': value['regionalhort'],
         'integrationseinrichtung': value['integrationseinrichtung'],
         'nameTraeger': value['nameTraeger'],
+        'gesamtplaetzeNachBE': value['gesamtplaetzeNachBE'],
         'hortplaetzeNachBE': value['hortplaetzeNachBE'],
         'belegungHortplaetze': value['belegungHortplaetze'],
         'ueberregionaleHortplaetze': value['ueberregionaleHortplaetze'],
-        'sollBelegungHortKePlus': value['sollBelegungHortKePlus'],
-        'sollBelegungHort': value['sollBelegungHort'],
+        'sollBelegungHortplaetzeKePlus': value['sollBelegungHortplaetzeKePlus'],
+        'sollBelegungHortplaetze': value['sollBelegungHortplaetze'],
         'integrationsplaetzeHortKePlus': value['integrationsplaetzeHortKePlus'],
         'integrationsplaetzeHort': value['integrationsplaetzeHort'],
         'belegungIntegrationsplaetzeHort': value['belegungIntegrationsplaetzeHort'],

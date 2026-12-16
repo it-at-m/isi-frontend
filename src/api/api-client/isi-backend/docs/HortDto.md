@@ -13,11 +13,12 @@ Name | Type
 `regionalhort` | boolean
 `integrationseinrichtung` | boolean
 `nameTraeger` | string
+`gesamtplaetzeNachBE` | number
 `hortplaetzeNachBE` | number
 `belegungHortplaetze` | number
 `ueberregionaleHortplaetze` | number
-`sollBelegungHortKePlus` | number
-`sollBelegungHort` | number
+`sollBelegungHortplaetzeKePlus` | number
+`sollBelegungHortplaetze` | number
 `integrationsplaetzeHortKePlus` | number
 `integrationsplaetzeHort` | number
 `belegungIntegrationsplaetzeHort` | number
@@ -37,11 +38,12 @@ const example = {
   "regionalhort": null,
   "integrationseinrichtung": null,
   "nameTraeger": null,
+  "gesamtplaetzeNachBE": null,
   "hortplaetzeNachBE": null,
   "belegungHortplaetze": null,
   "ueberregionaleHortplaetze": null,
-  "sollBelegungHortKePlus": null,
-  "sollBelegungHort": null,
+  "sollBelegungHortplaetzeKePlus": null,
+  "sollBelegungHortplaetze": null,
   "integrationsplaetzeHortKePlus": null,
   "integrationsplaetzeHort": null,
   "belegungIntegrationsplaetzeHort": null,
