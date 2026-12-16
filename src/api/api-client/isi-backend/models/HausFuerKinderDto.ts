@@ -173,15 +173,15 @@ export interface HausFuerKinderDto extends InfrastruktureinrichtungDto {
     /**
      * 
      */
-    belegungHort?: number;
+    belegungHortplaetze?: number;
     /**
      * 
      */
-    sollBelegungHortKePlus?: number;
+    sollBelegungHortplaetzeKePlus?: number;
     /**
      * 
      */
-    sollBelegungHort?: number;
+    sollBelegungHortplaetze?: number;
     /**
      * 
      */
@@ -269,9 +269,9 @@ export function HausFuerKinderDtoFromJSONTyped(json: any, ignoreDiscriminator: b
         'belegungIntegrationsplaetzeKindergarten': json['belegungIntegrationsplaetzeKindergarten'] == null ? undefined : json['belegungIntegrationsplaetzeKindergarten'],
         'hortplaetzeNachBE': json['hortplaetzeNachBE'] == null ? undefined : json['hortplaetzeNachBE'],
         'ueberregionaleHortplaetze': json['ueberregionaleHortplaetze'] == null ? undefined : json['ueberregionaleHortplaetze'],
-        'belegungHort': json['belegungHort'] == null ? undefined : json['belegungHort'],
-        'sollBelegungHortKePlus': json['sollBelegungHortKePlus'] == null ? undefined : json['sollBelegungHortKePlus'],
-        'sollBelegungHort': json['sollBelegungHort'] == null ? undefined : json['sollBelegungHort'],
+        'belegungHortplaetze': json['belegungHortplaetze'] == null ? undefined : json['belegungHortplaetze'],
+        'sollBelegungHortplaetzeKePlus': json['sollBelegungHortplaetzeKePlus'] == null ? undefined : json['sollBelegungHortplaetzeKePlus'],
+        'sollBelegungHortplaetze': json['sollBelegungHortplaetze'] == null ? undefined : json['sollBelegungHortplaetze'],
         'integrationsplaetzeHortKePlus': json['integrationsplaetzeHortKePlus'] == null ? undefined : json['integrationsplaetzeHortKePlus'],
         'integrationsplaetzeHort': json['integrationsplaetzeHort'] == null ? undefined : json['integrationsplaetzeHort'],
         'belegungIntegrationsplaetzeHort': json['belegungIntegrationsplaetzeHort'] == null ? undefined : json['belegungIntegrationsplaetzeHort'],
@@ -324,9 +324,9 @@ export function HausFuerKinderDtoToJSONTyped(value?: HausFuerKinderDto | null, i
         'belegungIntegrationsplaetzeKindergarten': value['belegungIntegrationsplaetzeKindergarten'],
         'hortplaetzeNachBE': value['hortplaetzeNachBE'],
         'ueberregionaleHortplaetze': value['ueberregionaleHortplaetze'],
-        'belegungHort': value['belegungHort'],
-        'sollBelegungHortKePlus': value['sollBelegungHortKePlus'],
-        'sollBelegungHort': value['sollBelegungHort'],
+        'belegungHortplaetze': value['belegungHortplaetze'],
+        'sollBelegungHortplaetzeKePlus': value['sollBelegungHortplaetzeKePlus'],
+        'sollBelegungHortplaetze': value['sollBelegungHortplaetze'],
         'integrationsplaetzeHortKePlus': value['integrationsplaetzeHortKePlus'],
         'integrationsplaetzeHort': value['integrationsplaetzeHort'],
         'belegungIntegrationsplaetzeHort': value['belegungIntegrationsplaetzeHort'],

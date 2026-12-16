@@ -33,9 +33,9 @@ Name | Type
 `belegungIntegrationsplaetzeKindergarten` | number
 `hortplaetzeNachBE` | number
 `ueberregionaleHortplaetze` | number
-`belegungHort` | number
-`sollBelegungHortKePlus` | number
-`sollBelegungHort` | number
+`belegungHortplaetze` | number
+`sollBelegungHortplaetzeKePlus` | number
+`sollBelegungHortplaetze` | number
 `integrationsplaetzeHortKePlus` | number
 `integrationsplaetzeHort` | number
 `belegungIntegrationsplaetzeHort` | number
@@ -75,9 +75,9 @@ const example = {
   "belegungIntegrationsplaetzeKindergarten": null,
   "hortplaetzeNachBE": null,
   "ueberregionaleHortplaetze": null,
-  "belegungHort": null,
-  "sollBelegungHortKePlus": null,
-  "sollBelegungHort": null,
+  "belegungHortplaetze": null,
+  "sollBelegungHortplaetzeKePlus": null,
+  "sollBelegungHortplaetze": null,
   "integrationsplaetzeHortKePlus": null,
   "integrationsplaetzeHort": null,
   "belegungIntegrationsplaetzeHort": null,
