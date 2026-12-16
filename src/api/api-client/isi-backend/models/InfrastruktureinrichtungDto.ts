@@ -45,7 +45,6 @@ import {
 import { type GrundschuleDto, GrundschuleDtoFromJSONTyped, GrundschuleDtoToJSON, GrundschuleDtoToJSONTyped } from './GrundschuleDto';
 import { type GsNachmittagBetreuungDto, GsNachmittagBetreuungDtoFromJSONTyped, GsNachmittagBetreuungDtoToJSON, GsNachmittagBetreuungDtoToJSONTyped } from './GsNachmittagBetreuungDto';
 import { type HausFuerKinderDto, HausFuerKinderDtoFromJSONTyped, HausFuerKinderDtoToJSON, HausFuerKinderDtoToJSONTyped } from './HausFuerKinderDto';
-import { type HortDto, HortDtoFromJSONTyped, HortDtoToJSON, HortDtoToJSONTyped } from './HortDto';
 import { type KindergartenDto, KindergartenDtoFromJSONTyped, KindergartenDtoToJSON, KindergartenDtoToJSONTyped } from './KindergartenDto';
 import { type KinderkrippeDto, KinderkrippeDtoFromJSONTyped, KinderkrippeDtoToJSON, KinderkrippeDtoToJSONTyped } from './KinderkrippeDto';
 import { type MittelschuleDto, MittelschuleDtoFromJSONTyped, MittelschuleDtoToJSON, MittelschuleDtoToJSONTyped } from './MittelschuleDto';
@@ -143,7 +142,6 @@ export const InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum = {
     Grundschule: 'GRUNDSCHULE',
     Mittelschule: 'MITTELSCHULE',
     Nachbarschaftstreff: 'NACHBARSCHAFTSTREFF',
-    Hort: 'HORT',
 } as const;
 export type InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum = typeof InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum[keyof typeof InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum];
 
@@ -203,9 +201,6 @@ export function InfrastruktureinrichtungDtoFromJSONTyped(json: any, ignoreDiscri
         if (json['infrastruktureinrichtungTyp'] === 'HAUS_FUER_KINDER') {
             return HausFuerKinderDtoFromJSONTyped(json, ignoreDiscriminator);
         }
-        if (json['infrastruktureinrichtungTyp'] === 'HORT') {
-            return HortDtoFromJSONTyped(json, ignoreDiscriminator);
-        }
         if (json['infrastruktureinrichtungTyp'] === 'KINDERGARTEN') {
             return KindergartenDtoFromJSONTyped(json, ignoreDiscriminator);
         }
@@ -260,8 +255,6 @@ export function InfrastruktureinrichtungDtoToJSONTyped(value?: Infrastruktureinr
                 return GsNachmittagBetreuungDtoToJSONTyped(value as GsNachmittagBetreuungDto, ignoreDiscriminator);
             case 'HAUS_FUER_KINDER':
                 return HausFuerKinderDtoToJSONTyped(value as HausFuerKinderDto, ignoreDiscriminator);
-            case 'HORT':
-                return HortDtoToJSONTyped(value as HortDto, ignoreDiscriminator);
             case 'KINDERGARTEN':
                 return KindergartenDtoToJSONTyped(value as KindergartenDto, ignoreDiscriminator);
             case 'KINDERKRIPPE':

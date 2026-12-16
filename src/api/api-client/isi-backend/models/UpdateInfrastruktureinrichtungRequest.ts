@@ -34,13 +34,6 @@ import {
     HausFuerKinderDtoFromJSONTyped,
     HausFuerKinderDtoToJSON,
 } from './HausFuerKinderDto';
-import type { HortDto } from './HortDto';
-import {
-    instanceOfHortDto,
-    HortDtoFromJSON,
-    HortDtoFromJSONTyped,
-    HortDtoToJSON,
-} from './HortDto';
 import type { KindergartenDto } from './KindergartenDto';
 import {
     instanceOfKindergartenDto,
@@ -75,7 +68,7 @@ import {
  * 
  * @export
  */
-export type UpdateInfrastruktureinrichtungRequest = GrundschuleDto | GsNachmittagBetreuungDto | HausFuerKinderDto | HortDto | KindergartenDto | KinderkrippeDto | MittelschuleDto | NachbarschaftstreffDto;
+export type UpdateInfrastruktureinrichtungRequest = GrundschuleDto | GsNachmittagBetreuungDto | HausFuerKinderDto | KindergartenDto | KinderkrippeDto | MittelschuleDto | NachbarschaftstreffDto;
 
 export function UpdateInfrastruktureinrichtungRequestFromJSON(json: any): UpdateInfrastruktureinrichtungRequest {
     return UpdateInfrastruktureinrichtungRequestFromJSONTyped(json, false);
@@ -96,9 +89,6 @@ export function UpdateInfrastruktureinrichtungRequestFromJSONTyped(json: any, ig
     }
     if (instanceOfHausFuerKinderDto(json)) {
         return HausFuerKinderDtoFromJSONTyped(json, true);
-    }
-    if (instanceOfHortDto(json)) {
-        return HortDtoFromJSONTyped(json, true);
     }
     if (instanceOfKindergartenDto(json)) {
         return KindergartenDtoFromJSONTyped(json, true);
@@ -134,9 +124,6 @@ export function UpdateInfrastruktureinrichtungRequestToJSONTyped(value?: UpdateI
     }
     if (instanceOfHausFuerKinderDto(value)) {
         return HausFuerKinderDtoToJSON(value as HausFuerKinderDto);
-    }
-    if (instanceOfHortDto(value)) {
-        return HortDtoToJSON(value as HortDto);
     }
     if (instanceOfKindergartenDto(value)) {
         return KindergartenDtoToJSON(value as KindergartenDto);

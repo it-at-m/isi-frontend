@@ -63,10 +63,6 @@ Name | Type
 `integrationsplaetzeHort` | number
 `belegungIntegrationsplaetzeHort` | number
 `linkKePlus` | string
-`regionalhort` | boolean
-`belegungHortplaetze` | number
-`sollBelegungHortplaetzeKePlus` | number
-`sollBelegungHortplaetze` | number
 `kooperation` | string
 `kooperationFreieEingabe` | string
 
@@ -134,10 +130,6 @@ const example = {
   "integrationsplaetzeHort": null,
   "belegungIntegrationsplaetzeHort": null,
   "linkKePlus": null,
-  "regionalhort": null,
-  "belegungHortplaetze": null,
-  "sollBelegungHortplaetzeKePlus": null,
-  "sollBelegungHortplaetze": null,
   "kooperation": null,
   "kooperationFreieEingabe": null,
 } satisfies UpdateInfrastruktureinrichtungRequest

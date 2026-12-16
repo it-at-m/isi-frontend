@@ -60,7 +60,6 @@ export * from './GrundschuleDto';
 export * from './GrundschulsprengelDto';
 export * from './GsNachmittagBetreuungDto';
 export * from './HausFuerKinderDto';
-export * from './HortDto';
 export * from './InformationResponseDto';
 export * from './InfrastruktureinrichtungDto';
 export * from './InfrastruktureinrichtungSearchResultDto';
