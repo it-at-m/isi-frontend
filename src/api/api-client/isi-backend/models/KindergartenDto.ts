@@ -76,6 +76,10 @@ export interface KindergartenDto extends InfrastruktureinrichtungDto {
     /**
      * 
      */
+    fertigstellungsmonat?: number;
+    /**
+     * 
+     */
     sobonRelevant: UncertainBoolean;
     /**
      * 
@@ -182,6 +186,7 @@ export function KindergartenDtoFromJSONTyped(json: any, ignoreDiscriminator: boo
     return {
         ...InfrastruktureinrichtungDtoFromJSONTyped(json, true),
         'einrichtungstraeger': json['einrichtungstraeger'] == null ? undefined : json['einrichtungstraeger'],
+        'fertigstellungsmonat': json['fertigstellungsmonat'] == null ? undefined : json['fertigstellungsmonat'],
         'sobonRelevant': UncertainBooleanFromJSON(json['sobonRelevant']),
         'muenchnerKitafoerderung': json['muenchnerKitafoerderung'] == null ? undefined : json['muenchnerKitafoerderung'],
         'miniKita': json['miniKita'] == null ? undefined : json['miniKita'],
@@ -220,6 +225,7 @@ export function KindergartenDtoToJSONTyped(value?: KindergartenDto | null, ignor
     return {
         ...InfrastruktureinrichtungDtoToJSONTyped(value, true),
         'einrichtungstraeger': value['einrichtungstraeger'],
+        'fertigstellungsmonat': value['fertigstellungsmonat'],
         'sobonRelevant': UncertainBooleanToJSON(value['sobonRelevant']),
         'muenchnerKitafoerderung': value['muenchnerKitafoerderung'],
         'miniKita': value['miniKita'],

@@ -113,7 +113,7 @@ export interface BauleitplanverfahrenAngelegtDto extends AbfrageAngelegtDto {
     /**
      * 
      */
-    abfragevariantenBauleitplanverfahren: Array<AbfragevarianteBauleitplanverfahrenAngelegtDto>;
+    abfragevariantenBauleitplanverfahren?: Array<AbfragevarianteBauleitplanverfahrenAngelegtDto>;
 }
 
 
@@ -167,7 +167,6 @@ export function instanceOfBauleitplanverfahrenAngelegtDto(value: object): value 
     if (!('fristBearbeitung' in value) || value['fristBearbeitung'] === undefined) return false;
     if (!('mitzeichnungBeschlussentwurf' in value) || value['mitzeichnungBeschlussentwurf'] === undefined) return false;
     if (!('start42VerfahrenDatumUnbekannt' in value) || value['start42VerfahrenDatumUnbekannt'] === undefined) return false;
-    if (!('abfragevariantenBauleitplanverfahren' in value) || value['abfragevariantenBauleitplanverfahren'] === undefined) return false;
     return true;
 }
 
@@ -199,7 +198,7 @@ export function BauleitplanverfahrenAngelegtDtoFromJSONTyped(json: any, ignoreDi
         'mitzeichnungBeschlussentwurf': UncertainBooleanFromJSON(json['mitzeichnungBeschlussentwurf']),
         'start42Verfahren': json['start42Verfahren'] == null ? undefined : (parseDate(json['start42Verfahren'])),
         'start42VerfahrenDatumUnbekannt': json['start42VerfahrenDatumUnbekannt'],
-        'abfragevariantenBauleitplanverfahren': ((json['abfragevariantenBauleitplanverfahren'] as Array<any>).map(AbfragevarianteBauleitplanverfahrenAngelegtDtoFromJSON)),
+        'abfragevariantenBauleitplanverfahren': json['abfragevariantenBauleitplanverfahren'] == null ? undefined : ((json['abfragevariantenBauleitplanverfahren'] as Array<any>).map(AbfragevarianteBauleitplanverfahrenAngelegtDtoFromJSON)),
     };
 }
 
@@ -233,7 +232,7 @@ export function BauleitplanverfahrenAngelegtDtoToJSONTyped(value?: Bauleitplanve
         'mitzeichnungBeschlussentwurf': UncertainBooleanToJSON(value['mitzeichnungBeschlussentwurf']),
         'start42Verfahren': value['start42Verfahren'] == null ? value['start42Verfahren'] : serializeDate(value['start42Verfahren']),
         'start42VerfahrenDatumUnbekannt': value['start42VerfahrenDatumUnbekannt'],
-        'abfragevariantenBauleitplanverfahren': ((value['abfragevariantenBauleitplanverfahren'] as Array<any>).map(AbfragevarianteBauleitplanverfahrenAngelegtDtoToJSON)),
+        'abfragevariantenBauleitplanverfahren': value['abfragevariantenBauleitplanverfahren'] == null ? undefined : ((value['abfragevariantenBauleitplanverfahren'] as Array<any>).map(AbfragevarianteBauleitplanverfahrenAngelegtDtoToJSON)),
     };
 }
 

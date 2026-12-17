@@ -54,7 +54,7 @@ export interface AbfragevarianteWeiteresVerfahrenAngelegtDto {
     /**
      * 
      */
-    wesentlicheRechtsgrundlage: Array<AbfragevarianteWeiteresVerfahrenAngelegtDtoWesentlicheRechtsgrundlageEnum>;
+    wesentlicheRechtsgrundlage?: Array<AbfragevarianteWeiteresVerfahrenAngelegtDtoWesentlicheRechtsgrundlageEnum>;
     /**
      * 
      */
@@ -66,7 +66,7 @@ export interface AbfragevarianteWeiteresVerfahrenAngelegtDto {
     /**
      * 
      */
-    realisierungVon: number;
+    realisierungVon?: number;
     /**
      * 
      */
@@ -182,8 +182,6 @@ export type AbfragevarianteWeiteresVerfahrenAngelegtDtoWesentlicheRechtsgrundlag
 export function instanceOfAbfragevarianteWeiteresVerfahrenAngelegtDto(value: object): value is AbfragevarianteWeiteresVerfahrenAngelegtDto {
     if (!('abfragevariantenNr' in value) || value['abfragevariantenNr'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
-    if (!('wesentlicheRechtsgrundlage' in value) || value['wesentlicheRechtsgrundlage'] === undefined) return false;
-    if (!('realisierungVon' in value) || value['realisierungVon'] === undefined) return false;
     if (!('gfWohnenSonderwohnformen' in value) || value['gfWohnenSonderwohnformen'] === undefined) return false;
     if (!('weSonderwohnformen' in value) || value['weSonderwohnformen'] === undefined) return false;
     return true;
@@ -205,10 +203,10 @@ export function AbfragevarianteWeiteresVerfahrenAngelegtDtoFromJSONTyped(json: a
         'abfragevariantenNr': json['abfragevariantenNr'],
         'name': json['name'],
         'satzungsbeschluss': json['satzungsbeschluss'] == null ? undefined : (parseDate(json['satzungsbeschluss'])),
-        'wesentlicheRechtsgrundlage': json['wesentlicheRechtsgrundlage'],
+        'wesentlicheRechtsgrundlage': json['wesentlicheRechtsgrundlage'] == null ? undefined : json['wesentlicheRechtsgrundlage'],
         'wesentlicheRechtsgrundlageFreieEingabe': json['wesentlicheRechtsgrundlageFreieEingabe'] == null ? undefined : json['wesentlicheRechtsgrundlageFreieEingabe'],
         'wesentlicheRechtsgrundlageAngabenZurBefreiung': json['wesentlicheRechtsgrundlageAngabenZurBefreiung'] == null ? undefined : json['wesentlicheRechtsgrundlageAngabenZurBefreiung'],
-        'realisierungVon': json['realisierungVon'],
+        'realisierungVon': json['realisierungVon'] == null ? undefined : json['realisierungVon'],
         'gfWohnenGesamt': json['gfWohnenGesamt'] == null ? undefined : json['gfWohnenGesamt'],
         'gfWohnenBaurechtlichGenehmigt': json['gfWohnenBaurechtlichGenehmigt'] == null ? undefined : json['gfWohnenBaurechtlichGenehmigt'],
         'gfWohnenBaurechtlichFestgesetzt': json['gfWohnenBaurechtlichFestgesetzt'] == null ? undefined : json['gfWohnenBaurechtlichFestgesetzt'],

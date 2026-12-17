@@ -14,6 +14,7 @@
 
 <script setup lang="ts">
 import { useSaveLeave } from "@/composables/SaveLeave";
+import HausFuerKinderModel from "@/types/model/infrastruktureinrichtung/HausFuerKinderModel";
 import KinderkrippeModel from "@/types/model/infrastruktureinrichtung/KinderkrippeModel";
 import KindergartenModel from "@/types/model/infrastruktureinrichtung/KindergartenModel";
 
@@ -26,7 +27,7 @@ withDefaults(defineProps<Props>(), {
 });
 
 const { formChanged } = useSaveLeave();
-const infrastruktureinrichtung = defineModel<KinderkrippeModel | KindergartenModel>({
+const infrastruktureinrichtung = defineModel<KinderkrippeModel | KindergartenModel | HausFuerKinderModel>({
   required: true,
 });
 </script>

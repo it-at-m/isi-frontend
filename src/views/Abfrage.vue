@@ -264,6 +264,15 @@
         >
           Datenübernahme
         </v-btn>
+        <v-alert
+          v-if="isEntwurfHinweisVisible && isEditableByAbfrageerstellung"
+          id="abfrage_entwurf_hinweis"
+          type="info"
+          density="compact"
+          style="width: 200px; flex: 0 0 auto"
+        >
+          {{ entwurfHinweis }}
+        </v-alert>
         <v-spacer />
         <v-btn
           v-for="(transition, index) in possibleTransitions"
@@ -291,7 +300,7 @@
           style="width: 200px"
           @click="saveAbfrage()"
         >
-          {{ isNew ? "Entwurf Speichern" : "Aktualisieren" }}
+          {{ isNew || isEditableByAbfrageerstellung ? "Entwurf speichern" : "Aktualisieren" }}
         </v-btn>
         <v-btn
           id="abfrage_abbrechen_button"
@@ -333,7 +342,6 @@ import {
   BaugenehmigungsverfahrenEinplanungBedarfeDto,
   WeiteresVerfahrenEinplanungBedarfeDto,
   WeiteresVerfahrenAngelegtDto,
-  BauleitplanverfahrenDto,
 } from "@/api/api-client/isi-backend";
 import AbfrageNavigationTree from "@/components/abfragen/AbfrageNavigationTree.vue";
 import BauleitplanverfahrenComponent from "@/components/abfragen/bauleitplanverfahren/BauleitplanverfahrenComponent.vue";
@@ -393,7 +401,8 @@ import {
 import _ from "lodash";
 import { useToast, TYPE } from "vue-toastification";
 import Bearbeitungshistorie from "@/components/common/Bearbeitungshistorie.vue";
-import { findFaultInAbfrageForSave } from "@/utils/Validators";
+import { findFaultInAbfrageForEntwurf, findFaultInAbfrageForSave } from "@/utils/Validators";
+import { isPflichtfeldMeldung } from "@/utils/FieldValidationRules";
 import { useSearchStore } from "@/stores/SearchStore";
 import { Context } from "@/utils/Context";
 import {
@@ -510,6 +519,17 @@ const isBaugenehmigungsverfahren = computed(
   () => artAbfrage.value === AbfrageDtoArtAbfrageEnum.Baugenehmigungsverfahren,
 );
 const isWeiteresVerfahren = computed(() => artAbfrage.value === AbfrageDtoArtAbfrageEnum.WeiteresVerfahren);
+/**
+ * Hinweis, welche Angaben zum Speichern als Entwurf erforderlich sind. Er wird nach dem ersten erfolgreichen Speichern ausgeblendet.
+ * Ein Baugenehmigungsverfahren hat keine Angabe zur SoBoN-Relevanz.
+ */
+const isEntwurfHinweisVisible = ref(true);
+const entwurfHinweis = computed(() => {
+  const pflichtangaben = isBaugenehmigungsverfahren.value
+    ? "Name der Abfrage und Bearbeitungsfrist"
+    : "Name der Abfrage, SoBoN-relevant und Bearbeitungsfrist";
+  return `Zum Speichern als Entwurf genügen: ${pflichtangaben}. Angelegte Bauabschnitte, Baugebiete und Bauraten müssen vollständig sein, alle weiteren Pflichtfelder (*) werden erst bei der Freigabe geprüft.`;
+});
 const isBauleitplanverfahrenFormularOpen = computed(() => openForm.value === AbfrageFormType.BAULEITPLANVERFAHREN);
 const isBaugenehmigungsverfahrenFormularOpen = computed(
   () => openForm.value === AbfrageFormType.BAUGENEHMIGUNGSVERFAHREN,
@@ -652,7 +672,30 @@ function deleteAbfrage(): void {
   isDeleteDialogAbfrageOpen.value = true;
 }
 
-function statusUebergang(transition: TransitionDto): void {
+async function statusUebergang(transition: TransitionDto): Promise<void> {
+  // Wenn Formular ungespeichert ist, sofort abbrechen (wie bisher in startStatusUebergang)
+  if (isFormDirty.value) {
+    toast.error("Bitte speichern vor einem Statusübergang");
+    return;
+  }
+
+  // Zuerst Formular-Validierung (Vuetify etc.)
+  const validationResult = await form.value?.validate();
+  if (!validationResult?.valid) {
+    // Falls Fehler existieren: direkte Fehlermeldung statt Dialog öffnen
+    toast.error("Es gibt noch Validierungsfehler");
+    return;
+  }
+
+  // Fachliche vollständige Prüfung vor dem Statusübergang
+  const validationMessage: string | null = findFaultInAbfrageForSave(abfrage.value);
+  if (!_.isNil(validationMessage)) {
+    // Zeige ausführliche fachliche Fehlermeldung (bleibt konsistent mit Start-Workflow)
+    toast.error(validationMessage, { timeout: false });
+    return;
+  }
+
+  // Wenn alles validiert ist: Dialog vorbereiten und öffnen
   currentTransition = transition;
   anmerkungMaxLength.value = 0;
   dialogTextStatus.value = transition.dialogText as string;
@@ -752,8 +795,16 @@ function yesNoDialogRelevanteAbfragevarianteNo(): void {
 }
 
 async function saveAbfrage(): Promise<void> {
-  if ((await form.value?.validate())?.valid) {
-    const validationMessage: string | null = findFaultInAbfrageForSave(abfrage.value);
+  // Im Status ANGELEGT wird die Abfrage als Entwurf gespeichert. Fehlende Pflichtangaben werden erst vor der Freigabe geprüft.
+  const isEntwurf = isNew.value || isEditableByAbfrageerstellung.value;
+  const validationResult = await form.value?.validate();
+  const isFormValid = isEntwurf
+    ? _.every(validationResult?.errors, (error) => _.every(error.errorMessages, isPflichtfeldMeldung))
+    : validationResult?.valid;
+  if (isFormValid) {
+    const validationMessage: string | null = isEntwurf
+      ? findFaultInAbfrageForEntwurf(abfrage.value)
+      : findFaultInAbfrageForSave(abfrage.value);
     if (_.isNil(validationMessage)) {
       lastSelection.value = {
         itemId: selectedTreeItemId.value,
@@ -883,6 +934,9 @@ async function handleSuccess(dto: AnyAbfrageDto, showToast: boolean): Promise<vo
 
   await nextTick();
   restoreSelectionAfterSave();
+  // Beim Speichern eines Entwurfs blockieren fehlende Pflichtangaben nicht. Deren Markierungen werden daher entfernt.
+  form.value?.resetValidation();
+  isEntwurfHinweisVisible.value = false;
   commonStore.enableButton();
 }
 

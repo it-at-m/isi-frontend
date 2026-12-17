@@ -7,6 +7,7 @@
 Name | Type
 ------------ | -------------
 `einrichtungstraeger` | string
+`fertigstellungsmonat` | number
 `sobonRelevant` | [UncertainBoolean](UncertainBoolean.md)
 `muenchnerKitafoerderung` | boolean
 `miniKita` | boolean
@@ -32,6 +33,7 @@ import type { KindergartenDto } from ''
 // TODO: Update the object below with actual values
 const example = {
   "einrichtungstraeger": null,
+  "fertigstellungsmonat": null,
   "sobonRelevant": null,
   "muenchnerKitafoerderung": null,
   "miniKita": null,

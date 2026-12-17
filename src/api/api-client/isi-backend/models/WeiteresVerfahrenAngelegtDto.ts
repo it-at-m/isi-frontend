@@ -109,7 +109,7 @@ export interface WeiteresVerfahrenAngelegtDto extends AbfrageAngelegtDto {
     /**
      * 
      */
-    abfragevariantenWeiteresVerfahren: Array<AbfragevarianteWeiteresVerfahrenAngelegtDto>;
+    abfragevariantenWeiteresVerfahren?: Array<AbfragevarianteWeiteresVerfahrenAngelegtDto>;
 }
 
 
@@ -162,7 +162,6 @@ export function instanceOfWeiteresVerfahrenAngelegtDto(value: object): value is 
     if (!('verfahrensstand' in value) || value['verfahrensstand'] === undefined) return false;
     if (!('fristBearbeitung' in value) || value['fristBearbeitung'] === undefined) return false;
     if (!('mitzeichnungBeschlussentwurf' in value) || value['mitzeichnungBeschlussentwurf'] === undefined) return false;
-    if (!('abfragevariantenWeiteresVerfahren' in value) || value['abfragevariantenWeiteresVerfahren'] === undefined) return false;
     return true;
 }
 
@@ -193,7 +192,7 @@ export function WeiteresVerfahrenAngelegtDtoFromJSONTyped(json: any, ignoreDiscr
         'dokumente': json['dokumente'] == null ? undefined : ((json['dokumente'] as Array<any>).map(DokumentDtoFromJSON)),
         'fristBearbeitung': (json['fristBearbeitung'] == null ? json['fristBearbeitung'] : parseDate(json['fristBearbeitung'])),
         'mitzeichnungBeschlussentwurf': UncertainBooleanFromJSON(json['mitzeichnungBeschlussentwurf']),
-        'abfragevariantenWeiteresVerfahren': ((json['abfragevariantenWeiteresVerfahren'] as Array<any>).map(AbfragevarianteWeiteresVerfahrenAngelegtDtoFromJSON)),
+        'abfragevariantenWeiteresVerfahren': json['abfragevariantenWeiteresVerfahren'] == null ? undefined : ((json['abfragevariantenWeiteresVerfahren'] as Array<any>).map(AbfragevarianteWeiteresVerfahrenAngelegtDtoFromJSON)),
     };
 }
 
@@ -226,7 +225,7 @@ export function WeiteresVerfahrenAngelegtDtoToJSONTyped(value?: WeiteresVerfahre
         'dokumente': value['dokumente'] == null ? undefined : ((value['dokumente'] as Array<any>).map(DokumentDtoToJSON)),
         'fristBearbeitung': value['fristBearbeitung'] == null ? value['fristBearbeitung'] : serializeDate(value['fristBearbeitung']),
         'mitzeichnungBeschlussentwurf': UncertainBooleanToJSON(value['mitzeichnungBeschlussentwurf']),
-        'abfragevariantenWeiteresVerfahren': ((value['abfragevariantenWeiteresVerfahren'] as Array<any>).map(AbfragevarianteWeiteresVerfahrenAngelegtDtoToJSON)),
+        'abfragevariantenWeiteresVerfahren': value['abfragevariantenWeiteresVerfahren'] == null ? undefined : ((value['abfragevariantenWeiteresVerfahren'] as Array<any>).map(AbfragevarianteWeiteresVerfahrenAngelegtDtoToJSON)),
     };
 }
 

@@ -1,5 +1,8 @@
 <template>
-  <v-row v-if="!editMode">
+  <v-row
+    v-if="!editMode"
+    dense
+  >
     <v-col cols="12">
       <span
         v-if="isEditable"
@@ -19,6 +22,7 @@
     <v-col
       cols="12"
       md="11"
+      dense
     >
       <v-textarea
         v-if="editMode"
@@ -48,12 +52,16 @@
       cols="12"
       md="1"
     >
-      <v-row class="justify-center">
+      <v-row
+        class="justify-center"
+        dense
+      >
         <v-btn
           v-if="isEditable"
           id="link_ke_plus_toggle_button"
-          class="mt-3 mb-14"
+          class="compact-toggle"
           variant="plain"
+          density="compact"
           :icon="editMode ? 'mdi-eye-outline' : 'mdi-pencil-outline'"
           :aria-label="editMode ? 'ke+-Link anzeigen' : 'ke+-Link bearbeiten'"
           @click="editMode = !editMode"
