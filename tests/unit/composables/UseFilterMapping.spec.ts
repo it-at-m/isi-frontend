@@ -11,6 +11,7 @@ const frontendTemplate = {
   selectGrundschule: false,
   selectGsNachmittagBetreuung: false,
   selectHausFuerKinder: false,
+  selectHort: false,
   selectKindergarten: false,
   selectKinderkrippe: false,
   selectMittelschule: false,
@@ -47,6 +48,7 @@ describe("mapBackendFilterToFrontend", () => {
       selectGrundschule: true,
       selectGsNachmittagBetreuung: true,
       selectHausFuerKinder: true,
+      selectHort: true,
       selectKindergarten: true,
       selectKinderkrippe: true,
       selectMittelschule: true,
@@ -67,6 +69,7 @@ describe("mapBackendFilterToFrontend", () => {
     expect(mapped.selectGrundschule).toBe(true);
     expect(mapped.selectGsNachmittagBetreuung).toBe(true);
     expect(mapped.selectHausFuerKinder).toBe(true);
+    expect(mapped.selectHort).toBe(true);
     expect(mapped.selectKindergarten).toBe(true);
     expect(mapped.selectKinderkrippe).toBe(true);
     expect(mapped.selectMittelschule).toBe(true);

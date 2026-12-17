@@ -105,6 +105,7 @@ export function createSearchQueryAndSortingModel(): SearchQueryAndSortingModel {
     selectGrundschule: true,
     selectGsNachmittagBetreuung: true,
     selectHausFuerKinder: true,
+    selectHort: true,
     selectKindergarten: true,
     selectKinderkrippe: true,
     selectMittelschule: true,

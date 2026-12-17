@@ -23,9 +23,11 @@ export type Suchkriterien = Pick<
   | "selectGrundschule"
   | "selectGsNachmittagBetreuung"
   | "selectHausFuerKinder"
+  | "selectHort"
   | "selectKindergarten"
   | "selectKinderkrippe"
   | "selectMittelschule"
+  | "selectNachbarschaftstreff"
   | "selectNachbarschaftstreff"
   | "filterNurEigeneAbfragen"
   | "filterNurEigeneVorgaenge"
@@ -70,6 +72,7 @@ const KEINE_OBJEKTE: Suchkriterien = {
   selectGrundschule: false,
   selectGsNachmittagBetreuung: false,
   selectHausFuerKinder: false,
+  selectHort: false,
   selectKindergarten: false,
   selectKinderkrippe: false,
   selectMittelschule: false,
@@ -93,6 +96,7 @@ const INFRASTRUKTUREINRICHTUNGEN: Suchkriterien = {
   selectGrundschule: true,
   selectGsNachmittagBetreuung: true,
   selectHausFuerKinder: true,
+  selectHort: true,
   selectKindergarten: true,
   selectKinderkrippe: true,
   selectMittelschule: true,
@@ -105,6 +109,7 @@ const ALLE_OBJEKTE: Suchkriterien = {
   selectGrundschule: true,
   selectGsNachmittagBetreuung: true,
   selectHausFuerKinder: true,
+  selectHort: true,
   selectKindergarten: true,
   selectKinderkrippe: true,
   selectMittelschule: true,
