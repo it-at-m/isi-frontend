@@ -33,6 +33,7 @@
                 <v-autocomplete
                   :id="`${idPrefix}_planungsbereich_${index}`"
                   :model-value="eintrag.planungsbereich || null"
+                  :aria-label="`${spaltePlanungsbereich}, Zeile ${index + 1}`"
                   :items="auswahlMitAktuellenWerten"
                   :loading="auswahlLaedt"
                   :rules="planungsbereichRules(index)"
@@ -48,6 +49,7 @@
                 <num-field
                   :id="`${idPrefix}_anteil_${index}`"
                   :model-value="eintrag.anteil"
+                  :aria-label="`Verteilung der Plätze in Prozent, Zeile ${index + 1}`"
                   integer
                   required
                   :min="1"

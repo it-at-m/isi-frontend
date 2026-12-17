@@ -66,6 +66,15 @@ describe("PlatzverteilungComponent", () => {
     expect(mockFormChanged).toHaveBeenCalledTimes(2);
   });
 
+  test("Eingabefelder der Tabelle haben einen zugänglichen Namen mit Zeilennummer", () => {
+    const wrapper = mountComponent([
+      { planungsbereich: "21_45", anteil: 60 },
+      { planungsbereich: "22_15", anteil: 40 },
+    ]);
+    expect(wrapper.find("#test_planungsbereich_1").attributes("aria-label")).toBe("Kitaplanungsbereich, Zeile 2");
+    expect(wrapper.find("#test_anteil_1").attributes("aria-label")).toBe("Verteilung der Plätze in Prozent, Zeile 2");
+  });
+
   test("Zeilen direkt bearbeiten, neue Zeile anlegen und löschen", async () => {
     const wrapper = mountComponent([{ planungsbereich: "21_45", anteil: 60 }]);
     const vm = wrapper.vm as any;
