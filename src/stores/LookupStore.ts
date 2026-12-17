@@ -24,7 +24,7 @@ interface State {
   anlassPlanung: LookupEntryDto[];
   einrichtungstraeger: LookupEntryDto[];
   einrichtungstraegerSchulen: LookupEntryDto[];
-  einrichtungstraegerKinderkrippeKindergarten: LookupEntryDto[];
+  einrichtungstraegerKinderkrippeKindergartenHausFuerKinder: LookupEntryDto[];
   infrastruktureinrichtungArt: LookupEntryDto[];
   infrastruktureinrichtungTyp: LookupEntryDto[];
   artGsNachmittagBetreuung: LookupEntryDto[];
@@ -57,7 +57,7 @@ export const useLookupStore = defineStore("lookup", {
       anlassPlanung: [],
       einrichtungstraeger: [],
       einrichtungstraegerSchulen: [],
-      einrichtungstraegerKinderkrippeKindergarten: [],
+      einrichtungstraegerKinderkrippeKindergartenHausFuerKinder: [],
       infrastruktureinrichtungArt: [],
       infrastruktureinrichtungTyp: [],
       artGsNachmittagBetreuung: [],
@@ -93,7 +93,9 @@ export const useLookupStore = defineStore("lookup", {
         this.setAnlassPlanung(lookupLists.anlassPlanung);
         this.setEinrichtungstraeger(lookupLists.einrichtungstraeger);
         this.setEinrichtungstraegerSchulen(lookupLists.einrichtungstraegerSchulen);
-        this.setEinrichtungstraegerKinderkrippeKindergarten(lookupLists.einrichtungstraegerKinderkrippeKindergarten);
+        this.setEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder(
+          lookupLists.einrichtungstraegerKinderkrippeKindergartenHausFuerKinder,
+        );
         this.setInfrastruktureinrichtungArt(lookupLists.infrastruktureinrichtungArt);
         this.setInfrastruktureinrichtungTyp(lookupLists.infrastruktureinrichtungTyp);
         this.setArtGsNachmittagBetreuung(lookupLists.artGsNachmittagBetreuung);
@@ -195,10 +197,10 @@ export const useLookupStore = defineStore("lookup", {
         ? (this.einrichtungstraegerSchulen = payload?.list)
         : (this.einrichtungstraegerSchulen = []);
     },
-    setEinrichtungstraegerKinderkrippeKindergarten(payload: LookupListDto | undefined): void {
+    setEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder(payload: LookupListDto | undefined): void {
       !_.isNil(payload) && !_.isNil(payload.list)
-        ? (this.einrichtungstraegerKinderkrippeKindergarten = payload?.list)
-        : (this.einrichtungstraegerKinderkrippeKindergarten = []);
+        ? (this.einrichtungstraegerKinderkrippeKindergartenHausFuerKinder = payload?.list)
+        : (this.einrichtungstraegerKinderkrippeKindergartenHausFuerKinder = []);
     },
     setInfrastruktureinrichtungArt(payload: LookupListDto | undefined): void {
       !_.isNil(payload) && !_.isNil(payload.list)

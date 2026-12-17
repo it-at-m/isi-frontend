@@ -20,6 +20,13 @@ import {
     InfrastruktureinrichtungDtoToJSON,
     InfrastruktureinrichtungDtoToJSONTyped,
 } from './InfrastruktureinrichtungDto';
+import type { UncertainBoolean } from './UncertainBoolean';
+import {
+    UncertainBooleanFromJSON,
+    UncertainBooleanFromJSONTyped,
+    UncertainBooleanToJSON,
+    UncertainBooleanToJSONTyped,
+} from './UncertainBoolean';
 import type { VerortungPointDto } from './VerortungPointDto';
 import {
     VerortungPointDtoFromJSON,
@@ -58,43 +65,139 @@ export interface HausFuerKinderDto extends InfrastruktureinrichtungDto {
     /**
      * 
      */
-    anzahlKinderkrippePlaetze?: number;
-    /**
-     * 
-     */
-    anzahlKindergartenPlaetze?: number;
-    /**
-     * 
-     */
-    anzahlHortPlaetze?: number;
-    /**
-     * 
-     */
-    anzahlKinderkrippeGruppen?: number;
-    /**
-     * 
-     */
-    anzahlKindergartenGruppen?: number;
-    /**
-     * 
-     */
-    anzahlHortGruppen?: number;
-    /**
-     * 
-     */
-    wohnungsnaheKinderkrippePlaetze?: number;
-    /**
-     * 
-     */
-    wohnungsnaheKindergartenPlaetze?: number;
-    /**
-     * 
-     */
-    wohnungsnaheHortPlaetze?: number;
-    /**
-     * 
-     */
     einrichtungstraeger?: HausFuerKinderDtoEinrichtungstraegerEnum;
+    /**
+     * 
+     */
+    fertigstellungsmonat?: number;
+    /**
+     * 
+     */
+    sobonRelevant: UncertainBoolean;
+    /**
+     * 
+     */
+    muenchnerKitafoerderung?: boolean;
+    /**
+     * 
+     */
+    miniKita?: boolean;
+    /**
+     * 
+     */
+    kitz?: boolean;
+    /**
+     * 
+     */
+    integrationseinrichtung?: boolean;
+    /**
+     * 
+     */
+    nameTraeger?: string;
+    /**
+     * 
+     */
+    gesamtplaetzeNachBE?: number;
+    /**
+     * 
+     */
+    kinderkrippenplaetzeNachBE?: number;
+    /**
+     * 
+     */
+    ueberregionaleKinderkrippenplaetze?: number;
+    /**
+     * 
+     */
+    belegungKinderkrippenplaetze?: number;
+    /**
+     * 
+     */
+    sollBelegungKinderkrippenplaetzeKePlus?: number;
+    /**
+     * 
+     */
+    sollBelegungKinderkrippenplaetze?: number;
+    /**
+     * 
+     */
+    integrationsplaetzeKinderkrippeKePlus?: number;
+    /**
+     * 
+     */
+    integrationsplaetzeKinderkrippe?: number;
+    /**
+     * 
+     */
+    belegungIntegrationsplaetzeKinderkrippe?: number;
+    /**
+     * 
+     */
+    kindergartenplaetzeNachBE?: number;
+    /**
+     * 
+     */
+    ueberregionaleKindergartenplaetze?: number;
+    /**
+     * 
+     */
+    belegungKindergartenplaetze?: number;
+    /**
+     * 
+     */
+    sollBelegungKindergartenplaetzeKePlus?: number;
+    /**
+     * 
+     */
+    sollBelegungKindergartenplaetze?: number;
+    /**
+     * 
+     */
+    integrationsplaetzeKindergartenKePlus?: number;
+    /**
+     * 
+     */
+    integrationsplaetzeKindergarten?: number;
+    /**
+     * 
+     */
+    belegungIntegrationsplaetzeKindergarten?: number;
+    /**
+     * 
+     */
+    hortplaetzeNachBE?: number;
+    /**
+     * 
+     */
+    ueberregionaleHortplaetze?: number;
+    /**
+     * 
+     */
+    belegungHortplaetze?: number;
+    /**
+     * 
+     */
+    sollBelegungHortplaetzeKePlus?: number;
+    /**
+     * 
+     */
+    sollBelegungHortplaetze?: number;
+    /**
+     * 
+     */
+    integrationsplaetzeHortKePlus?: number;
+    /**
+     * 
+     */
+    integrationsplaetzeHort?: number;
+    /**
+     * 
+     */
+    belegungIntegrationsplaetzeHort?: number;
+    /**
+     * 
+     */
+    linkKePlus?: string;
 }
 
 
@@ -119,6 +222,7 @@ export type HausFuerKinderDtoEinrichtungstraegerEnum = typeof HausFuerKinderDtoE
  * Check if a given object implements the HausFuerKinderDto interface.
  */
 export function instanceOfHausFuerKinderDto(value: object): value is HausFuerKinderDto {
+    if (!('sobonRelevant' in value) || value['sobonRelevant'] === undefined) return false;
     return true;
 }
 
@@ -138,16 +242,40 @@ export function HausFuerKinderDtoFromJSONTyped(json: any, ignoreDiscriminator: b
     }
     return {
         ...InfrastruktureinrichtungDtoFromJSONTyped(json, true),
-        'anzahlKinderkrippePlaetze': json['anzahlKinderkrippePlaetze'] == null ? undefined : json['anzahlKinderkrippePlaetze'],
-        'anzahlKindergartenPlaetze': json['anzahlKindergartenPlaetze'] == null ? undefined : json['anzahlKindergartenPlaetze'],
-        'anzahlHortPlaetze': json['anzahlHortPlaetze'] == null ? undefined : json['anzahlHortPlaetze'],
-        'anzahlKinderkrippeGruppen': json['anzahlKinderkrippeGruppen'] == null ? undefined : json['anzahlKinderkrippeGruppen'],
-        'anzahlKindergartenGruppen': json['anzahlKindergartenGruppen'] == null ? undefined : json['anzahlKindergartenGruppen'],
-        'anzahlHortGruppen': json['anzahlHortGruppen'] == null ? undefined : json['anzahlHortGruppen'],
-        'wohnungsnaheKinderkrippePlaetze': json['wohnungsnaheKinderkrippePlaetze'] == null ? undefined : json['wohnungsnaheKinderkrippePlaetze'],
-        'wohnungsnaheKindergartenPlaetze': json['wohnungsnaheKindergartenPlaetze'] == null ? undefined : json['wohnungsnaheKindergartenPlaetze'],
-        'wohnungsnaheHortPlaetze': json['wohnungsnaheHortPlaetze'] == null ? undefined : json['wohnungsnaheHortPlaetze'],
         'einrichtungstraeger': json['einrichtungstraeger'] == null ? undefined : json['einrichtungstraeger'],
+        'fertigstellungsmonat': json['fertigstellungsmonat'] == null ? undefined : json['fertigstellungsmonat'],
+        'sobonRelevant': UncertainBooleanFromJSON(json['sobonRelevant']),
+        'muenchnerKitafoerderung': json['muenchnerKitafoerderung'] == null ? undefined : json['muenchnerKitafoerderung'],
+        'miniKita': json['miniKita'] == null ? undefined : json['miniKita'],
+        'kitz': json['kitz'] == null ? undefined : json['kitz'],
+        'integrationseinrichtung': json['integrationseinrichtung'] == null ? undefined : json['integrationseinrichtung'],
+        'nameTraeger': json['nameTraeger'] == null ? undefined : json['nameTraeger'],
+        'gesamtplaetzeNachBE': json['gesamtplaetzeNachBE'] == null ? undefined : json['gesamtplaetzeNachBE'],
+        'kinderkrippenplaetzeNachBE': json['kinderkrippenplaetzeNachBE'] == null ? undefined : json['kinderkrippenplaetzeNachBE'],
+        'ueberregionaleKinderkrippenplaetze': json['ueberregionaleKinderkrippenplaetze'] == null ? undefined : json['ueberregionaleKinderkrippenplaetze'],
+        'belegungKinderkrippenplaetze': json['belegungKinderkrippenplaetze'] == null ? undefined : json['belegungKinderkrippenplaetze'],
+        'sollBelegungKinderkrippenplaetzeKePlus': json['sollBelegungKinderkrippenplaetzeKePlus'] == null ? undefined : json['sollBelegungKinderkrippenplaetzeKePlus'],
+        'sollBelegungKinderkrippenplaetze': json['sollBelegungKinderkrippenplaetze'] == null ? undefined : json['sollBelegungKinderkrippenplaetze'],
+        'integrationsplaetzeKinderkrippeKePlus': json['integrationsplaetzeKinderkrippeKePlus'] == null ? undefined : json['integrationsplaetzeKinderkrippeKePlus'],
+        'integrationsplaetzeKinderkrippe': json['integrationsplaetzeKinderkrippe'] == null ? undefined : json['integrationsplaetzeKinderkrippe'],
+        'belegungIntegrationsplaetzeKinderkrippe': json['belegungIntegrationsplaetzeKinderkrippe'] == null ? undefined : json['belegungIntegrationsplaetzeKinderkrippe'],
+        'kindergartenplaetzeNachBE': json['kindergartenplaetzeNachBE'] == null ? undefined : json['kindergartenplaetzeNachBE'],
+        'ueberregionaleKindergartenplaetze': json['ueberregionaleKindergartenplaetze'] == null ? undefined : json['ueberregionaleKindergartenplaetze'],
+        'belegungKindergartenplaetze': json['belegungKindergartenplaetze'] == null ? undefined : json['belegungKindergartenplaetze'],
+        'sollBelegungKindergartenplaetzeKePlus': json['sollBelegungKindergartenplaetzeKePlus'] == null ? undefined : json['sollBelegungKindergartenplaetzeKePlus'],
+        'sollBelegungKindergartenplaetze': json['sollBelegungKindergartenplaetze'] == null ? undefined : json['sollBelegungKindergartenplaetze'],
+        'integrationsplaetzeKindergartenKePlus': json['integrationsplaetzeKindergartenKePlus'] == null ? undefined : json['integrationsplaetzeKindergartenKePlus'],
+        'integrationsplaetzeKindergarten': json['integrationsplaetzeKindergarten'] == null ? undefined : json['integrationsplaetzeKindergarten'],
+        'belegungIntegrationsplaetzeKindergarten': json['belegungIntegrationsplaetzeKindergarten'] == null ? undefined : json['belegungIntegrationsplaetzeKindergarten'],
+        'hortplaetzeNachBE': json['hortplaetzeNachBE'] == null ? undefined : json['hortplaetzeNachBE'],
+        'ueberregionaleHortplaetze': json['ueberregionaleHortplaetze'] == null ? undefined : json['ueberregionaleHortplaetze'],
+        'belegungHortplaetze': json['belegungHortplaetze'] == null ? undefined : json['belegungHortplaetze'],
+        'sollBelegungHortplaetzeKePlus': json['sollBelegungHortplaetzeKePlus'] == null ? undefined : json['sollBelegungHortplaetzeKePlus'],
+        'sollBelegungHortplaetze': json['sollBelegungHortplaetze'] == null ? undefined : json['sollBelegungHortplaetze'],
+        'integrationsplaetzeHortKePlus': json['integrationsplaetzeHortKePlus'] == null ? undefined : json['integrationsplaetzeHortKePlus'],
+        'integrationsplaetzeHort': json['integrationsplaetzeHort'] == null ? undefined : json['integrationsplaetzeHort'],
+        'belegungIntegrationsplaetzeHort': json['belegungIntegrationsplaetzeHort'] == null ? undefined : json['belegungIntegrationsplaetzeHort'],
+        'linkKePlus': json['linkKePlus'] == null ? undefined : json['linkKePlus'],
     };
 }
 
@@ -169,16 +297,40 @@ export function HausFuerKinderDtoToJSONTyped(value?: HausFuerKinderDto | null, i
 
     return {
         ...InfrastruktureinrichtungDtoToJSONTyped(value, true),
-        'anzahlKinderkrippePlaetze': value['anzahlKinderkrippePlaetze'],
-        'anzahlKindergartenPlaetze': value['anzahlKindergartenPlaetze'],
-        'anzahlHortPlaetze': value['anzahlHortPlaetze'],
-        'anzahlKinderkrippeGruppen': value['anzahlKinderkrippeGruppen'],
-        'anzahlKindergartenGruppen': value['anzahlKindergartenGruppen'],
-        'anzahlHortGruppen': value['anzahlHortGruppen'],
-        'wohnungsnaheKinderkrippePlaetze': value['wohnungsnaheKinderkrippePlaetze'],
-        'wohnungsnaheKindergartenPlaetze': value['wohnungsnaheKindergartenPlaetze'],
-        'wohnungsnaheHortPlaetze': value['wohnungsnaheHortPlaetze'],
         'einrichtungstraeger': value['einrichtungstraeger'],
+        'fertigstellungsmonat': value['fertigstellungsmonat'],
+        'sobonRelevant': UncertainBooleanToJSON(value['sobonRelevant']),
+        'muenchnerKitafoerderung': value['muenchnerKitafoerderung'],
+        'miniKita': value['miniKita'],
+        'kitz': value['kitz'],
+        'integrationseinrichtung': value['integrationseinrichtung'],
+        'nameTraeger': value['nameTraeger'],
+        'gesamtplaetzeNachBE': value['gesamtplaetzeNachBE'],
+        'kinderkrippenplaetzeNachBE': value['kinderkrippenplaetzeNachBE'],
+        'ueberregionaleKinderkrippenplaetze': value['ueberregionaleKinderkrippenplaetze'],
+        'belegungKinderkrippenplaetze': value['belegungKinderkrippenplaetze'],
+        'sollBelegungKinderkrippenplaetzeKePlus': value['sollBelegungKinderkrippenplaetzeKePlus'],
+        'sollBelegungKinderkrippenplaetze': value['sollBelegungKinderkrippenplaetze'],
+        'integrationsplaetzeKinderkrippeKePlus': value['integrationsplaetzeKinderkrippeKePlus'],
+        'integrationsplaetzeKinderkrippe': value['integrationsplaetzeKinderkrippe'],
+        'belegungIntegrationsplaetzeKinderkrippe': value['belegungIntegrationsplaetzeKinderkrippe'],
+        'kindergartenplaetzeNachBE': value['kindergartenplaetzeNachBE'],
+        'ueberregionaleKindergartenplaetze': value['ueberregionaleKindergartenplaetze'],
+        'belegungKindergartenplaetze': value['belegungKindergartenplaetze'],
+        'sollBelegungKindergartenplaetzeKePlus': value['sollBelegungKindergartenplaetzeKePlus'],
+        'sollBelegungKindergartenplaetze': value['sollBelegungKindergartenplaetze'],
+        'integrationsplaetzeKindergartenKePlus': value['integrationsplaetzeKindergartenKePlus'],
+        'integrationsplaetzeKindergarten': value['integrationsplaetzeKindergarten'],
+        'belegungIntegrationsplaetzeKindergarten': value['belegungIntegrationsplaetzeKindergarten'],
+        'hortplaetzeNachBE': value['hortplaetzeNachBE'],
+        'ueberregionaleHortplaetze': value['ueberregionaleHortplaetze'],
+        'belegungHortplaetze': value['belegungHortplaetze'],
+        'sollBelegungHortplaetzeKePlus': value['sollBelegungHortplaetzeKePlus'],
+        'sollBelegungHortplaetze': value['sollBelegungHortplaetze'],
+        'integrationsplaetzeHortKePlus': value['integrationsplaetzeHortKePlus'],
+        'integrationsplaetzeHort': value['integrationsplaetzeHort'],
+        'belegungIntegrationsplaetzeHort': value['belegungIntegrationsplaetzeHort'],
+        'linkKePlus': value['linkKePlus'],
     };
 }
 

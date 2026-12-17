@@ -55,7 +55,7 @@
         >
           <infrastruktureinrichtung-fertigstellungsmonat-component
             id="infrastruktureinrichtung_fertigstellungsmonat_component"
-            v-model="infrastruktureinrichtung as KinderkrippeModel"
+            v-model="infrastruktureinrichtung"
             :is-editable="isEditable"
           />
         </v-col>
@@ -65,17 +65,6 @@
         >
           <infrastruktureinrichtung-vorhaben-component
             id="infrastruktureinrichtung_bauvorhaben_component"
-            v-model="infrastruktureinrichtung"
-            :is-editable="isEditable"
-          />
-        </v-col>
-        <v-col
-          v-if="sobonRelevantVisible"
-          cols="12"
-          md="6"
-        >
-          <infrastruktureinrichtung-sobon-relevant-component
-            id="infrastruktureinrichtung_sobon_relevant_component"
             v-model="infrastruktureinrichtung"
             :is-editable="isEditable"
           />
@@ -91,10 +80,30 @@
             :is-editable="isEditable"
           />
         </v-col>
+      </v-row>
+      <v-row justify="center">
+        <v-col
+          v-if="sobonRelevantVisible"
+          cols="12"
+          md="6"
+        >
+          <infrastruktureinrichtung-sobon-relevant-component
+            id="infrastruktureinrichtung_sobon_relevant_component"
+            v-model="infrastruktureinrichtung"
+            :is-editable="isEditable"
+          />
+        </v-col>
+        <v-col
+          cols="12"
+          md="6"
+        >
+        </v-col>
+      </v-row>
+      <v-row justify="center">
         <v-col
           v-if="muenchnerKitafoerderungVisible"
           cols="12"
-          md="6"
+          md="3"
         >
           <infrastruktureinrichtung-muenchner-kitafoerderung-component
             id="infrastruktureinrichtung_muenchner_kitafoerderung_component"
@@ -105,7 +114,7 @@
         <v-col
           v-if="miniKitaVisible"
           cols="12"
-          md="6"
+          md="3"
         >
           <infrastruktureinrichtung-mini-kita-component
             id="infrastruktureinrichtung_mini_kita_component"
@@ -116,7 +125,7 @@
         <v-col
           v-if="integrationseinrichtungVisible"
           cols="12"
-          md="6"
+          md="3"
         >
           <infrastruktureinrichtung-integrationseinrichtung-component
             id="infrastruktureinrichtung_integrationseinrichtung_component"
@@ -125,35 +134,33 @@
           />
         </v-col>
         <v-col
+          v-if="kitzVisible"
+          cols="12"
+          md="3"
+        >
+          <infrastruktureinrichtung-kitz-component
+            id="infrastruktureinrichtung_kitz_component"
+            v-model="infrastruktureinrichtung"
+            :is-editable="isEditable"
+          />
+        </v-col>
+        <v-col
+          v-if="!kitzVisible"
+          cols="12"
+          md="3"
+        >
+        </v-col>
+      </v-row>
+      <v-row justify="center">
+        <v-col
           v-if="einrichtungstraegerVisible"
           cols="12"
-          md="6"
+          md="12"
         >
           <einrichtungstraeger-component
             v-model="infrastruktureinrichtung"
             :einrichtungstraeger-list="einrichtungstraegerList"
             :is-einrichtungstraeger-required="isEinrichtungstraegerRequired"
-            :is-editable="isEditable"
-          />
-        </v-col>
-        <v-col
-          v-if="nameTraegerVisible"
-          cols="12"
-          md="6"
-        >
-          <infrastruktureinrichtung-name-traeger-component
-            v-model="infrastruktureinrichtung"
-            :is-editable="isEditable"
-          />
-        </v-col>
-        <v-col
-          cols="12"
-          md="12"
-        >
-          <infrastruktureinrichtung-link-ke-plus-component
-            id="infrastruktureinrichtung_link_ke_plus_component"
-            v-if="linkKePlusVisible"
-            v-model="infrastruktureinrichtung"
             :is-editable="isEditable"
           />
         </v-col>
@@ -165,7 +172,6 @@
 <script setup lang="ts">
 import { watch, computed } from "vue";
 import InfrastruktureinrichtungModel from "@/types/model/infrastruktureinrichtung/InfrastruktureinrichtungModel";
-import KinderkrippeModel from "@/types/model/infrastruktureinrichtung/KinderkrippeModel";
 import FieldGroupCard from "@/components/common/FieldGroupCard.vue";
 import InfrastruktureinrichtungNameComponent from "./InfrastruktureinrichtungNameComponent.vue";
 import InfrastruktureinrichtungStatusComponent from "./InfrastruktureinrichtungStatusComponent.vue";
@@ -182,10 +188,9 @@ import InfrastruktureinrichtungSobonRelevantComponent from "@/components/infrast
 import InfrastruktureinrichtungMuenchnerKitafoerderungComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungMuenchnerKitafoerderungComponent.vue";
 import InfrastruktureinrichtungKibigWebIdComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungKibigWebIdComponent.vue";
 import InfrastruktureinrichtungMiniKitaComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungMiniKitaComponent.vue";
+import InfrastruktureinrichtungKitzComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungKitzComponent.vue";
 import InfrastruktureinrichtungIntegrationseinrichtungComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungIntegrationseinrichtungComponent.vue";
-import InfrastruktureinrichtungNameTraegerComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungNameTraegerComponent.vue";
 import EinrichtungstraegerComponent from "@/components/infrastruktureinrichtung/EinrichtungstraegerComponent.vue";
-import InfrastruktureinrichtungLinkKePlusComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungLinkKePlusComponent.vue";
 interface Props {
   isEditable?: boolean;
 }
@@ -205,29 +210,26 @@ watch(
 );
 
 const isEinrichtungstraegerRequired = computed(() => false);
-const einrichtungstraegerList = computed(() =>
-  isKinderkrippeOrKindergarten.value
-    ? lookupStore.einrichtungstraegerKinderkrippeKindergarten
-    : lookupStore.einrichtungstraeger,
-);
-const isKinderkrippeOrKindergarten = computed(
+const einrichtungstraegerList = computed(() => lookupStore.einrichtungstraeger);
+const isKinderkrippeOrKindergartenOrHausFuerKinder = computed(
   () =>
     infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
       InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe ||
     infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
-      InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten,
+      InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten ||
+    infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
+      InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder,
 );
-const fertigstellungsmonatVisible = computed(
+const kitzVisible = computed(
   () =>
     infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
-    InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe,
+    InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder,
 );
-const einrichtungstraegerVisible = isKinderkrippeOrKindergarten;
-const nameTraegerVisible = isKinderkrippeOrKindergarten;
-const sobonRelevantVisible = isKinderkrippeOrKindergarten;
-const muenchnerKitafoerderungVisible = isKinderkrippeOrKindergarten;
-const kibigWebIdVisible = isKinderkrippeOrKindergarten;
-const miniKitaVisible = isKinderkrippeOrKindergarten;
-const integrationseinrichtungVisible = isKinderkrippeOrKindergarten;
-const linkKePlusVisible = isKinderkrippeOrKindergarten;
+const fertigstellungsmonatVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
+const einrichtungstraegerVisible = !isKinderkrippeOrKindergartenOrHausFuerKinder;
+const sobonRelevantVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
+const muenchnerKitafoerderungVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
+const kibigWebIdVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
+const miniKitaVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
+const integrationseinrichtungVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
 </script>
