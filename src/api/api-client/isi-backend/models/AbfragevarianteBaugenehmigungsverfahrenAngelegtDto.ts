@@ -50,7 +50,7 @@ export interface AbfragevarianteBaugenehmigungsverfahrenAngelegtDto {
     /**
      * 
      */
-    wesentlicheRechtsgrundlage: Array<AbfragevarianteBaugenehmigungsverfahrenAngelegtDtoWesentlicheRechtsgrundlageEnum>;
+    wesentlicheRechtsgrundlage?: Array<AbfragevarianteBaugenehmigungsverfahrenAngelegtDtoWesentlicheRechtsgrundlageEnum>;
     /**
      * 
      */
@@ -62,7 +62,7 @@ export interface AbfragevarianteBaugenehmigungsverfahrenAngelegtDto {
     /**
      * 
      */
-    realisierungVon: number;
+    realisierungVon?: number;
     /**
      * 
      */
@@ -134,7 +134,7 @@ export interface AbfragevarianteBaugenehmigungsverfahrenAngelegtDto {
     /**
      * 
      */
-    bauabschnitte: Array<BauabschnittDto>;
+    bauabschnitte?: Array<BauabschnittDto>;
 }
 
 
@@ -174,11 +174,8 @@ export type AbfragevarianteBaugenehmigungsverfahrenAngelegtDtoWesentlicheRechtsg
 export function instanceOfAbfragevarianteBaugenehmigungsverfahrenAngelegtDto(value: object): value is AbfragevarianteBaugenehmigungsverfahrenAngelegtDto {
     if (!('abfragevariantenNr' in value) || value['abfragevariantenNr'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
-    if (!('wesentlicheRechtsgrundlage' in value) || value['wesentlicheRechtsgrundlage'] === undefined) return false;
-    if (!('realisierungVon' in value) || value['realisierungVon'] === undefined) return false;
     if (!('gfWohnenSonderwohnformen' in value) || value['gfWohnenSonderwohnformen'] === undefined) return false;
     if (!('weSonderwohnformen' in value) || value['weSonderwohnformen'] === undefined) return false;
-    if (!('bauabschnitte' in value) || value['bauabschnitte'] === undefined) return false;
     return true;
 }
 
@@ -197,10 +194,10 @@ export function AbfragevarianteBaugenehmigungsverfahrenAngelegtDtoFromJSONTyped(
         'artAbfragevariante': json['artAbfragevariante'] == null ? undefined : json['artAbfragevariante'],
         'abfragevariantenNr': json['abfragevariantenNr'],
         'name': json['name'],
-        'wesentlicheRechtsgrundlage': json['wesentlicheRechtsgrundlage'],
+        'wesentlicheRechtsgrundlage': json['wesentlicheRechtsgrundlage'] == null ? undefined : json['wesentlicheRechtsgrundlage'],
         'wesentlicheRechtsgrundlageFreieEingabe': json['wesentlicheRechtsgrundlageFreieEingabe'] == null ? undefined : json['wesentlicheRechtsgrundlageFreieEingabe'],
         'wesentlicheRechtsgrundlageAngabenZurBefreiung': json['wesentlicheRechtsgrundlageAngabenZurBefreiung'] == null ? undefined : json['wesentlicheRechtsgrundlageAngabenZurBefreiung'],
-        'realisierungVon': json['realisierungVon'],
+        'realisierungVon': json['realisierungVon'] == null ? undefined : json['realisierungVon'],
         'gfWohnenGesamt': json['gfWohnenGesamt'] == null ? undefined : json['gfWohnenGesamt'],
         'gfWohnenBaurechtlichGenehmigt': json['gfWohnenBaurechtlichGenehmigt'] == null ? undefined : json['gfWohnenBaurechtlichGenehmigt'],
         'gfWohnenBaurechtlichFestgesetzt': json['gfWohnenBaurechtlichFestgesetzt'] == null ? undefined : json['gfWohnenBaurechtlichFestgesetzt'],
@@ -218,7 +215,7 @@ export function AbfragevarianteBaugenehmigungsverfahrenAngelegtDtoFromJSONTyped(
         'weSeniorinnenWohnen': json['weSeniorinnenWohnen'] == null ? undefined : json['weSeniorinnenWohnen'],
         'weWeiteresNichtInfrastrukturrelevantesWohnen': json['weWeiteresNichtInfrastrukturrelevantesWohnen'] == null ? undefined : json['weWeiteresNichtInfrastrukturrelevantesWohnen'],
         'weAnmerkung': json['weAnmerkung'] == null ? undefined : json['weAnmerkung'],
-        'bauabschnitte': ((json['bauabschnitte'] as Array<any>).map(BauabschnittDtoFromJSON)),
+        'bauabschnitte': json['bauabschnitte'] == null ? undefined : ((json['bauabschnitte'] as Array<any>).map(BauabschnittDtoFromJSON)),
     };
 }
 
@@ -259,7 +256,7 @@ export function AbfragevarianteBaugenehmigungsverfahrenAngelegtDtoToJSONTyped(va
         'weSeniorinnenWohnen': value['weSeniorinnenWohnen'],
         'weWeiteresNichtInfrastrukturrelevantesWohnen': value['weWeiteresNichtInfrastrukturrelevantesWohnen'],
         'weAnmerkung': value['weAnmerkung'],
-        'bauabschnitte': ((value['bauabschnitte'] as Array<any>).map(BauabschnittDtoToJSON)),
+        'bauabschnitte': value['bauabschnitte'] == null ? undefined : ((value['bauabschnitte'] as Array<any>).map(BauabschnittDtoToJSON)),
     };
 }
 

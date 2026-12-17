@@ -117,6 +117,10 @@ export interface SearchQueryDto {
     /**
      * 
      */
+    filterNurEigeneInfrastruktureinrichtungen?: boolean;
+    /**
+     * 
+     */
     filterStatusAbfrage?: Array<StatusAbfrage>;
     /**
      * 
@@ -263,6 +267,7 @@ export function SearchQueryDtoFromJSONTyped(json: any, ignoreDiscriminator: bool
         'filterRealisierungsbeginnBis': json['filterRealisierungsbeginnBis'] == null ? undefined : json['filterRealisierungsbeginnBis'],
         'filterNurEigeneAbfragen': json['filterNurEigeneAbfragen'] == null ? undefined : json['filterNurEigeneAbfragen'],
         'filterNurEigeneVorgaenge': json['filterNurEigeneVorgaenge'] == null ? undefined : json['filterNurEigeneVorgaenge'],
+        'filterNurEigeneInfrastruktureinrichtungen': json['filterNurEigeneInfrastruktureinrichtungen'] == null ? undefined : json['filterNurEigeneInfrastruktureinrichtungen'],
         'filterStatusAbfrage': json['filterStatusAbfrage'] == null ? undefined : ((json['filterStatusAbfrage'] as Array<any>).map(StatusAbfrageFromJSON)),
         'filterSobonRelevant': json['filterSobonRelevant'] == null ? undefined : UncertainBooleanFromJSON(json['filterSobonRelevant']),
         'filterWeGesamtVon': json['filterWeGesamtVon'] == null ? undefined : json['filterWeGesamtVon'],
@@ -308,6 +313,7 @@ export function SearchQueryDtoToJSONTyped(value?: SearchQueryDto | null, ignoreD
         'filterRealisierungsbeginnBis': value['filterRealisierungsbeginnBis'],
         'filterNurEigeneAbfragen': value['filterNurEigeneAbfragen'],
         'filterNurEigeneVorgaenge': value['filterNurEigeneVorgaenge'],
+        'filterNurEigeneInfrastruktureinrichtungen': value['filterNurEigeneInfrastruktureinrichtungen'],
         'filterStatusAbfrage': value['filterStatusAbfrage'] == null ? undefined : ((value['filterStatusAbfrage'] as Array<any>).map(StatusAbfrageToJSON)),
         'filterSobonRelevant': UncertainBooleanToJSON(value['filterSobonRelevant']),
         'filterWeGesamtVon': value['filterWeGesamtVon'],

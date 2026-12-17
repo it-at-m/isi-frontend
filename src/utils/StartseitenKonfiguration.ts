@@ -29,6 +29,7 @@ export type Suchkriterien = Pick<
   | "selectNachbarschaftstreff"
   | "filterNurEigeneAbfragen"
   | "filterNurEigeneVorgaenge"
+  | "filterNurEigeneInfrastruktureinrichtungen"
   | "filterStatusAbfrage"
 >;
 
@@ -108,6 +109,11 @@ const ALLE_OBJEKTE: Suchkriterien = {
   selectKinderkrippe: true,
   selectMittelschule: true,
   selectNachbarschaftstreff: true,
+};
+
+const ABFRAGEN_UND_INFRASTRUKTUREINRICHTUNGEN: Suchkriterien = {
+  ...ALLE_OBJEKTE,
+  selectBauvorhaben: false,
 };
 
 /**
@@ -200,6 +206,8 @@ const STATUS_BEDARFSMELDUNG = {
  * Bildet die Schnellfilter der Bedarfsmeldung auf die Suchkriterien ab.
  * <p>
  * "Alle" und "Zur Bearbeitung" zeigen die Abfragen im Zuständigkeitsbereich der Bedarfsmeldung ohne Personenbezug.
+ * "Alle" zeigt zusätzlich die Infrastruktureinrichtungen, welche die Person laut Bearbeitungshistorie erstellt oder
+ * bearbeitet hat. Der Statusfilter gilt dabei nur für die Abfragen.
  * Die übrigen Schnellfilter zeigen nur die Vorgänge, welche die Person laut Bearbeitungshistorie erstellt oder
  * bearbeitet hat.
  *
@@ -219,7 +227,8 @@ export function getSuchkriterienBedarfsmeldung(schnellfilter: SchnellfilterVorga
     case "ALLE":
     default:
       return {
-        ...ABFRAGEN,
+        ...ABFRAGEN_UND_INFRASTRUKTUREINRICHTUNGEN,
+        filterNurEigeneInfrastruktureinrichtungen: true,
         filterStatusAbfrage: [
           ...STATUS_BEDARFSMELDUNG.zurBearbeitung,
           ...STATUS_BEDARFSMELDUNG.zurKenntnis,

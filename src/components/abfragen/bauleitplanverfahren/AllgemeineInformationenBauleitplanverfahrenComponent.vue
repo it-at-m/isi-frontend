@@ -5,6 +5,69 @@
         cols="12"
         md="6"
       >
+        <tri-switch
+          id="sobon_relevant_triswitch"
+          ref="sobonRelevantTriswitch"
+          v-model="abfrage.sobonRelevant"
+          :disabled="!isEditable"
+          off-text="Nein"
+          on-text="Ja"
+          :rules="[notUnspecified]"
+        >
+          <template #label> SoBoN-relevant <span class="text-secondary">*</span></template>
+        </tri-switch>
+      </v-col>
+      <v-col
+        cols="12"
+        md="6"
+      >
+        <v-slide-y-reverse-transition>
+          <v-select
+            v-if="sobonJahrVisible"
+            id="sobon_jahr_dropdown"
+            ref="sobonJahrDropdown"
+            v-model="abfrage.sobonJahr"
+            variant="underlined"
+            :disabled="!isEditable"
+            :items="lookupStore.sobonVerfahrensgrundsaetzeJahr"
+            item-value="key"
+            item-title="value"
+            :rules="[pflichtfeld]"
+            @update:model-value="formChanged"
+          >
+            <template #label>
+              Jahr der anzuwendenden Verfahrensgrundsätze <span class="text-secondary">*</span>
+            </template>
+          </v-select>
+        </v-slide-y-reverse-transition>
+      </v-col>
+    </v-row>
+    <v-row justify="center">
+      <v-col
+        cols="12"
+        md="6"
+      >
+        <date-picker
+          id="bearbeitungsfrist_datepicker"
+          ref="bearbeitungsfristDatepicker"
+          v-model="abfrage.fristBearbeitung"
+          :disabled="!isEditable"
+          label="Bearbeitungsfrist"
+          :rules="[pflichtfeld]"
+          required
+        />
+      </v-col>
+      <v-col
+        cols="12"
+        md="6"
+      >
+      </v-col>
+    </v-row>
+    <v-row justify="center">
+      <v-col
+        cols="12"
+        md="6"
+      >
         <v-text-field
           id="bebauungsplannummer_field"
           ref="bebauungsplannummerField"
@@ -62,48 +125,6 @@
             @click="deleteBauvorhaben"
           />
         </div>
-      </v-col>
-    </v-row>
-    <v-row justify="center">
-      <v-col
-        cols="12"
-        md="6"
-      >
-        <tri-switch
-          id="sobon_relevant_triswitch"
-          ref="sobonRelevantTriswitch"
-          v-model="abfrage.sobonRelevant"
-          :disabled="!isEditable"
-          off-text="Nein"
-          on-text="Ja"
-          :rules="[notUnspecified]"
-        >
-          <template #label> SoBoN-relevant <span class="text-secondary">*</span></template>
-        </tri-switch>
-      </v-col>
-      <v-col
-        cols="12"
-        md="6"
-      >
-        <v-slide-y-reverse-transition>
-          <v-select
-            v-if="sobonJahrVisible"
-            id="sobon_jahr_dropdown"
-            ref="sobonJahrDropdown"
-            v-model="abfrage.sobonJahr"
-            variant="underlined"
-            :disabled="!isEditable"
-            :items="lookupStore.sobonVerfahrensgrundsaetzeJahr"
-            item-value="key"
-            item-title="value"
-            :rules="[pflichtfeld]"
-            @update:model-value="formChanged"
-          >
-            <template #label>
-              Jahr der anzuwendenden Verfahrensgrundsätze <span class="text-secondary">*</span>
-            </template>
-          </v-select>
-        </v-slide-y-reverse-transition>
       </v-col>
     </v-row>
     <v-row justify="center">

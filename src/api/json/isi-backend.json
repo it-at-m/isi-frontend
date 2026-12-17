@@ -3322,6 +3322,7 @@
           "filterRealisierungsbeginnBis": { "type": "integer", "format": "int32" },
           "filterNurEigeneAbfragen": { "type": "boolean" },
           "filterNurEigeneVorgaenge": { "type": "boolean" },
+          "filterNurEigeneInfrastruktureinrichtungen": { "type": "boolean" },
           "filterStatusAbfrage": { "type": "array", "items": { "$ref": "#/components/schemas/StatusAbfrage" } },
           "filterSobonRelevant": { "$ref": "#/components/schemas/UncertainBoolean" },
           "filterWeGesamtVon": { "type": "integer", "format": "int32" },
@@ -3422,6 +3423,7 @@
           "filterRealisierungsbeginnBis": { "type": "integer", "format": "int32" },
           "filterNurEigeneAbfragen": { "type": "boolean" },
           "filterNurEigeneVorgaenge": { "type": "boolean" },
+          "filterNurEigeneInfrastruktureinrichtungen": { "type": "boolean" },
           "filterStatusAbfrage": { "type": "array", "items": { "$ref": "#/components/schemas/StatusAbfrage" } },
           "filterSobonRelevant": { "$ref": "#/components/schemas/UncertainBoolean" },
           "filterWeGesamtVon": { "type": "integer", "format": "int32" },
@@ -3746,8 +3748,7 @@
                 "BEBAUUNGSPLAN_ZUR_WOHNRAUMVERSORGUNG",
                 "BEFREIUNG"
               ]
-            },
-            "minItems": 1
+            }
           },
           "wesentlicheRechtsgrundlageFreieEingabe": { "type": "string", "maxLength": 1000, "minLength": 0 },
           "wesentlicheRechtsgrundlageAngabenZurBefreiung": { "type": "string", "maxLength": 1000, "minLength": 0 },
@@ -3771,19 +3772,10 @@
           "weAnmerkung": { "type": "string", "maxLength": 200, "minLength": 0 },
           "bauabschnitte": {
             "type": "array",
-            "items": { "$ref": "#/components/schemas/BauabschnittDto" },
-            "minItems": 1
+            "items": { "$ref": "#/components/schemas/BauabschnittDto" }
           }
         },
-        "required": [
-          "abfragevariantenNr",
-          "bauabschnitte",
-          "gfWohnenSonderwohnformen",
-          "name",
-          "realisierungVon",
-          "weSonderwohnformen",
-          "wesentlicheRechtsgrundlage"
-        ]
+        "required": ["abfragevariantenNr", "gfWohnenSonderwohnformen", "name", "weSonderwohnformen"]
       },
       "AbfragevarianteBauleitplanverfahrenAngelegtDto": {
         "type": "object",
@@ -3808,8 +3800,7 @@
                 "BEBAUUNGSPLAN_ZUR_WOHNRAUMVERSORGUNG",
                 "FREIE_EINGABE"
               ]
-            },
-            "minItems": 1
+            }
           },
           "planartFreieEingabe": { "type": "string", "maxLength": 1000, "minLength": 0 },
           "realisierungVon": { "type": "integer", "format": "int32", "maximum": 2100, "minimum": 1900 },
@@ -3829,19 +3820,10 @@
           "weAnmerkung": { "type": "string", "maxLength": 200, "minLength": 0 },
           "bauabschnitte": {
             "type": "array",
-            "items": { "$ref": "#/components/schemas/BauabschnittDto" },
-            "minItems": 1
+            "items": { "$ref": "#/components/schemas/BauabschnittDto" }
           }
         },
-        "required": [
-          "abfragevariantenNr",
-          "bauabschnitte",
-          "gfWohnenSonderwohnformen",
-          "name",
-          "planart",
-          "realisierungVon",
-          "weSonderwohnformen"
-        ]
+        "required": ["abfragevariantenNr", "gfWohnenSonderwohnformen", "name", "weSonderwohnformen"]
       },
       "AbfragevarianteWeiteresVerfahrenAngelegtDto": {
         "type": "object",
@@ -3872,8 +3854,7 @@
                 "BEBAUUNGSPLAN_ZUR_WOHNRAUMVERSORGUNG",
                 "BEFREIUNG"
               ]
-            },
-            "minItems": 1
+            }
           },
           "wesentlicheRechtsgrundlageFreieEingabe": { "type": "string", "maxLength": 1000, "minLength": 0 },
           "wesentlicheRechtsgrundlageAngabenZurBefreiung": { "type": "string", "maxLength": 1000, "minLength": 0 },
@@ -3898,14 +3879,7 @@
           "weAnmerkung": { "type": "string", "maxLength": 200, "minLength": 0 },
           "bauabschnitte": { "type": "array", "items": { "$ref": "#/components/schemas/BauabschnittDto" } }
         },
-        "required": [
-          "abfragevariantenNr",
-          "gfWohnenSonderwohnformen",
-          "name",
-          "realisierungVon",
-          "weSonderwohnformen",
-          "wesentlicheRechtsgrundlage"
-        ]
+        "required": ["abfragevariantenNr", "gfWohnenSonderwohnformen", "name", "weSonderwohnformen"]
       },
       "BauabschnittDto": {
         "type": "object",
@@ -3984,13 +3958,12 @@
               "abfragevariantenBaugenehmigungsverfahren": {
                 "type": "array",
                 "items": { "$ref": "#/components/schemas/AbfragevarianteBaugenehmigungsverfahrenAngelegtDto" },
-                "maxItems": 5,
-                "minItems": 1
+                "maxItems": 5
               }
             }
           }
         ],
-        "required": ["abfragevariantenBaugenehmigungsverfahren", "fristBearbeitung", "name", "verfahrensstand"]
+        "required": ["fristBearbeitung", "name", "verfahrensstand"]
       },
       "BauleitplanverfahrenAngelegtDto": {
         "allOf": [
@@ -4047,14 +4020,12 @@
               "abfragevariantenBauleitplanverfahren": {
                 "type": "array",
                 "items": { "$ref": "#/components/schemas/AbfragevarianteBauleitplanverfahrenAngelegtDto" },
-                "maxItems": 5,
-                "minItems": 1
+                "maxItems": 5
               }
             }
           }
         ],
         "required": [
-          "abfragevariantenBauleitplanverfahren",
           "fristBearbeitung",
           "mitzeichnungBeschlussentwurf",
           "name",
@@ -4131,20 +4102,12 @@
               "abfragevariantenWeiteresVerfahren": {
                 "type": "array",
                 "items": { "$ref": "#/components/schemas/AbfragevarianteWeiteresVerfahrenAngelegtDto" },
-                "maxItems": 5,
-                "minItems": 1
+                "maxItems": 5
               }
             }
           }
         ],
-        "required": [
-          "abfragevariantenWeiteresVerfahren",
-          "fristBearbeitung",
-          "mitzeichnungBeschlussentwurf",
-          "name",
-          "sobonRelevant",
-          "verfahrensstand"
-        ]
+        "required": ["fristBearbeitung", "mitzeichnungBeschlussentwurf", "name", "sobonRelevant", "verfahrensstand"]
       },
       "AbfrageDto": {
         "type": "object",
