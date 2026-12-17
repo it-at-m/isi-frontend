@@ -18,6 +18,7 @@ import { ref, watch } from "vue";
 import TriSwitch from "@/components/common/TriSwitch.vue";
 import { InfrastruktureinrichtungDtoAnlassPlanungEnum, UncertainBoolean } from "@/api/api-client/isi-backend";
 import { notUnspecified } from "@/utils/FieldValidationRules";
+import HausFuerKinderModel from "@/types/model/infrastruktureinrichtung/HausFuerKinderModel";
 import KinderkrippeModel from "@/types/model/infrastruktureinrichtung/KinderkrippeModel";
 import KindergartenModel from "@/types/model/infrastruktureinrichtung/KindergartenModel";
 interface Props {
@@ -29,7 +30,7 @@ withDefaults(defineProps<Props>(), {
 });
 
 const isSobonRelevant = ref(false);
-const infrastruktureinrichtung = defineModel<KinderkrippeModel | KindergartenModel>({
+const infrastruktureinrichtung = defineModel<KinderkrippeModel | KindergartenModel | HausFuerKinderModel>({
   required: true,
 });
 
