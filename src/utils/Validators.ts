@@ -57,6 +57,7 @@ import BedarfsmeldungModel from "@/types/model/abfragevariante/BedarfsmeldungMod
 import type { AnyAbfrageModel, AnyAbfragevarianteDto, AnyAbfragevarianteModel } from "@/types/common/Abfrage";
 import { JAHR_FOERDERART_SEPERATOR, sumWohneinheitenOfBauratendateiInput } from "@/utils/BauratendateiUtils";
 import { isAdresseEmpty } from "@/utils/AdresseUtil";
+import { findFaultInPlatzverteilung } from "@/utils/Platzverteilung";
 
 /**
  * Prüft die komplette Abfrage vor dem Speichern
@@ -533,6 +534,9 @@ export function findFaultInKinderkrippeForSave(kinderkrippe: KinderkrippeDto): s
       validationMessage = "Bitte angeben, ob die Einrichtung SoBoN-relevant ist";
     }
   }
+  if (_.isNil(validationMessage)) {
+    validationMessage = findFaultInPlatzverteilung(kinderkrippe.verteilungKitaplanungsbereiche, "Kinderkrippenplätze");
+  }
   return validationMessage;
 }
 
@@ -546,6 +550,9 @@ export function findFaultInKindergartenForSave(kindergarten: KindergartenDto): s
     ) {
       validationMessage = "Bitte angeben, ob die Einrichtung SoBoN-relevant ist";
     }
+  }
+  if (_.isNil(validationMessage)) {
+    validationMessage = findFaultInPlatzverteilung(kindergarten.verteilungKitaplanungsbereiche, "Kindergartenplätze");
   }
   return validationMessage;
 }
@@ -561,6 +568,12 @@ export function findFaultInHausFuerKinderForSave(hausFuerKinder: HausFuerKinderD
       validationMessage = "Bitte angeben, ob die Einrichtung SoBoN-relevant ist";
     }
   }
+  if (_.isNil(validationMessage)) {
+    validationMessage = findFaultInPlatzverteilung(hausFuerKinder.verteilungKitaplanungsbereiche, "Kita-Plätze");
+  }
+  if (_.isNil(validationMessage)) {
+    validationMessage = findFaultInPlatzverteilung(hausFuerKinder.verteilungGrundschulsprengel, "Hortplätze");
+  }
   return validationMessage;
 }
 
@@ -575,6 +588,9 @@ export function findFaultInGsNachmittagBetreuungForSave(
       gsNachmittagBetreuung.anzahlHortPlaetze,
       gsNachmittagBetreuung.wohnungsnaheHortPlaetze,
     );
+  }
+  if (_.isNil(validationMessage)) {
+    validationMessage = findFaultInPlatzverteilung(gsNachmittagBetreuung.verteilungGrundschulsprengel, "Hortplätze");
   }
   return validationMessage;
 }

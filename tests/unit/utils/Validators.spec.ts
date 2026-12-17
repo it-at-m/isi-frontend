@@ -5,9 +5,11 @@ import {
   findFaultInAbfrageForSave,
   findFaultInBaurate,
   findFaultInBauleitplanverfahrenForSave,
+  findFaultInHausFuerKinderForSave,
 } from "@/utils/Validators";
 import {
   BaugenehmigungsverfahrenDtoVerfahrensstandEnum,
+  InfrastruktureinrichtungDtoStatusEnum,
   StatusAbfrage,
   UncertainBoolean,
 } from "@/api/api-client/isi-backend";
@@ -19,6 +21,7 @@ import {
   createBauabschnittDto,
   createBaugenehmigungsverfahrenDto,
   createBauleitplanverfahrenDto,
+  createHausFuerKinderDto,
 } from "@/utils/Factories";
 
 const MORGEN = moment().add(1, "day").startOf("day").toDate();
@@ -191,5 +194,30 @@ describe("Validators Test", () => {
     const foerdermixErrorBelow = findFaultInBaurate(baurate);
 
     expect(foerdermixErrorBelow).toBe("Fördermix Gesamtanteil in Baurate 2002 ist unter 100 %");
+  });
+
+  test("findFaultInHausFuerKinderForSave prüft beide Platzverteilungen", () => {
+    const hausFuerKinder = {
+      ...createHausFuerKinderDto(),
+      nameEinrichtung: "HfK",
+      status: InfrastruktureinrichtungDtoStatusEnum.Bestand,
+      adresse: { angabeLageErgaenzendeAdressinformation: "Am Platz" },
+      verteilungKitaplanungsbereiche: [{ planungsbereich: "21_45", anteil: 100 }],
+      verteilungGrundschulsprengel: [
+        { planungsbereich: "101", anteil: 50 },
+        { planungsbereich: "102", anteil: 50 },
+      ],
+    };
+    expect(findFaultInHausFuerKinderForSave(hausFuerKinder)).toBeNull();
+
+    hausFuerKinder.verteilungGrundschulsprengel = [{ planungsbereich: "101", anteil: 70 }];
+    expect(findFaultInHausFuerKinderForSave(hausFuerKinder)).toBe(
+      "Verteilung der Hortplätze: Die Anteile ergeben 70 % statt 100 %",
+    );
+
+    hausFuerKinder.verteilungKitaplanungsbereiche = [{ planungsbereich: "21_45", anteil: 90 }];
+    expect(findFaultInHausFuerKinderForSave(hausFuerKinder)).toBe(
+      "Verteilung der Kita-Plätze: Die Anteile ergeben 90 % statt 100 %",
+    );
   });
 });

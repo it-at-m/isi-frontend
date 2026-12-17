@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { PlatzverteilungEintragDto } from './PlatzverteilungEintragDto';
+import {
+    PlatzverteilungEintragDtoFromJSON,
+    PlatzverteilungEintragDtoFromJSONTyped,
+    PlatzverteilungEintragDtoToJSON,
+    PlatzverteilungEintragDtoToJSONTyped,
+} from './PlatzverteilungEintragDto';
 import type { InfrastruktureinrichtungDto } from './InfrastruktureinrichtungDto';
 import {
     InfrastruktureinrichtungDtoFromJSON,
@@ -75,6 +82,10 @@ export interface GsNachmittagBetreuungDto extends InfrastruktureinrichtungDto {
      * 
      */
     einrichtungstraeger?: GsNachmittagBetreuungDtoEinrichtungstraegerEnum;
+    /**
+     * 
+     */
+    verteilungGrundschulsprengel?: Array<PlatzverteilungEintragDto>;
 }
 
 
@@ -137,6 +148,7 @@ export function GsNachmittagBetreuungDtoFromJSONTyped(json: any, ignoreDiscrimin
         'anzahlHortGruppen': json['anzahlHortGruppen'],
         'wohnungsnaheHortPlaetze': json['wohnungsnaheHortPlaetze'] == null ? undefined : json['wohnungsnaheHortPlaetze'],
         'einrichtungstraeger': json['einrichtungstraeger'] == null ? undefined : json['einrichtungstraeger'],
+        'verteilungGrundschulsprengel': json['verteilungGrundschulsprengel'] == null ? undefined : ((json['verteilungGrundschulsprengel'] as Array<any>).map(PlatzverteilungEintragDtoFromJSON)),
     };
 }
 
@@ -163,6 +175,7 @@ export function GsNachmittagBetreuungDtoToJSONTyped(value?: GsNachmittagBetreuun
         'anzahlHortGruppen': value['anzahlHortGruppen'],
         'wohnungsnaheHortPlaetze': value['wohnungsnaheHortPlaetze'],
         'einrichtungstraeger': value['einrichtungstraeger'],
+        'verteilungGrundschulsprengel': value['verteilungGrundschulsprengel'] == null ? undefined : ((value['verteilungGrundschulsprengel'] as Array<any>).map(PlatzverteilungEintragDtoToJSON)),
     };
 }
 

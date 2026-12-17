@@ -705,6 +705,7 @@ export function createKinderkrippeDto(): KinderkrippeDto {
     integrationsplaetzeKinderkrippe: Number.NaN,
     belegungIntegrationsplaetzeKinderkrippe: Number.NaN,
     linkKePlus: "",
+    verteilungKitaplanungsbereiche: [],
   };
 }
 
@@ -742,6 +743,7 @@ export function createKindergartenDto(): KindergartenDto {
     integrationsplaetzeKindergarten: Number.NaN,
     belegungIntegrationsplaetzeKindergarten: Number.NaN,
     linkKePlus: "",
+    verteilungKitaplanungsbereiche: [],
   };
 }
 
@@ -796,6 +798,8 @@ export function createHausFuerKinderDto(): HausFuerKinderDto {
     integrationsplaetzeHortKePlus: Number.NaN,
     integrationsplaetzeHort: Number.NaN,
     belegungIntegrationsplaetzeHort: Number.NaN,
+    verteilungKitaplanungsbereiche: [],
+    verteilungGrundschulsprengel: [],
   };
 }
 
@@ -823,6 +827,7 @@ export function createGsNachmittagBetreuungDto(): GsNachmittagBetreuungDto {
     anzahlHortGruppen: Number.NaN,
     anzahlHortPlaetze: Number.NaN,
     anlassPlanung: InfrastruktureinrichtungDtoAnlassPlanungEnum.Unspecified,
+    verteilungGrundschulsprengel: [],
   };
 }
 

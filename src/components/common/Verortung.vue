@@ -17,18 +17,7 @@
         v-if="geodatenLadefortschritt.status.value !== 'inaktiv'"
         #overlay
       >
-        <v-progress-linear
-          id="verortung_geodaten_ladefortschritt"
-          :model-value="geodatenLadefortschritt.prozent.value"
-          :color="geodatenLadeColor"
-          bg-color="white"
-          bg-opacity="0.9"
-          height="22"
-          rounded
-          class="elevation-2"
-        >
-          <span class="text-caption font-weight-medium">{{ geodatenLadeText }}</span>
-        </v-progress-linear>
+        <geodaten-ladefortschritt :ladefortschritt="geodatenLadefortschritt" />
       </template>
     </city-map>
     <v-btn-toggle
@@ -287,6 +276,7 @@ import type {
   ViertelDto,
 } from "@/api/api-client/isi-backend";
 import FieldGroupCard from "./FieldGroupCard.vue";
+import GeodatenLadefortschritt from "./GeodatenLadefortschritt.vue";
 import CityMap from "@/components/map/CityMap.vue";
 import L, { LatLng, Layer } from "leaflet";
 import _ from "lodash";
@@ -372,26 +362,6 @@ const verortungVorhanden = computed(() => !_.isNil(verortungModel.value?.multiPo
 // Vereinigung, Gemarkungen, Stadtbezirke, Bezirksteile, Viertel, Kitaplanungsbereiche, Grund- und Mittelschulsprengel
 const ANZAHL_GEODATEN_LADESCHRITTE = 8;
 const geodatenLadefortschritt = useLadefortschritt(ANZAHL_GEODATEN_LADESCHRITTE);
-const geodatenLadeText = computed(() => {
-  switch (geodatenLadefortschritt.status.value) {
-    case "abgeschlossen":
-      return "Alle Geodaten wurden geladen";
-    case "unvollstaendig":
-      return "Geodaten geladen – nicht alle Daten verfügbar";
-    default:
-      return `Geodaten werden geladen … (${geodatenLadefortschritt.erledigteSchritte.value} von ${ANZAHL_GEODATEN_LADESCHRITTE})`;
-  }
-});
-const geodatenLadeColor = computed(() => {
-  switch (geodatenLadefortschritt.status.value) {
-    case "abgeschlossen":
-      return "success";
-    case "unvollstaendig":
-      return "warning";
-    default:
-      return "primary";
-  }
-});
 
 /**
  * Liefert true, wenn die Geodaten eines Feldes bei vorhandener Verortung nicht ermittelt werden konnten.

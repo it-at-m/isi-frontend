@@ -12,7 +12,14 @@
       @click-in-map="handleClickInMap"
       @deselect-geo-json="handleDeselectGeoJson"
       @accept-selected-geo-json="handleAcceptSelectedGeoJson"
-    />
+    >
+      <template
+        v-if="geodatenLadefortschritt.status.value !== 'inaktiv'"
+        #overlay
+      >
+        <geodaten-ladefortschritt :ladefortschritt="geodatenLadefortschritt" />
+      </template>
+    </city-map>
     <v-label v-if="pointToDisplayNotEmpty">Koordinate</v-label>
     <v-chip-group
       v-if="pointToDisplayNotEmpty"
@@ -241,6 +248,8 @@ import { useSaveLeave } from "@/composables/SaveLeave";
 import { useGeodataEaiApi } from "@/composables/requests/eai/GeodataEaiApi";
 import { useKoordinatenApi } from "@/composables/requests/KoordinatenApi";
 import FieldGroupCard from "@/components/common/FieldGroupCard.vue";
+import GeodatenLadefortschritt from "@/components/common/GeodatenLadefortschritt.vue";
+import { useLadefortschritt } from "@/composables/Ladefortschritt";
 import { isAdresseEmpty, isAdresseEqual } from "@/utils/AdresseUtil";
 
 interface Props {
@@ -326,6 +335,9 @@ const mittelschulsprengel = computed(() =>
   _.sortBy(_.toArray(verortungModel.value?.mittelschulsprengel) as Array<MittelschulsprengelDto>, ["nummer"]),
 );
 const verortungVorhanden = computed(() => !_.isNil(verortungModel.value?.point));
+// Stadtbezirke, Bezirksteile, Viertel, Gemarkungen, Flurstücke, Kitaplanungsbereiche, Grund- und Mittelschulsprengel
+const ANZAHL_GEODATEN_LADESCHRITTE = 8;
+const geodatenLadefortschritt = useLadefortschritt(ANZAHL_GEODATEN_LADESCHRITTE);
 
 /**
  * Liefert true, wenn die Geodaten eines Feldes bei vorhandener Verortung nicht ermittelt werden konnten.
@@ -497,18 +509,25 @@ function setGeoJsonFromLatLng(latlng: LatLngLiteral): void {
 async function createVerortungPointDtoFromSelectedPoint(
   point: PointGeometryDto,
 ): Promise<VerortungPointDto | undefined> {
+  const { schritt } = geodatenLadefortschritt;
+  // Eine Adressänderung kann einen neuen Ladevorgang starten, während der vorherige noch läuft.
+  const isAktuellerLadevorgang = geodatenLadefortschritt.starte();
   try {
     // Die Geodaten werden fehlertolerant ermittelt. Kann ein Feld nicht ermittelt werden,
     // bleibt es leer und wird als "Aktuell nicht verfügbar" angezeigt.
     const tolerantLoader = geoApi.createTolerantLoader();
-    const promiseStadtbezirke = tolerantLoader.load(geoApi.getStadtbezirkeForPoint(point, false));
-    const promiseBezirksteile = tolerantLoader.load(geoApi.getBezirksteileForPoint(point, false));
-    const promiseViertel = tolerantLoader.load(geoApi.getViertelForPoint(point, false));
-    const promiseGemarkungen = tolerantLoader.load(geoApi.getGemarkungenForPoint(point, false));
-    const promiseFlurstuecke = tolerantLoader.load(geoApi.getFlurstueckeForPoint(point, false));
-    const promiseKitaplanungsbereiche = tolerantLoader.load(geoApi.getKitaplanungsbereicheForPoint(point, false));
-    const promiseGrundschulsprengel = tolerantLoader.load(geoApi.getGrundschulsprengelForPoint(point, false));
-    const promiseMittelschulsprengel = tolerantLoader.load(geoApi.getMittelschulsprengelForPoint(point, false));
+    const promiseStadtbezirke = schritt(tolerantLoader.load(geoApi.getStadtbezirkeForPoint(point, false)));
+    const promiseBezirksteile = schritt(tolerantLoader.load(geoApi.getBezirksteileForPoint(point, false)));
+    const promiseViertel = schritt(tolerantLoader.load(geoApi.getViertelForPoint(point, false)));
+    const promiseGemarkungen = schritt(tolerantLoader.load(geoApi.getGemarkungenForPoint(point, false)));
+    const promiseFlurstuecke = schritt(tolerantLoader.load(geoApi.getFlurstueckeForPoint(point, false)));
+    const promiseKitaplanungsbereiche = schritt(
+      tolerantLoader.load(geoApi.getKitaplanungsbereicheForPoint(point, false)),
+    );
+    const promiseGrundschulsprengel = schritt(tolerantLoader.load(geoApi.getGrundschulsprengelForPoint(point, false)));
+    const promiseMittelschulsprengel = schritt(
+      tolerantLoader.load(geoApi.getMittelschulsprengelForPoint(point, false)),
+    );
 
     // Stadtbezirke ermitteln
     const stadtbezirkeBackend: Array<StadtbezirkDto> = stadtbezirkeGeoDataEaiToStadtbezirkeBackend(
@@ -550,6 +569,9 @@ async function createVerortungPointDtoFromSelectedPoint(
       mittelschulsprengelGeoDataEaiToMittelschulsprengelBackend(await promiseMittelschulsprengel);
 
     tolerantLoader.showErrorIfOccurred();
+    if (isAktuellerLadevorgang()) {
+      geodatenLadefortschritt.beende(!tolerantLoader.hasErrorOccurred());
+    }
 
     // Erstellung des VerortungPointDto
     return new VerortungPointModel({
@@ -563,6 +585,9 @@ async function createVerortungPointDtoFromSelectedPoint(
       point: point,
     } as VerortungPointDto);
   } catch (error) {
+    if (isAktuellerLadevorgang()) {
+      geodatenLadefortschritt.brecheAb();
+    }
     return undefined;
   }
 }

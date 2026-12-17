@@ -37,6 +37,21 @@ describe("useLadefortschritt", () => {
     expect(fortschritt.erledigteSchritte.value).toBe(1);
   });
 
+  it("zählt Schritte eines abgelösten Ladevorgangs nicht mit", async () => {
+    const fortschritt = useLadefortschritt(2);
+    const isErsterAktuell = fortschritt.starte();
+    const ersterSchritt = fortschritt.schritt(Promise.resolve("alt"));
+    const isZweiterAktuell = fortschritt.starte();
+
+    await ersterSchritt;
+    expect(fortschritt.erledigteSchritte.value).toBe(0);
+    expect(isErsterAktuell()).toBe(false);
+    expect(isZweiterAktuell()).toBe(true);
+
+    await fortschritt.schritt(Promise.resolve("neu"));
+    expect(fortschritt.erledigteSchritte.value).toBe(1);
+  });
+
   it("zeigt den Abschluss an und wird nach der Anzeigedauer wieder inaktiv", () => {
     const fortschritt = useLadefortschritt(3, 1000);
     fortschritt.starte();
