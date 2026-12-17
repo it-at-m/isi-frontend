@@ -34,14 +34,13 @@ export interface MittelschulsprengelDto {
     /**
      * 
      */
-    multiPolygon: MultiPolygonGeometryDto;
+    multiPolygon?: MultiPolygonGeometryDto;
 }
 
 /**
  * Check if a given object implements the MittelschulsprengelDto interface.
  */
 export function instanceOfMittelschulsprengelDto(value: object): value is MittelschulsprengelDto {
-    if (!('multiPolygon' in value) || value['multiPolygon'] === undefined) return false;
     return true;
 }
 
@@ -56,7 +55,7 @@ export function MittelschulsprengelDtoFromJSONTyped(json: any, ignoreDiscriminat
     return {
         
         'nummer': json['nummer'] == null ? undefined : json['nummer'],
-        'multiPolygon': MultiPolygonGeometryDtoFromJSON(json['multiPolygon']),
+        'multiPolygon': json['multiPolygon'] == null ? undefined : MultiPolygonGeometryDtoFromJSON(json['multiPolygon']),
     };
 }
 

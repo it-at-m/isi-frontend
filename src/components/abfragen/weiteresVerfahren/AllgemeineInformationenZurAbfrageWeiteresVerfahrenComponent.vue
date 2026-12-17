@@ -5,20 +5,6 @@
         cols="12"
         md="6"
       >
-        <date-picker
-          id="bearbeitungsfrist_datepicker"
-          ref="bearbeitungsfristDatepicker"
-          v-model="abfrage.fristBearbeitung"
-          :disabled="!isEditable"
-          label="Bearbeitungsfrist"
-          :rules="[pflichtfeld]"
-          required
-        />
-      </v-col>
-      <v-col
-        cols="12"
-        md="6"
-      >
         <tri-switch
           id="mitzeichnung_beschlussentwurf_triswitch"
           ref="mitzeichnungBeschlussEntwurfTriswitch"
@@ -30,6 +16,11 @@
         >
           <template #label> Mitzeichnung Beschlussentwurf<span class="text-secondary">*</span> </template>
         </tri-switch>
+      </v-col>
+      <v-col
+        cols="12"
+        md="6"
+      >
       </v-col>
     </v-row>
     <v-row justify="center">
@@ -66,9 +57,8 @@
 import FieldGroupCard from "@/components/common/FieldGroupCard.vue";
 import WeiteresVerfahrenModel from "@/types/model/abfrage/WeiteresVerfahrenModel";
 import TriSwitch from "@/components/common/TriSwitch.vue";
-import DatePicker from "@/components/common/DatePicker.vue";
 import Eakte from "@/components/common/Eakte.vue";
-import { pflichtfeld, notUnspecified } from "@/utils/FieldValidationRules";
+import { notUnspecified } from "@/utils/FieldValidationRules";
 import { useSaveLeave } from "@/composables/SaveLeave";
 
 interface Props {

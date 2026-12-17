@@ -423,6 +423,7 @@
                   { "$ref": "#/components/schemas/GrundschuleDto" },
                   { "$ref": "#/components/schemas/GsNachmittagBetreuungDto" },
                   { "$ref": "#/components/schemas/HausFuerKinderDto" },
+                  { "$ref": "#/components/schemas/HortDto" },
                   { "$ref": "#/components/schemas/KindergartenDto" },
                   { "$ref": "#/components/schemas/KinderkrippeDto" },
                   { "$ref": "#/components/schemas/MittelschuleDto" },
@@ -443,6 +444,7 @@
                     { "$ref": "#/components/schemas/GrundschuleDto" },
                     { "$ref": "#/components/schemas/GsNachmittagBetreuungDto" },
                     { "$ref": "#/components/schemas/HausFuerKinderDto" },
+                    { "$ref": "#/components/schemas/HortDto" },
                     { "$ref": "#/components/schemas/KindergartenDto" },
                     { "$ref": "#/components/schemas/KinderkrippeDto" },
                     { "$ref": "#/components/schemas/MittelschuleDto" },
@@ -478,6 +480,7 @@
                   { "$ref": "#/components/schemas/GrundschuleDto" },
                   { "$ref": "#/components/schemas/GsNachmittagBetreuungDto" },
                   { "$ref": "#/components/schemas/HausFuerKinderDto" },
+                  { "$ref": "#/components/schemas/HortDto" },
                   { "$ref": "#/components/schemas/KindergartenDto" },
                   { "$ref": "#/components/schemas/KinderkrippeDto" },
                   { "$ref": "#/components/schemas/MittelschuleDto" },
@@ -498,6 +501,7 @@
                     { "$ref": "#/components/schemas/GrundschuleDto" },
                     { "$ref": "#/components/schemas/GsNachmittagBetreuungDto" },
                     { "$ref": "#/components/schemas/HausFuerKinderDto" },
+                    { "$ref": "#/components/schemas/HortDto" },
                     { "$ref": "#/components/schemas/KindergartenDto" },
                     { "$ref": "#/components/schemas/KinderkrippeDto" },
                     { "$ref": "#/components/schemas/MittelschuleDto" },
@@ -531,6 +535,7 @@
                   { "$ref": "#/components/schemas/GrundschuleDto" },
                   { "$ref": "#/components/schemas/GsNachmittagBetreuungDto" },
                   { "$ref": "#/components/schemas/HausFuerKinderDto" },
+                  { "$ref": "#/components/schemas/HortDto" },
                   { "$ref": "#/components/schemas/KindergartenDto" },
                   { "$ref": "#/components/schemas/KinderkrippeDto" },
                   { "$ref": "#/components/schemas/MittelschuleDto" },
@@ -551,6 +556,7 @@
                     { "$ref": "#/components/schemas/GrundschuleDto" },
                     { "$ref": "#/components/schemas/GsNachmittagBetreuungDto" },
                     { "$ref": "#/components/schemas/HausFuerKinderDto" },
+                    { "$ref": "#/components/schemas/HortDto" },
                     { "$ref": "#/components/schemas/KindergartenDto" },
                     { "$ref": "#/components/schemas/KinderkrippeDto" },
                     { "$ref": "#/components/schemas/MittelschuleDto" },
@@ -590,6 +596,7 @@
                   { "$ref": "#/components/schemas/GrundschuleDto" },
                   { "$ref": "#/components/schemas/GsNachmittagBetreuungDto" },
                   { "$ref": "#/components/schemas/HausFuerKinderDto" },
+                  { "$ref": "#/components/schemas/HortDto" },
                   { "$ref": "#/components/schemas/KindergartenDto" },
                   { "$ref": "#/components/schemas/KinderkrippeDto" },
                   { "$ref": "#/components/schemas/MittelschuleDto" },
@@ -610,6 +617,7 @@
                     { "$ref": "#/components/schemas/GrundschuleDto" },
                     { "$ref": "#/components/schemas/GsNachmittagBetreuungDto" },
                     { "$ref": "#/components/schemas/HausFuerKinderDto" },
+                    { "$ref": "#/components/schemas/HortDto" },
                     { "$ref": "#/components/schemas/KindergartenDto" },
                     { "$ref": "#/components/schemas/KinderkrippeDto" },
                     { "$ref": "#/components/schemas/MittelschuleDto" },
@@ -647,6 +655,7 @@
                   { "$ref": "#/components/schemas/GrundschuleDto" },
                   { "$ref": "#/components/schemas/GsNachmittagBetreuungDto" },
                   { "$ref": "#/components/schemas/HausFuerKinderDto" },
+                  { "$ref": "#/components/schemas/HortDto" },
                   { "$ref": "#/components/schemas/KindergartenDto" },
                   { "$ref": "#/components/schemas/KinderkrippeDto" },
                   { "$ref": "#/components/schemas/MittelschuleDto" },
@@ -667,6 +676,7 @@
                     { "$ref": "#/components/schemas/GrundschuleDto" },
                     { "$ref": "#/components/schemas/GsNachmittagBetreuungDto" },
                     { "$ref": "#/components/schemas/HausFuerKinderDto" },
+                    { "$ref": "#/components/schemas/HortDto" },
                     { "$ref": "#/components/schemas/KindergartenDto" },
                     { "$ref": "#/components/schemas/KinderkrippeDto" },
                     { "$ref": "#/components/schemas/MittelschuleDto" },
@@ -706,6 +716,7 @@
                   { "$ref": "#/components/schemas/GrundschuleDto" },
                   { "$ref": "#/components/schemas/GsNachmittagBetreuungDto" },
                   { "$ref": "#/components/schemas/HausFuerKinderDto" },
+                  { "$ref": "#/components/schemas/HortDto" },
                   { "$ref": "#/components/schemas/KindergartenDto" },
                   { "$ref": "#/components/schemas/KinderkrippeDto" },
                   { "$ref": "#/components/schemas/MittelschuleDto" },
@@ -726,6 +737,7 @@
                     { "$ref": "#/components/schemas/GrundschuleDto" },
                     { "$ref": "#/components/schemas/GsNachmittagBetreuungDto" },
                     { "$ref": "#/components/schemas/HausFuerKinderDto" },
+                    { "$ref": "#/components/schemas/HortDto" },
                     { "$ref": "#/components/schemas/KindergartenDto" },
                     { "$ref": "#/components/schemas/KinderkrippeDto" },
                     { "$ref": "#/components/schemas/MittelschuleDto" },
@@ -1154,7 +1166,7 @@
     "/utm-to-wgs": {
       "post": {
         "tags": ["Koordinaten"],
-        "summary": "Umrechnung UTM32 zu WGS84",
+        "summary": "Umrechnung UTM32 (EPSG:25832) zu WGS84",
         "operationId": "utm32ToWgs84",
         "requestBody": {
           "content": { "application/json": { "schema": { "$ref": "#/components/schemas/UtmDto" } } },
@@ -1887,6 +1899,7 @@
                     { "$ref": "#/components/schemas/GrundschuleDto" },
                     { "$ref": "#/components/schemas/GsNachmittagBetreuungDto" },
                     { "$ref": "#/components/schemas/HausFuerKinderDto" },
+                    { "$ref": "#/components/schemas/HortDto" },
                     { "$ref": "#/components/schemas/KindergartenDto" },
                     { "$ref": "#/components/schemas/KinderkrippeDto" },
                     { "$ref": "#/components/schemas/MittelschuleDto" },
@@ -2715,8 +2728,7 @@
         "properties": {
           "nummer": { "type": "string" },
           "multiPolygon": { "$ref": "#/components/schemas/MultiPolygonGeometryDto" }
-        },
-        "required": ["multiPolygon"]
+        }
       },
       "FlurstueckDto": {
         "type": "object",
@@ -2729,8 +2741,7 @@
           "eigentumsartBedeutung": { "type": "string" },
           "gemarkungNummer": { "type": "number" },
           "multiPolygon": { "$ref": "#/components/schemas/MultiPolygonGeometryDto" }
-        },
-        "required": ["multiPolygon"]
+        }
       },
       "GemarkungDto": {
         "type": "object",
@@ -2744,7 +2755,7 @@
           },
           "multiPolygon": { "$ref": "#/components/schemas/MultiPolygonGeometryDto" }
         },
-        "required": ["flurstuecke", "multiPolygon"]
+        "required": ["flurstuecke"]
       },
       "GrundschuleDto": {
         "allOf": [
@@ -2758,8 +2769,7 @@
         "properties": {
           "nummer": { "type": "integer", "format": "int64" },
           "multiPolygon": { "$ref": "#/components/schemas/MultiPolygonGeometryDto" }
-        },
-        "required": ["multiPolygon"]
+        }
       },
       "GsNachmittagBetreuungDto": {
         "allOf": [
@@ -2857,6 +2867,47 @@
         ],
         "required": ["anlassPlanung", "nameEinrichtung", "sobonRelevant", "status"]
       },
+      "HortDto": {
+        "allOf": [
+          { "$ref": "#/components/schemas/InfrastruktureinrichtungDto" },
+          {
+            "type": "object",
+            "properties": {
+              "einrichtungstraeger": {
+                "type": "string",
+                "enum": [
+                  "UNSPECIFIED",
+                  "STAEDTISCHE_EINRICHTUNG",
+                  "EINRICHTUNG_BETRIEBSTRAEGERSCHAFT",
+                  "FREIE_GEMEINNUETZIGE_SONSTIGE",
+                  "EINRICHTUNG_GESAMTSTAEDTISCH",
+                  "ELTERN_KIND_INITIATIVE",
+                  "STAATLICHE_EINRICHTUNG",
+                  "PRIVATE_TRAEGERSCHAFT",
+                  "KIRCHLICHE_TRAEGERSCHAFT"
+                ]
+              },
+              "fertigstellungsmonat": { "type": "integer", "format": "int32", "maximum": 12, "minimum": 1 },
+              "sobonRelevant": { "$ref": "#/components/schemas/UncertainBoolean" },
+              "muenchnerKitafoerderung": { "type": "boolean" },
+              "regionalhort": { "type": "boolean" },
+              "integrationseinrichtung": { "type": "boolean" },
+              "nameTraeger": { "type": "string" },
+              "gesamtplaetzeNachBE": { "type": "integer", "format": "int32" },
+              "hortplaetzeNachBE": { "type": "integer", "format": "int32" },
+              "belegungHortplaetze": { "type": "integer", "format": "int32" },
+              "ueberregionaleHortplaetze": { "type": "integer", "format": "int32" },
+              "sollBelegungHortplaetzeKePlus": { "type": "integer", "format": "int32" },
+              "sollBelegungHortplaetze": { "type": "integer", "format": "int32" },
+              "integrationsplaetzeHortKePlus": { "type": "integer", "format": "int32" },
+              "integrationsplaetzeHort": { "type": "integer", "format": "int32" },
+              "belegungIntegrationsplaetzeHort": { "type": "integer", "format": "int32" },
+              "linkKePlus": { "type": "string" }
+            }
+          }
+        ],
+        "required": ["anlassPlanung", "nameEinrichtung", "sobonRelevant", "status"]
+      },
       "InfrastruktureinrichtungDto": {
         "type": "object",
         "description": "InfrastruktureinrichtungDto",
@@ -2869,7 +2920,8 @@
             "KINDERGARTEN": "#/components/schemas/KindergartenDto",
             "KINDERKRIPPE": "#/components/schemas/KinderkrippeDto",
             "MITTELSCHULE": "#/components/schemas/MittelschuleDto",
-            "NACHBARSCHAFTSTREFF": "#/components/schemas/NachbarschaftstreffDto"
+            "NACHBARSCHAFTSTREFF": "#/components/schemas/NachbarschaftstreffDto",
+            "HORT": "#/components/schemas/HortDto"
           }
         },
         "properties": {
@@ -2892,7 +2944,8 @@
               "HAUS_FUER_KINDER",
               "GRUNDSCHULE",
               "MITTELSCHULE",
-              "NACHBARSCHAFTSTREFF"
+              "NACHBARSCHAFTSTREFF",
+              "HORT"
             ]
           },
           "lfdNr": { "type": "integer", "format": "int64" },
@@ -3012,8 +3065,7 @@
           "kitaPlb": { "type": "integer", "format": "int64" },
           "kitaPlbT": { "type": "string" },
           "multiPolygon": { "$ref": "#/components/schemas/MultiPolygonGeometryDto" }
-        },
-        "required": ["multiPolygon"]
+        }
       },
       "MittelschuleDto": {
         "allOf": [
@@ -3027,8 +3079,7 @@
         "properties": {
           "nummer": { "type": "integer", "format": "int64" },
           "multiPolygon": { "$ref": "#/components/schemas/MultiPolygonGeometryDto" }
-        },
-        "required": ["multiPolygon"]
+        }
       },
       "MultiPolygonGeometryDto": {
         "type": "object",
@@ -3101,8 +3152,7 @@
           "nummer": { "type": "string" },
           "name": { "type": "string" },
           "multiPolygon": { "$ref": "#/components/schemas/MultiPolygonGeometryDto" }
-        },
-        "required": ["multiPolygon"]
+        }
       },
       "UtmDto": {
         "type": "object",
@@ -3157,8 +3207,7 @@
           "nummer": { "type": "string" },
           "flaecheQm": { "type": "number" },
           "multiPolygon": { "$ref": "#/components/schemas/MultiPolygonGeometryDto" }
-        },
-        "required": ["multiPolygon"]
+        }
       },
       "Wgs84Dto": {
         "type": "object",
@@ -3610,7 +3659,8 @@
                   "HAUS_FUER_KINDER",
                   "GRUNDSCHULE",
                   "MITTELSCHULE",
-                  "NACHBARSCHAFTSTREFF"
+                  "NACHBARSCHAFTSTREFF",
+                  "HORT"
                 ]
               },
               "status": {
@@ -4624,7 +4674,8 @@
               "HAUS_FUER_KINDER",
               "GRUNDSCHULE",
               "MITTELSCHULE",
-              "NACHBARSCHAFTSTREFF"
+              "NACHBARSCHAFTSTREFF",
+              "HORT"
             ]
           },
           "anzahlKinderkrippengruppen": { "type": "integer", "format": "int32" },
@@ -5581,7 +5632,9 @@
           "anlassPlanung": { "$ref": "#/components/schemas/LookupListDto" },
           "einrichtungstraeger": { "$ref": "#/components/schemas/LookupListDto" },
           "einrichtungstraegerSchulen": { "$ref": "#/components/schemas/LookupListDto" },
-          "einrichtungstraegerKinderkrippeKindergartenHausFuerKinder": { "$ref": "#/components/schemas/LookupListDto" },
+          "einrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort": {
+            "$ref": "#/components/schemas/LookupListDto"
+          },
           "infrastruktureinrichtungTyp": { "$ref": "#/components/schemas/LookupListDto" },
           "artGsNachmittagBetreuung": { "$ref": "#/components/schemas/LookupListDto" },
           "sobonOrientierungswertJahr": { "$ref": "#/components/schemas/LookupListDto" },

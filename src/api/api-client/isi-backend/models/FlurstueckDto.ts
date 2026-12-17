@@ -58,14 +58,13 @@ export interface FlurstueckDto {
     /**
      * 
      */
-    multiPolygon: MultiPolygonGeometryDto;
+    multiPolygon?: MultiPolygonGeometryDto;
 }
 
 /**
  * Check if a given object implements the FlurstueckDto interface.
  */
 export function instanceOfFlurstueckDto(value: object): value is FlurstueckDto {
-    if (!('multiPolygon' in value) || value['multiPolygon'] === undefined) return false;
     return true;
 }
 
@@ -86,7 +85,7 @@ export function FlurstueckDtoFromJSONTyped(json: any, ignoreDiscriminator: boole
         'eigentumsart': json['eigentumsart'] == null ? undefined : json['eigentumsart'],
         'eigentumsartBedeutung': json['eigentumsartBedeutung'] == null ? undefined : json['eigentumsartBedeutung'],
         'gemarkungNummer': json['gemarkungNummer'] == null ? undefined : json['gemarkungNummer'],
-        'multiPolygon': MultiPolygonGeometryDtoFromJSON(json['multiPolygon']),
+        'multiPolygon': json['multiPolygon'] == null ? undefined : MultiPolygonGeometryDtoFromJSON(json['multiPolygon']),
     };
 }
 

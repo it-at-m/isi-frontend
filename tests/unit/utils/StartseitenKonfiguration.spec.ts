@@ -239,9 +239,11 @@ describe("StartseitenKonfiguration.spec.ts", () => {
       ]);
     });
 
-    test("zeigt bei 'Alle' alle Abfragen im Zuständigkeitsbereich der Bedarfsmeldung ohne Personenbezug", () => {
+    test("zeigt bei 'Alle' die Abfragen im Zuständigkeitsbereich ohne Personenbezug und die eigenen Infrastruktureinrichtungen", () => {
       const suchkriterien = getSuchkriterienBedarfsmeldung("ALLE");
-      expect(getAusgewaehlteObjekte(suchkriterien)).toEqual(ABFRAGEARTEN);
+      expect(getAusgewaehlteObjekte(suchkriterien)).toEqual([...ABFRAGEARTEN, ...INFRASTRUKTUREINRICHTUNGEN]);
+      expect(suchkriterien.selectBauvorhaben).toBe(false);
+      expect(suchkriterien.filterNurEigeneInfrastruktureinrichtungen).toBe(true);
       expect(suchkriterien.filterNurEigeneVorgaenge).toBeUndefined();
       expect(suchkriterien.filterNurEigeneAbfragen).toBeUndefined();
       expect(suchkriterien.filterStatusAbfrage).toEqual([
@@ -272,8 +274,16 @@ describe("StartseitenKonfiguration.spec.ts", () => {
       const suchkriterien = getSuchkriterienBedarfsmeldung("INFRASTRUKTUREINRICHTUNGEN");
       expect(getAusgewaehlteObjekte(suchkriterien)).toEqual(INFRASTRUKTUREINRICHTUNGEN);
       expect(suchkriterien.filterNurEigeneVorgaenge).toBe(true);
+      expect(suchkriterien.filterNurEigeneInfrastruktureinrichtungen).toBeUndefined();
       expect(suchkriterien.filterStatusAbfrage).toBeUndefined();
     });
+
+    test.each(["ZUR_BEARBEITUNG", "ZUR_KENNTNIS", "ERLEDIGT"] as const)(
+      "schränkt bei '%s' nicht zusätzlich auf die eigenen Infrastruktureinrichtungen ein",
+      (schnellfilter) => {
+        expect(getSuchkriterienBedarfsmeldung(schnellfilter).filterNurEigeneInfrastruktureinrichtungen).toBeUndefined();
+      },
+    );
 
     test("bietet keinen Schnellfilter 'Vorhaben' an und behandelt ihn wie 'Alle'", () => {
       expect(STARTSEITE_BEDARFSMELDUNG.schnellfilterOptionen.map((option) => option.value)).not.toContain("VORHABEN");

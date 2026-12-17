@@ -78,7 +78,7 @@ export class KoordinatenApi extends runtime.BaseAPI {
     }
 
     /**
-     * Umrechnung UTM32 zu WGS84
+     * Umrechnung UTM32 (EPSG:25832) zu WGS84
      */
     async utm32ToWgs84Raw(requestParameters: Utm32ToWgs84Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Wgs84Dto>> {
         const requestOptions = await this.utm32ToWgs84RequestOpts(requestParameters);
@@ -88,7 +88,7 @@ export class KoordinatenApi extends runtime.BaseAPI {
     }
 
     /**
-     * Umrechnung UTM32 zu WGS84
+     * Umrechnung UTM32 (EPSG:25832) zu WGS84
      */
     async utm32ToWgs84(requestParameters: Utm32ToWgs84Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Wgs84Dto> {
         const response = await this.utm32ToWgs84Raw(requestParameters, initOverrides);
