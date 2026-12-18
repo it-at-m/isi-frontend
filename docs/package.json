@@ -36,7 +36,7 @@
     "@muenchen/prettier-codeformat": "1.0.2",
     "markdownlint-cli": "0.50.1",
     "mermaid": "12.3.0",
-    "prettier": "3.10.1",
+    "prettier": "3.10.3",
     "vitepress": "1.6.4",
     "vitepress-plugin-mermaid": "2.0.17"
   }
