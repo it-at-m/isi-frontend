@@ -9,13 +9,14 @@ import {
   BauvorhabenDto,
   DokumentDto,
   GrundschuleDto,
-  GsNachmittagBetreuungDto,
-  HausFuerKinderDto,
   InfrastruktureinrichtungDto,
   InfrastruktureinrichtungDtoAnlassPlanungEnum,
   InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum,
-  KindergartenDto,
   KinderkrippeDto,
+  KindergartenDto,
+  HausFuerKinderDto,
+  HortDto,
+  GsNachmittagBetreuungDto,
   KommentarBauvorhabenDto,
   KommentarInfrastruktureinrichtungDto,
   MittelschuleDto,
@@ -573,6 +574,20 @@ export function findFaultInHausFuerKinderForSave(hausFuerKinder: HausFuerKinderD
   }
   if (_.isNil(validationMessage)) {
     validationMessage = findFaultInPlatzverteilung(hausFuerKinder.verteilungGrundschulsprengel, "Hortplätze");
+  }
+  return validationMessage;
+}
+
+export function findFaultInHortForSave(hort: HortDto): string | null {
+  let validationMessage: string | null;
+  validationMessage = findFaultInInfrastruktureinrichtung(hort);
+  if (_.isNil(validationMessage)) {
+    if (
+      hort.anlassPlanung === InfrastruktureinrichtungDtoAnlassPlanungEnum.NeubauBebauungsplan &&
+      (_.isNil(hort.sobonRelevant) || hort.sobonRelevant === UncertainBoolean.Unspecified)
+    ) {
+      validationMessage = "Bitte angeben, ob die Einrichtung SoBoN-relevant ist";
+    }
   }
   return validationMessage;
 }

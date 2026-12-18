@@ -145,7 +145,19 @@
           />
         </v-col>
         <v-col
-          v-if="!kitzVisible"
+          v-if="regionalhortVisible"
+          cols="12"
+          md="3"
+        >
+          <infrastruktureinrichtung-regionalhort-component
+            id="infrastruktureinrichtung_regionalhort_component"
+            v-model="infrastruktureinrichtung"
+            :is-editable="isEditable"
+          />
+        </v-col>
+        <!-- Auffüllen mit zusätzlicher leerer Spalte, damit die Checkboxen linksbündig angeordnet sind -->
+        <v-col
+          v-if="!kitzVisible || !regionalhortVisible"
           cols="12"
           md="3"
         >
@@ -190,6 +202,7 @@ import InfrastruktureinrichtungKibigWebIdComponent from "@/components/infrastruk
 import InfrastruktureinrichtungMiniKitaComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungMiniKitaComponent.vue";
 import InfrastruktureinrichtungKitzComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungKitzComponent.vue";
 import InfrastruktureinrichtungIntegrationseinrichtungComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungIntegrationseinrichtungComponent.vue";
+import InfrastruktureinrichtungRegionalhortComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungRegionalhortComponent.vue";
 import EinrichtungstraegerComponent from "@/components/infrastruktureinrichtung/EinrichtungstraegerComponent.vue";
 interface Props {
   isEditable?: boolean;
@@ -220,16 +233,27 @@ const isKinderkrippeOrKindergartenOrHausFuerKinder = computed(
     infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
       InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder,
 );
+const isKinderkrippeOrKindergartenOrHausFuerKinderHort = computed(
+  () =>
+    isKinderkrippeOrKindergartenOrHausFuerKinder ||
+    infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
+      InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Hort,
+);
 const kitzVisible = computed(
   () =>
     infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
     InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder,
 );
-const fertigstellungsmonatVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
-const einrichtungstraegerVisible = !isKinderkrippeOrKindergartenOrHausFuerKinder;
-const sobonRelevantVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
-const muenchnerKitafoerderungVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
-const kibigWebIdVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
+const regionalhortVisible = computed(
+  () =>
+    infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
+    InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Hort,
+);
+const fertigstellungsmonatVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
+const einrichtungstraegerVisible = !isKinderkrippeOrKindergartenOrHausFuerKinderHort;
+const sobonRelevantVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
+const muenchnerKitafoerderungVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
+const kibigWebIdVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
 const miniKitaVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
-const integrationseinrichtungVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
+const integrationseinrichtungVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
 </script>
