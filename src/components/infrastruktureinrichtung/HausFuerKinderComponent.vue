@@ -397,9 +397,31 @@
       />
     </v-row>
   </field-group-card>
+  <field-group-card card-title="Verteilung auf Planungsbereiche">
+    <platzverteilung-component
+      v-model="hausFuerKinder.verteilungKitaplanungsbereiche"
+      :art="PlanungsbereichArt.Kitaplanungsbereich"
+      bezeichnung="der Kita-Plätze (Krippe und Kindergarten)"
+      :eigener-planungsbereich="eigenerKitaplanungsbereich(hausFuerKinder.verortung)"
+      :is-editable="isEditable"
+      id-prefix="infrastruktureinrichtung_haus_fuer_kinder_verteilung_kitaplanungsbereiche"
+    />
+    <v-divider class="my-4" />
+    <platzverteilung-component
+      v-model="hausFuerKinder.verteilungGrundschulsprengel"
+      :art="PlanungsbereichArt.Grundschulsprengel"
+      bezeichnung="der Hortplätze"
+      :eigener-planungsbereich="eigenerGrundschulsprengel(hausFuerKinder.verortung)"
+      :is-editable="isEditable"
+      id-prefix="infrastruktureinrichtung_haus_fuer_kinder_verteilung_grundschulsprengel"
+    />
+  </field-group-card>
 </template>
 
 <script setup lang="ts">
+import PlatzverteilungComponent from "@/components/infrastruktureinrichtung/PlatzverteilungComponent.vue";
+import { PlanungsbereichArt } from "@/stores/PlanungsbereichStore";
+import { eigenerGrundschulsprengel, eigenerKitaplanungsbereich } from "@/utils/Platzverteilung";
 import HausFuerKinderModel from "@/types/model/infrastruktureinrichtung/HausFuerKinderModel";
 import FieldGroupCard from "@/components/common/FieldGroupCard.vue";
 import NumField from "@/components/common/NumField.vue";

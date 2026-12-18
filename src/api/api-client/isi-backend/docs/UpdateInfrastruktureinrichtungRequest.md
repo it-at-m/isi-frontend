@@ -30,6 +30,7 @@ Name | Type
 `anzahlHortGruppen` | number
 `wohnungsnaheHortPlaetze` | number
 `einrichtungstraeger` | string
+`verteilungGrundschulsprengel` | [Array&lt;PlatzverteilungEintragDto&gt;](PlatzverteilungEintragDto.md)
 `fertigstellungsmonat` | number
 `sobonRelevant` | [UncertainBoolean](UncertainBoolean.md)
 `muenchnerKitafoerderung` | boolean
@@ -63,6 +64,7 @@ Name | Type
 `integrationsplaetzeHort` | number
 `belegungIntegrationsplaetzeHort` | number
 `linkKePlus` | string
+`verteilungKitaplanungsbereiche` | [Array&lt;PlatzverteilungEintragDto&gt;](PlatzverteilungEintragDto.md)
 `regionalhort` | boolean
 `kooperation` | string
 `kooperationFreieEingabe` | string
@@ -98,6 +100,7 @@ const example = {
   "anzahlHortGruppen": null,
   "wohnungsnaheHortPlaetze": null,
   "einrichtungstraeger": null,
+  "verteilungGrundschulsprengel": null,
   "fertigstellungsmonat": null,
   "sobonRelevant": null,
   "muenchnerKitafoerderung": null,
@@ -131,6 +134,7 @@ const example = {
   "integrationsplaetzeHort": null,
   "belegungIntegrationsplaetzeHort": null,
   "linkKePlus": null,
+  "verteilungKitaplanungsbereiche": null,
   "regionalhort": null,
   "kooperation": null,
   "kooperationFreieEingabe": null,

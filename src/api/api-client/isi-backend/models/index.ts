@@ -85,6 +85,7 @@ export * from './PatchEinplanungBedarfeRequest';
 export * from './PatchStartBearbeitungRequest';
 export * from './PersonalFilterRequestDto';
 export * from './PersonalFilterResponseDto';
+export * from './PlatzverteilungEintragDto';
 export * from './PointGeometryDto';
 export * from './PresignedUrlDto';
 export * from './Save201Response';

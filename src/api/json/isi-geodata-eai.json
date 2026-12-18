@@ -19,6 +19,10 @@
     {
       "name": "Controller zur Extraktion von Feature auf Basis von MultiPolygone im Standard EPSG:4326 (WGS84)",
       "description": "API zum Abfragen des FeatureServers für MultiPolygon-Koordinaten."
+    },
+    {
+      "name": "Controller für Listen aller Gebiete eines Layers",
+      "description": "API zum Abfragen aller Gebiete eines Layers ohne Geometrie, z. B. für Auswahllisten."
     }
   ],
   "paths": {
@@ -512,6 +516,48 @@
           },
           "500": {
             "description": "Bei der Erstellung oder Durchführung der Logik ist ein Fehler aufgetreten.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          }
+        }
+      }
+    },
+    "/liste/kitaplanungsbereiche": {
+      "get": {
+        "tags": ["Controller für Listen aller Gebiete eines Layers"],
+        "summary": "Holt alle Kitaplanungsbereiche ohne Geometrie, sortiert nach Nummer.",
+        "operationId": "getAlleKitaplanungsbereiche",
+        "responses": {
+          "200": {
+            "description": "Kitaplanungsbereiche erfolgreich abgefragt.",
+            "content": {
+              "*/*": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/KitaplanungsbereichDto" } }
+              }
+            }
+          },
+          "500": {
+            "description": "Bei der Erstellung oder Durchführung des Requests ist ein Fehler aufgetreten.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          }
+        }
+      }
+    },
+    "/liste/grundschulsprengel": {
+      "get": {
+        "tags": ["Controller für Listen aller Gebiete eines Layers"],
+        "summary": "Holt alle Grundschulsprengel ohne Geometrie, sortiert nach Schulnummer.",
+        "operationId": "getAlleGrundschulsprengel",
+        "responses": {
+          "200": {
+            "description": "Grundschulsprengel erfolgreich abgefragt.",
+            "content": {
+              "*/*": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/GrundschulsprengelDto" } }
+              }
+            }
+          },
+          "500": {
+            "description": "Bei der Erstellung oder Durchführung des Requests ist ein Fehler aufgetreten.",
             "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
           }
         }

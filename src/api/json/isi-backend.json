@@ -997,6 +997,10 @@
         ],
         "responses": {
           "200": { "description": "OK -> Abfrage wurde erfolgreich freigegeben." },
+          "400": {
+            "description": "BAD_REQUEST -> Die Abfrage konnte nicht freigegeben werden, da Pflichtangaben fehlen oder ungültig sind.",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
+          },
           "403": {
             "description": "FORBIDDEN -> Sie haben keine Berechtigung, den Statuswechsel durchzuführen.",
             "content": { "*/*": { "schema": { "$ref": "#/components/schemas/InformationResponseDto" } } }
@@ -2805,6 +2809,10 @@
                   "PRIVATE_TRAEGERSCHAFT",
                   "KIRCHLICHE_TRAEGERSCHAFT"
                 ]
+              },
+              "verteilungGrundschulsprengel": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/PlatzverteilungEintragDto" }
               }
             }
           }
@@ -2863,7 +2871,15 @@
               "integrationsplaetzeHortKePlus": { "type": "integer", "format": "int32" },
               "integrationsplaetzeHort": { "type": "integer", "format": "int32" },
               "belegungIntegrationsplaetzeHort": { "type": "integer", "format": "int32" },
-              "linkKePlus": { "type": "string" }
+              "linkKePlus": { "type": "string" },
+              "verteilungKitaplanungsbereiche": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/PlatzverteilungEintragDto" }
+              },
+              "verteilungGrundschulsprengel": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/PlatzverteilungEintragDto" }
+              }
             }
           }
         ],
@@ -3014,7 +3030,11 @@
               "integrationsplaetzeKindergartenKePlus": { "type": "integer", "format": "int32" },
               "integrationsplaetzeKindergarten": { "type": "integer", "format": "int32" },
               "belegungIntegrationsplaetzeKindergarten": { "type": "integer", "format": "int32" },
-              "linkKePlus": { "type": "string" }
+              "linkKePlus": { "type": "string" },
+              "verteilungKitaplanungsbereiche": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/PlatzverteilungEintragDto" }
+              }
             }
           }
         ],
@@ -3055,7 +3075,11 @@
               "integrationsplaetzeKinderkrippeKePlus": { "type": "integer", "format": "int32" },
               "integrationsplaetzeKinderkrippe": { "type": "integer", "format": "int32" },
               "belegungIntegrationsplaetzeKinderkrippe": { "type": "integer", "format": "int32" },
-              "linkKePlus": { "type": "string" }
+              "linkKePlus": { "type": "string" },
+              "verteilungKitaplanungsbereiche": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/PlatzverteilungEintragDto" }
+              }
             }
           }
         ],
@@ -3111,6 +3135,14 @@
           }
         ],
         "required": ["anlassPlanung", "nameEinrichtung", "sobonRelevant", "status"]
+      },
+      "PlatzverteilungEintragDto": {
+        "type": "object",
+        "properties": {
+          "planungsbereich": { "type": "string", "minLength": 1 },
+          "anteil": { "type": "integer", "format": "int32", "maximum": 100, "minimum": 1 }
+        },
+        "required": ["anteil", "planungsbereich"]
       },
       "PointGeometryDto": {
         "type": "object",
@@ -3374,6 +3406,7 @@
           "filterRealisierungsbeginnBis": { "type": "integer", "format": "int32" },
           "filterNurEigeneAbfragen": { "type": "boolean" },
           "filterNurEigeneVorgaenge": { "type": "boolean" },
+          "filterNurEigeneInfrastruktureinrichtungen": { "type": "boolean" },
           "filterStatusAbfrage": { "type": "array", "items": { "$ref": "#/components/schemas/StatusAbfrage" } },
           "filterSobonRelevant": { "$ref": "#/components/schemas/UncertainBoolean" },
           "filterWeGesamtVon": { "type": "integer", "format": "int32" },
@@ -3476,6 +3509,7 @@
           "filterRealisierungsbeginnBis": { "type": "integer", "format": "int32" },
           "filterNurEigeneAbfragen": { "type": "boolean" },
           "filterNurEigeneVorgaenge": { "type": "boolean" },
+          "filterNurEigeneInfrastruktureinrichtungen": { "type": "boolean" },
           "filterStatusAbfrage": { "type": "array", "items": { "$ref": "#/components/schemas/StatusAbfrage" } },
           "filterSobonRelevant": { "$ref": "#/components/schemas/UncertainBoolean" },
           "filterWeGesamtVon": { "type": "integer", "format": "int32" },
@@ -3802,8 +3836,7 @@
                 "BEBAUUNGSPLAN_ZUR_WOHNRAUMVERSORGUNG",
                 "BEFREIUNG"
               ]
-            },
-            "minItems": 1
+            }
           },
           "wesentlicheRechtsgrundlageFreieEingabe": { "type": "string", "maxLength": 1000, "minLength": 0 },
           "wesentlicheRechtsgrundlageAngabenZurBefreiung": { "type": "string", "maxLength": 1000, "minLength": 0 },
@@ -3825,21 +3858,9 @@
           "weSeniorinnenWohnen": { "type": "integer", "format": "int32" },
           "weWeiteresNichtInfrastrukturrelevantesWohnen": { "type": "integer", "format": "int32" },
           "weAnmerkung": { "type": "string", "maxLength": 200, "minLength": 0 },
-          "bauabschnitte": {
-            "type": "array",
-            "items": { "$ref": "#/components/schemas/BauabschnittDto" },
-            "minItems": 1
-          }
+          "bauabschnitte": { "type": "array", "items": { "$ref": "#/components/schemas/BauabschnittDto" } }
         },
-        "required": [
-          "abfragevariantenNr",
-          "bauabschnitte",
-          "gfWohnenSonderwohnformen",
-          "name",
-          "realisierungVon",
-          "weSonderwohnformen",
-          "wesentlicheRechtsgrundlage"
-        ]
+        "required": ["abfragevariantenNr", "gfWohnenSonderwohnformen", "name", "weSonderwohnformen"]
       },
       "AbfragevarianteBauleitplanverfahrenAngelegtDto": {
         "type": "object",
@@ -3864,8 +3885,7 @@
                 "BEBAUUNGSPLAN_ZUR_WOHNRAUMVERSORGUNG",
                 "FREIE_EINGABE"
               ]
-            },
-            "minItems": 1
+            }
           },
           "planartFreieEingabe": { "type": "string", "maxLength": 1000, "minLength": 0 },
           "realisierungVon": { "type": "integer", "format": "int32", "maximum": 2100, "minimum": 1900 },
@@ -3883,21 +3903,9 @@
           "weSeniorinnenWohnen": { "type": "integer", "format": "int32" },
           "weWeiteresNichtInfrastrukturrelevantesWohnen": { "type": "integer", "format": "int32" },
           "weAnmerkung": { "type": "string", "maxLength": 200, "minLength": 0 },
-          "bauabschnitte": {
-            "type": "array",
-            "items": { "$ref": "#/components/schemas/BauabschnittDto" },
-            "minItems": 1
-          }
+          "bauabschnitte": { "type": "array", "items": { "$ref": "#/components/schemas/BauabschnittDto" } }
         },
-        "required": [
-          "abfragevariantenNr",
-          "bauabschnitte",
-          "gfWohnenSonderwohnformen",
-          "name",
-          "planart",
-          "realisierungVon",
-          "weSonderwohnformen"
-        ]
+        "required": ["abfragevariantenNr", "gfWohnenSonderwohnformen", "name", "weSonderwohnformen"]
       },
       "AbfragevarianteWeiteresVerfahrenAngelegtDto": {
         "type": "object",
@@ -3928,8 +3936,7 @@
                 "BEBAUUNGSPLAN_ZUR_WOHNRAUMVERSORGUNG",
                 "BEFREIUNG"
               ]
-            },
-            "minItems": 1
+            }
           },
           "wesentlicheRechtsgrundlageFreieEingabe": { "type": "string", "maxLength": 1000, "minLength": 0 },
           "wesentlicheRechtsgrundlageAngabenZurBefreiung": { "type": "string", "maxLength": 1000, "minLength": 0 },
@@ -3954,14 +3961,7 @@
           "weAnmerkung": { "type": "string", "maxLength": 200, "minLength": 0 },
           "bauabschnitte": { "type": "array", "items": { "$ref": "#/components/schemas/BauabschnittDto" } }
         },
-        "required": [
-          "abfragevariantenNr",
-          "gfWohnenSonderwohnformen",
-          "name",
-          "realisierungVon",
-          "weSonderwohnformen",
-          "wesentlicheRechtsgrundlage"
-        ]
+        "required": ["abfragevariantenNr", "gfWohnenSonderwohnformen", "name", "weSonderwohnformen"]
       },
       "BauabschnittDto": {
         "type": "object",
@@ -4041,12 +4041,12 @@
                 "type": "array",
                 "items": { "$ref": "#/components/schemas/AbfragevarianteBaugenehmigungsverfahrenAngelegtDto" },
                 "maxItems": 5,
-                "minItems": 1
+                "minItems": 0
               }
             }
           }
         ],
-        "required": ["abfragevariantenBaugenehmigungsverfahren", "fristBearbeitung", "name", "verfahrensstand"]
+        "required": ["fristBearbeitung", "name", "verfahrensstand"]
       },
       "BauleitplanverfahrenAngelegtDto": {
         "allOf": [
@@ -4104,13 +4104,12 @@
                 "type": "array",
                 "items": { "$ref": "#/components/schemas/AbfragevarianteBauleitplanverfahrenAngelegtDto" },
                 "maxItems": 5,
-                "minItems": 1
+                "minItems": 0
               }
             }
           }
         ],
         "required": [
-          "abfragevariantenBauleitplanverfahren",
           "fristBearbeitung",
           "mitzeichnungBeschlussentwurf",
           "name",
@@ -4188,19 +4187,12 @@
                 "type": "array",
                 "items": { "$ref": "#/components/schemas/AbfragevarianteWeiteresVerfahrenAngelegtDto" },
                 "maxItems": 5,
-                "minItems": 1
+                "minItems": 0
               }
             }
           }
         ],
-        "required": [
-          "abfragevariantenWeiteresVerfahren",
-          "fristBearbeitung",
-          "mitzeichnungBeschlussentwurf",
-          "name",
-          "sobonRelevant",
-          "verfahrensstand"
-        ]
+        "required": ["fristBearbeitung", "mitzeichnungBeschlussentwurf", "name", "sobonRelevant", "verfahrensstand"]
       },
       "AbfrageDto": {
         "type": "object",
@@ -4862,8 +4854,7 @@
                 "BEBAUUNGSPLAN_ZUR_WOHNRAUMVERSORGUNG",
                 "BEFREIUNG"
               ]
-            },
-            "minItems": 1
+            }
           },
           "wesentlicheRechtsgrundlageFreieEingabe": { "type": "string", "maxLength": 1000, "minLength": 0 },
           "wesentlicheRechtsgrundlageAngabenZurBefreiung": { "type": "string", "maxLength": 1000, "minLength": 0 },
@@ -4885,11 +4876,7 @@
           "weSeniorinnenWohnen": { "type": "integer", "format": "int32" },
           "weWeiteresNichtInfrastrukturrelevantesWohnen": { "type": "integer", "format": "int32" },
           "weAnmerkung": { "type": "string", "maxLength": 200, "minLength": 0 },
-          "bauabschnitte": {
-            "type": "array",
-            "items": { "$ref": "#/components/schemas/BauabschnittDto" },
-            "minItems": 1
-          },
+          "bauabschnitte": { "type": "array", "items": { "$ref": "#/components/schemas/BauabschnittDto" } },
           "sobonOrientierungswertJahrPlanungsursaechlich": {
             "type": "string",
             "enum": [
@@ -4912,14 +4899,11 @@
         },
         "required": [
           "abfragevariantenNr",
-          "bauabschnitte",
           "gfWohnenSonderwohnformen",
           "name",
-          "realisierungVon",
           "sobonOrientierungswertJahrPlanungsursaechlich",
           "stammdatenGueltigAb",
-          "weSonderwohnformen",
-          "wesentlicheRechtsgrundlage"
+          "weSonderwohnformen"
         ]
       },
       "AbfragevarianteBauleitplanverfahrenSachbearbeitungStartBearbeitungDto": {
@@ -4977,8 +4961,7 @@
                 "BEBAUUNGSPLAN_ZUR_WOHNRAUMVERSORGUNG",
                 "FREIE_EINGABE"
               ]
-            },
-            "minItems": 1
+            }
           },
           "planartFreieEingabe": { "type": "string", "maxLength": 1000, "minLength": 0 },
           "realisierungVon": { "type": "integer", "format": "int32", "maximum": 2100, "minimum": 1900 },
@@ -4996,11 +4979,7 @@
           "weSeniorinnenWohnen": { "type": "integer", "format": "int32" },
           "weWeiteresNichtInfrastrukturrelevantesWohnen": { "type": "integer", "format": "int32" },
           "weAnmerkung": { "type": "string", "maxLength": 200, "minLength": 0 },
-          "bauabschnitte": {
-            "type": "array",
-            "items": { "$ref": "#/components/schemas/BauabschnittDto" },
-            "minItems": 1
-          },
+          "bauabschnitte": { "type": "array", "items": { "$ref": "#/components/schemas/BauabschnittDto" } },
           "sobonOrientierungswertJahrPlanungsursaechlich": {
             "type": "string",
             "enum": [
@@ -5024,11 +5003,8 @@
         },
         "required": [
           "abfragevariantenNr",
-          "bauabschnitte",
           "gfWohnenSonderwohnformen",
           "name",
-          "planart",
-          "realisierungVon",
           "sobonOrientierungswertJahrPlanungsursaechlich",
           "stammdatenGueltigAb",
           "weSonderwohnformen"
@@ -5095,8 +5071,7 @@
                 "BEBAUUNGSPLAN_ZUR_WOHNRAUMVERSORGUNG",
                 "BEFREIUNG"
               ]
-            },
-            "minItems": 1
+            }
           },
           "wesentlicheRechtsgrundlageFreieEingabe": { "type": "string", "maxLength": 1000, "minLength": 0 },
           "wesentlicheRechtsgrundlageAngabenZurBefreiung": { "type": "string", "maxLength": 1000, "minLength": 0 },
@@ -5145,11 +5120,9 @@
           "abfragevariantenNr",
           "gfWohnenSonderwohnformen",
           "name",
-          "realisierungVon",
           "sobonOrientierungswertJahrPlanungsursaechlich",
           "stammdatenGueltigAb",
-          "weSonderwohnformen",
-          "wesentlicheRechtsgrundlage"
+          "weSonderwohnformen"
         ]
       },
       "BaugenehmigungsverfahrenStartBearbeitungDto": {

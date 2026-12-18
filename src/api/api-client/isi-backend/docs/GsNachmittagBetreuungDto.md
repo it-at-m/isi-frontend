@@ -11,6 +11,7 @@ Name | Type
 `anzahlHortGruppen` | number
 `wohnungsnaheHortPlaetze` | number
 `einrichtungstraeger` | string
+`verteilungGrundschulsprengel` | [Array&lt;PlatzverteilungEintragDto&gt;](PlatzverteilungEintragDto.md)
 
 ## Example
 
@@ -24,6 +25,7 @@ const example = {
   "anzahlHortGruppen": null,
   "wohnungsnaheHortPlaetze": null,
   "einrichtungstraeger": null,
+  "verteilungGrundschulsprengel": null,
 } satisfies GsNachmittagBetreuungDto
 
 console.log(example)

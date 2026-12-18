@@ -23,6 +23,7 @@ Name | Type
 `integrationsplaetzeKinderkrippe` | number
 `belegungIntegrationsplaetzeKinderkrippe` | number
 `linkKePlus` | string
+`verteilungKitaplanungsbereiche` | [Array&lt;PlatzverteilungEintragDto&gt;](PlatzverteilungEintragDto.md)
 
 ## Example
 
@@ -48,6 +49,7 @@ const example = {
   "integrationsplaetzeKinderkrippe": null,
   "belegungIntegrationsplaetzeKinderkrippe": null,
   "linkKePlus": null,
+  "verteilungKitaplanungsbereiche": null,
 } satisfies KinderkrippeDto
 
 console.log(example)
