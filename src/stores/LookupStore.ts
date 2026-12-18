@@ -93,7 +93,7 @@ export const useLookupStore = defineStore("lookup", {
         this.setAnlassPlanung(lookupLists.anlassPlanung);
         this.setEinrichtungstraeger(lookupLists.einrichtungstraeger);
         this.setEinrichtungstraegerSchulen(lookupLists.einrichtungstraegerSchulen);
-        this.setEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder(
+        this.setEinrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort(
           lookupLists.einrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort,
         );
         this.setInfrastruktureinrichtungArt(lookupLists.infrastruktureinrichtungArt);

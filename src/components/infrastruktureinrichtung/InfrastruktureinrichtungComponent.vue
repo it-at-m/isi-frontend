@@ -149,14 +149,15 @@
           cols="12"
           md="3"
         >
-          <infrastruktureinrichtung-kitz-component
-            id="infrastruktureinrichtung_kitz_component"
+          <infrastruktureinrichtung-regionalhort-component
+            id="infrastruktureinrichtung_regionalhort_component"
             v-model="infrastruktureinrichtung"
             :is-editable="isEditable"
           />
         </v-col>
+        <!-- Auffüllen mit zusätzlicher leerer Spalte, damit die Checkboxen linksbündig angeordnet sind -->
         <v-col
-          v-if="!kitzVisible && !regionalhortVisible"
+          v-if="!kitzVisible || !regionalhortVisible"
           cols="12"
           md="3"
         >
@@ -201,6 +202,7 @@ import InfrastruktureinrichtungKibigWebIdComponent from "@/components/infrastruk
 import InfrastruktureinrichtungMiniKitaComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungMiniKitaComponent.vue";
 import InfrastruktureinrichtungKitzComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungKitzComponent.vue";
 import InfrastruktureinrichtungIntegrationseinrichtungComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungIntegrationseinrichtungComponent.vue";
+import InfrastruktureinrichtungRegionalhortComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungRegionalhortComponent.vue";
 import EinrichtungstraegerComponent from "@/components/infrastruktureinrichtung/EinrichtungstraegerComponent.vue";
 interface Props {
   isEditable?: boolean;
@@ -222,14 +224,18 @@ watch(
 
 const isEinrichtungstraegerRequired = computed(() => false);
 const einrichtungstraegerList = computed(() => lookupStore.einrichtungstraeger);
-const isKinderkrippeOrKindergartenOrHausFuerKinderHort = computed(
+const isKinderkrippeOrKindergartenOrHausFuerKinder = computed(
   () =>
     infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
       InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe ||
     infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
       InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten ||
     infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
-      InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder ||
+      InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder,
+);
+const isKinderkrippeOrKindergartenOrHausFuerKinderHort = computed(
+  () =>
+    isKinderkrippeOrKindergartenOrHausFuerKinder ||
     infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
       InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Hort,
 );
@@ -248,6 +254,6 @@ const einrichtungstraegerVisible = !isKinderkrippeOrKindergartenOrHausFuerKinder
 const sobonRelevantVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
 const muenchnerKitafoerderungVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
 const kibigWebIdVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
-const miniKitaVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
+const miniKitaVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
 const integrationseinrichtungVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
 </script>

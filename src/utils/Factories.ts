@@ -813,7 +813,7 @@ export function createHortDto(): HortDto {
     createdDateTime: undefined,
     lastModifiedDateTime: undefined,
     bearbeitendePerson: undefined,
-    infrastruktureinrichtungTyp: InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe,
+    infrastruktureinrichtungTyp: InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Hort,
     lfdNr: undefined,
     bauvorhaben: undefined,
     adresse: createAdresseDto(),
