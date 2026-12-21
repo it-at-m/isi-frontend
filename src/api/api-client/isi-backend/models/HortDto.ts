@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { PlatzverteilungEintragDto } from './PlatzverteilungEintragDto';
+import {
+    PlatzverteilungEintragDtoFromJSON,
+    PlatzverteilungEintragDtoFromJSONTyped,
+    PlatzverteilungEintragDtoToJSON,
+    PlatzverteilungEintragDtoToJSONTyped,
+} from './PlatzverteilungEintragDto';
 import type { InfrastruktureinrichtungDto } from './InfrastruktureinrichtungDto';
 import {
     InfrastruktureinrichtungDtoFromJSON,
@@ -130,6 +137,10 @@ export interface HortDto extends InfrastruktureinrichtungDto {
      * 
      */
     linkKePlus?: string;
+    /**
+     * 
+     */
+    verteilungGrundschulsprengel?: Array<PlatzverteilungEintragDto>;
 }
 
 
@@ -191,6 +202,7 @@ export function HortDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean): H
         'integrationsplaetzeHort': json['integrationsplaetzeHort'] == null ? undefined : json['integrationsplaetzeHort'],
         'belegungIntegrationsplaetzeHort': json['belegungIntegrationsplaetzeHort'] == null ? undefined : json['belegungIntegrationsplaetzeHort'],
         'linkKePlus': json['linkKePlus'] == null ? undefined : json['linkKePlus'],
+        'verteilungGrundschulsprengel': json['verteilungGrundschulsprengel'] == null ? undefined : ((json['verteilungGrundschulsprengel'] as Array<any>).map(PlatzverteilungEintragDtoFromJSON)),
     };
 }
 
@@ -229,6 +241,7 @@ export function HortDtoToJSONTyped(value?: HortDto | null, ignoreDiscriminator: 
         'integrationsplaetzeHort': value['integrationsplaetzeHort'],
         'belegungIntegrationsplaetzeHort': value['belegungIntegrationsplaetzeHort'],
         'linkKePlus': value['linkKePlus'],
+        'verteilungGrundschulsprengel': value['verteilungGrundschulsprengel'] == null ? undefined : ((value['verteilungGrundschulsprengel'] as Array<any>).map(PlatzverteilungEintragDtoToJSON)),
     };
 }
 

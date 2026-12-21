@@ -23,6 +23,7 @@ Name | Type
 `integrationsplaetzeHort` | number
 `belegungIntegrationsplaetzeHort` | number
 `linkKePlus` | string
+`verteilungGrundschulsprengel` | [Array&lt;PlatzverteilungEintragDto&gt;](PlatzverteilungEintragDto.md)
 
 ## Example
 
@@ -48,6 +49,7 @@ const example = {
   "integrationsplaetzeHort": null,
   "belegungIntegrationsplaetzeHort": null,
   "linkKePlus": null,
+  "verteilungGrundschulsprengel": null,
 } satisfies HortDto
 
 console.log(example)

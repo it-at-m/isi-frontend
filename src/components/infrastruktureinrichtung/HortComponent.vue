@@ -138,6 +138,16 @@
         />
       </v-row>
     </field-group-card>
+    <field-group-card card-title="Verteilung Hortplätze auf Grundschulsprengel">
+      <platzverteilung-component
+        v-model="hort.verteilungGrundschulsprengel"
+        :art="PlanungsbereichArt.Grundschulsprengel"
+        bezeichnung="der Hortplätze"
+        :eigener-planungsbereich="eigenerGrundschulsprengel(hort.verortung)"
+        :is-editable="isEditable"
+        id-prefix="infrastruktureinrichtung_hort_verteilung_grundschulsprengel"
+      />
+    </field-group-card>
   </div>
 </template>
 
@@ -146,6 +156,9 @@ import HortModel from "@/types/model/infrastruktureinrichtung/HortModel";
 import FieldGroupCard from "@/components/common/FieldGroupCard.vue";
 import NumField from "@/components/common/NumField.vue";
 import InfrastruktureinrichtungEinrichtungstraegerComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungEinrichtungstraegerComponent.vue";
+import { PlanungsbereichArt } from "@/stores/PlanungsbereichStore";
+import { eigenerGrundschulsprengel, eigenerKitaplanungsbereich } from "@/utils/Platzverteilung";
+import PlatzverteilungComponent from "@/components/infrastruktureinrichtung/PlatzverteilungComponent.vue";
 
 interface Props {
   isEditable: boolean;

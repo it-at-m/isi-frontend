@@ -28,6 +28,7 @@ import {
   KinderkrippeDto,
   KindergartenDto,
   HausFuerKinderDto,
+  HortDto,
   GsNachmittagBetreuungDto,
   SchuleDto,
   GrundschuleDto,
@@ -839,6 +840,7 @@ export function createHortDto(): HortDto {
     integrationsplaetzeHort: Number.NaN,
     belegungIntegrationsplaetzeHort: Number.NaN,
     linkKePlus: "",
+    verteilungGrundschulsprengel: [],
   };
 }
 

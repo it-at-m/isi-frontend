@@ -2920,7 +2920,11 @@
               "integrationsplaetzeHortKePlus": { "type": "integer", "format": "int32" },
               "integrationsplaetzeHort": { "type": "integer", "format": "int32" },
               "belegungIntegrationsplaetzeHort": { "type": "integer", "format": "int32" },
-              "linkKePlus": { "type": "string" }
+              "linkKePlus": { "type": "string" },
+              "verteilungGrundschulsprengel": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/PlatzverteilungEintragDto" }
+              }
             }
           }
         ],
