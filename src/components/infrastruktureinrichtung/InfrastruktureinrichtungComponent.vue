@@ -235,7 +235,7 @@ const isKinderkrippeOrKindergartenOrHausFuerKinder = computed(
 );
 const isKinderkrippeOrKindergartenOrHausFuerKinderHort = computed(
   () =>
-    isKinderkrippeOrKindergartenOrHausFuerKinder ||
+    isKinderkrippeOrKindergartenOrHausFuerKinder.value ||
     infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
       InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Hort,
 );

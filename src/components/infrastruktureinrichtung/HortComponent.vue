@@ -125,7 +125,7 @@
         >
           <num-field
             id="infrastruktureinrichtung_hort_belegung_integrationsplaetze_hort"
-            v-model="hort.belegungIntegrationsplaetzeKinderkrippe"
+            v-model="hort.belegungIntegrationsplaetzeHort"
             label="Belegung Integrationsplätze Hort"
             integer
             :readonly="!isEditable"
