@@ -46,6 +46,7 @@ import {
   SobonBerechnungDto,
   InfrastruktureinrichtungDtoAnlassPlanungEnum,
   KinderkrippeDtoEinrichtungstraegerEnum,
+  HortDtoEinrichtungstraegerEnum,
 } from "@/api/api-client/isi-backend";
 import {
   // dreiwertiges Boolean
@@ -824,7 +825,7 @@ export function createHortDto(): HortDto {
     fertigstellungsmonat: undefined,
     status: InfrastruktureinrichtungDtoStatusEnum.Unspecified,
     anlassPlanung: InfrastruktureinrichtungDtoAnlassPlanungEnum.Unspecified,
-    einrichtungstraeger: KinderkrippeDtoEinrichtungstraegerEnum.Unspecified,
+    einrichtungstraeger: HortDtoEinrichtungstraegerEnum.Unspecified,
     sobonRelevant: UncertainBoolean.Unspecified,
     muenchnerKitafoerderung: false,
     regionalhort: false,

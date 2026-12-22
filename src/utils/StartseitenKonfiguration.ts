@@ -28,7 +28,6 @@ export type Suchkriterien = Pick<
   | "selectKinderkrippe"
   | "selectMittelschule"
   | "selectNachbarschaftstreff"
-  | "selectNachbarschaftstreff"
   | "filterNurEigeneAbfragen"
   | "filterNurEigeneVorgaenge"
   | "filterNurEigeneInfrastruktureinrichtungen"

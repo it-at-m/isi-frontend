@@ -157,7 +157,7 @@
         </v-col>
         <!-- Auffüllen mit zusätzlicher leerer Spalte, damit die Checkboxen linksbündig angeordnet sind -->
         <v-col
-          v-if="!kitzVisible || !regionalhortVisible"
+          v-if="!kitzVisible"
           cols="12"
           md="3"
         >
