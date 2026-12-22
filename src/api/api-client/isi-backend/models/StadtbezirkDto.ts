@@ -38,14 +38,13 @@ export interface StadtbezirkDto {
     /**
      * 
      */
-    multiPolygon: MultiPolygonGeometryDto;
+    multiPolygon?: MultiPolygonGeometryDto;
 }
 
 /**
  * Check if a given object implements the StadtbezirkDto interface.
  */
 export function instanceOfStadtbezirkDto(value: object): value is StadtbezirkDto {
-    if (!('multiPolygon' in value) || value['multiPolygon'] === undefined) return false;
     return true;
 }
 
@@ -61,7 +60,7 @@ export function StadtbezirkDtoFromJSONTyped(json: any, ignoreDiscriminator: bool
         
         'nummer': json['nummer'] == null ? undefined : json['nummer'],
         'name': json['name'] == null ? undefined : json['name'],
-        'multiPolygon': MultiPolygonGeometryDtoFromJSON(json['multiPolygon']),
+        'multiPolygon': json['multiPolygon'] == null ? undefined : MultiPolygonGeometryDtoFromJSON(json['multiPolygon']),
     };
 }
 
