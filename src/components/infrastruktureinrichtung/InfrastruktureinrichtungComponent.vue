@@ -249,8 +249,8 @@ const regionalhortVisible = computed(
     infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
     InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Hort,
 );
+const einrichtungstraegerVisible = computed(() => !isKinderkrippeOrKindergartenOrHausFuerKinderHort.value);
 const fertigstellungsmonatVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
-const einrichtungstraegerVisible = !isKinderkrippeOrKindergartenOrHausFuerKinderHort;
 const sobonRelevantVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
 const muenchnerKitafoerderungVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
 const kibigWebIdVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
