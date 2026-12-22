@@ -15,6 +15,7 @@ Name | Type
 `selectGsNachmittagBetreuung` | boolean
 `selectHausFuerKinder` | boolean
 `selectHort` | boolean
+`selectTagesheim` | boolean
 `selectKindergarten` | boolean
 `selectKinderkrippe` | boolean
 `selectMittelschule` | boolean
@@ -56,6 +57,7 @@ const example = {
   "selectGsNachmittagBetreuung": null,
   "selectHausFuerKinder": null,
   "selectHort": null,
+  "selectTagesheim": null,
   "selectKindergarten": null,
   "selectKinderkrippe": null,
   "selectMittelschule": null,

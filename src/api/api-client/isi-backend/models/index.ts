@@ -102,6 +102,7 @@ export * from './StadtbezirkDto';
 export * from './StartseitenEinstellungDto';
 export * from './StatusAbfrage';
 export * from './SuchwortSuggestionsDto';
+export * from './TagesheimDto';
 export * from './TransitionDto';
 export * from './UncertainBoolean';
 export * from './UpdateInfrastruktureinrichtungRequest';

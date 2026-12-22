@@ -85,6 +85,7 @@ export const InfrastruktureinrichtungSearchResultDtoInfrastruktureinrichtungTypE
     Mittelschule: 'MITTELSCHULE',
     Nachbarschaftstreff: 'NACHBARSCHAFTSTREFF',
     Hort: 'HORT',
+    Tagesheim: 'TAGESHEIM',
 } as const;
 export type InfrastruktureinrichtungSearchResultDtoInfrastruktureinrichtungTypEnum = typeof InfrastruktureinrichtungSearchResultDtoInfrastruktureinrichtungTypEnum[keyof typeof InfrastruktureinrichtungSearchResultDtoInfrastruktureinrichtungTypEnum];
 

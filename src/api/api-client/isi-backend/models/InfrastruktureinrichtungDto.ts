@@ -50,6 +50,7 @@ import { type KindergartenDto, KindergartenDtoFromJSONTyped, KindergartenDtoToJS
 import { type KinderkrippeDto, KinderkrippeDtoFromJSONTyped, KinderkrippeDtoToJSON, KinderkrippeDtoToJSONTyped } from './KinderkrippeDto';
 import { type MittelschuleDto, MittelschuleDtoFromJSONTyped, MittelschuleDtoToJSON, MittelschuleDtoToJSONTyped } from './MittelschuleDto';
 import { type NachbarschaftstreffDto, NachbarschaftstreffDtoFromJSONTyped, NachbarschaftstreffDtoToJSON, NachbarschaftstreffDtoToJSONTyped } from './NachbarschaftstreffDto';
+import { type TagesheimDto, TagesheimDtoFromJSONTyped, TagesheimDtoToJSON, TagesheimDtoToJSONTyped } from './TagesheimDto';
 /**
  * InfrastruktureinrichtungDto
  * @export
@@ -144,6 +145,7 @@ export const InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum = {
     Mittelschule: 'MITTELSCHULE',
     Nachbarschaftstreff: 'NACHBARSCHAFTSTREFF',
     Hort: 'HORT',
+    Tagesheim: 'TAGESHEIM',
 } as const;
 export type InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum = typeof InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum[keyof typeof InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum];
 
@@ -218,6 +220,9 @@ export function InfrastruktureinrichtungDtoFromJSONTyped(json: any, ignoreDiscri
         if (json['infrastruktureinrichtungTyp'] === 'NACHBARSCHAFTSTREFF') {
             return NachbarschaftstreffDtoFromJSONTyped(json, ignoreDiscriminator);
         }
+        if (json['infrastruktureinrichtungTyp'] === 'TAGESHEIM') {
+            return TagesheimDtoFromJSONTyped(json, ignoreDiscriminator);
+        }
 
     }
     return {
@@ -270,6 +275,8 @@ export function InfrastruktureinrichtungDtoToJSONTyped(value?: Infrastruktureinr
                 return MittelschuleDtoToJSONTyped(value as MittelschuleDto, ignoreDiscriminator);
             case 'NACHBARSCHAFTSTREFF':
                 return NachbarschaftstreffDtoToJSONTyped(value as NachbarschaftstreffDto, ignoreDiscriminator);
+            case 'TAGESHEIM':
+                return TagesheimDtoToJSONTyped(value as TagesheimDto, ignoreDiscriminator);
             default:
                 return value;
         }

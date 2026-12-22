@@ -73,6 +73,10 @@ export interface SearchQueryDto {
     /**
      * 
      */
+    selectTagesheim: boolean;
+    /**
+     * 
+     */
     selectKindergarten: boolean;
     /**
      * 
@@ -235,6 +239,7 @@ export function instanceOfSearchQueryDto(value: object): value is SearchQueryDto
     if (!('selectGsNachmittagBetreuung' in value) || value['selectGsNachmittagBetreuung'] === undefined) return false;
     if (!('selectHausFuerKinder' in value) || value['selectHausFuerKinder'] === undefined) return false;
     if (!('selectHort' in value) || value['selectHort'] === undefined) return false;
+    if (!('selectTagesheim' in value) || value['selectTagesheim'] === undefined) return false;
     if (!('selectKindergarten' in value) || value['selectKindergarten'] === undefined) return false;
     if (!('selectKinderkrippe' in value) || value['selectKinderkrippe'] === undefined) return false;
     if (!('selectMittelschule' in value) || value['selectMittelschule'] === undefined) return false;
@@ -261,6 +266,7 @@ export function SearchQueryDtoFromJSONTyped(json: any, ignoreDiscriminator: bool
         'selectGsNachmittagBetreuung': json['selectGsNachmittagBetreuung'],
         'selectHausFuerKinder': json['selectHausFuerKinder'],
         'selectHort': json['selectHort'],
+        'selectTagesheim': json['selectTagesheim'],
         'selectKindergarten': json['selectKindergarten'],
         'selectKinderkrippe': json['selectKinderkrippe'],
         'selectMittelschule': json['selectMittelschule'],
@@ -308,6 +314,7 @@ export function SearchQueryDtoToJSONTyped(value?: SearchQueryDto | null, ignoreD
         'selectGsNachmittagBetreuung': value['selectGsNachmittagBetreuung'],
         'selectHausFuerKinder': value['selectHausFuerKinder'],
         'selectHort': value['selectHort'],
+        'selectTagesheim': value['selectTagesheim'],
         'selectKindergarten': value['selectKindergarten'],
         'selectKinderkrippe': value['selectKinderkrippe'],
         'selectMittelschule': value['selectMittelschule'],

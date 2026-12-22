@@ -427,7 +427,8 @@
                   { "$ref": "#/components/schemas/KindergartenDto" },
                   { "$ref": "#/components/schemas/KinderkrippeDto" },
                   { "$ref": "#/components/schemas/MittelschuleDto" },
-                  { "$ref": "#/components/schemas/NachbarschaftstreffDto" }
+                  { "$ref": "#/components/schemas/NachbarschaftstreffDto" },
+                  { "$ref": "#/components/schemas/TagesheimDto" }
                 ]
               }
             }
@@ -448,7 +449,8 @@
                     { "$ref": "#/components/schemas/KindergartenDto" },
                     { "$ref": "#/components/schemas/KinderkrippeDto" },
                     { "$ref": "#/components/schemas/MittelschuleDto" },
-                    { "$ref": "#/components/schemas/NachbarschaftstreffDto" }
+                    { "$ref": "#/components/schemas/NachbarschaftstreffDto" },
+                    { "$ref": "#/components/schemas/TagesheimDto" }
                   ]
                 }
               }
@@ -484,7 +486,8 @@
                   { "$ref": "#/components/schemas/KindergartenDto" },
                   { "$ref": "#/components/schemas/KinderkrippeDto" },
                   { "$ref": "#/components/schemas/MittelschuleDto" },
-                  { "$ref": "#/components/schemas/NachbarschaftstreffDto" }
+                  { "$ref": "#/components/schemas/NachbarschaftstreffDto" },
+                  { "$ref": "#/components/schemas/TagesheimDto" }
                 ]
               }
             }
@@ -505,7 +508,8 @@
                     { "$ref": "#/components/schemas/KindergartenDto" },
                     { "$ref": "#/components/schemas/KinderkrippeDto" },
                     { "$ref": "#/components/schemas/MittelschuleDto" },
-                    { "$ref": "#/components/schemas/NachbarschaftstreffDto" }
+                    { "$ref": "#/components/schemas/NachbarschaftstreffDto" },
+                    { "$ref": "#/components/schemas/TagesheimDto" }
                   ]
                 }
               }
@@ -539,7 +543,8 @@
                   { "$ref": "#/components/schemas/KindergartenDto" },
                   { "$ref": "#/components/schemas/KinderkrippeDto" },
                   { "$ref": "#/components/schemas/MittelschuleDto" },
-                  { "$ref": "#/components/schemas/NachbarschaftstreffDto" }
+                  { "$ref": "#/components/schemas/NachbarschaftstreffDto" },
+                  { "$ref": "#/components/schemas/TagesheimDto" }
                 ]
               }
             }
@@ -560,7 +565,8 @@
                     { "$ref": "#/components/schemas/KindergartenDto" },
                     { "$ref": "#/components/schemas/KinderkrippeDto" },
                     { "$ref": "#/components/schemas/MittelschuleDto" },
-                    { "$ref": "#/components/schemas/NachbarschaftstreffDto" }
+                    { "$ref": "#/components/schemas/NachbarschaftstreffDto" },
+                    { "$ref": "#/components/schemas/TagesheimDto" }
                   ]
                 }
               }
@@ -600,7 +606,8 @@
                   { "$ref": "#/components/schemas/KindergartenDto" },
                   { "$ref": "#/components/schemas/KinderkrippeDto" },
                   { "$ref": "#/components/schemas/MittelschuleDto" },
-                  { "$ref": "#/components/schemas/NachbarschaftstreffDto" }
+                  { "$ref": "#/components/schemas/NachbarschaftstreffDto" },
+                  { "$ref": "#/components/schemas/TagesheimDto" }
                 ]
               }
             }
@@ -621,7 +628,8 @@
                     { "$ref": "#/components/schemas/KindergartenDto" },
                     { "$ref": "#/components/schemas/KinderkrippeDto" },
                     { "$ref": "#/components/schemas/MittelschuleDto" },
-                    { "$ref": "#/components/schemas/NachbarschaftstreffDto" }
+                    { "$ref": "#/components/schemas/NachbarschaftstreffDto" },
+                    { "$ref": "#/components/schemas/TagesheimDto" }
                   ]
                 }
               }
@@ -659,7 +667,8 @@
                   { "$ref": "#/components/schemas/KindergartenDto" },
                   { "$ref": "#/components/schemas/KinderkrippeDto" },
                   { "$ref": "#/components/schemas/MittelschuleDto" },
-                  { "$ref": "#/components/schemas/NachbarschaftstreffDto" }
+                  { "$ref": "#/components/schemas/NachbarschaftstreffDto" },
+                  { "$ref": "#/components/schemas/TagesheimDto" }
                 ]
               }
             }
@@ -680,7 +689,8 @@
                     { "$ref": "#/components/schemas/KindergartenDto" },
                     { "$ref": "#/components/schemas/KinderkrippeDto" },
                     { "$ref": "#/components/schemas/MittelschuleDto" },
-                    { "$ref": "#/components/schemas/NachbarschaftstreffDto" }
+                    { "$ref": "#/components/schemas/NachbarschaftstreffDto" },
+                    { "$ref": "#/components/schemas/TagesheimDto" }
                   ]
                 }
               }
@@ -720,7 +730,8 @@
                   { "$ref": "#/components/schemas/KindergartenDto" },
                   { "$ref": "#/components/schemas/KinderkrippeDto" },
                   { "$ref": "#/components/schemas/MittelschuleDto" },
-                  { "$ref": "#/components/schemas/NachbarschaftstreffDto" }
+                  { "$ref": "#/components/schemas/NachbarschaftstreffDto" },
+                  { "$ref": "#/components/schemas/TagesheimDto" }
                 ]
               }
             }
@@ -741,7 +752,8 @@
                     { "$ref": "#/components/schemas/KindergartenDto" },
                     { "$ref": "#/components/schemas/KinderkrippeDto" },
                     { "$ref": "#/components/schemas/MittelschuleDto" },
-                    { "$ref": "#/components/schemas/NachbarschaftstreffDto" }
+                    { "$ref": "#/components/schemas/NachbarschaftstreffDto" },
+                    { "$ref": "#/components/schemas/TagesheimDto" }
                   ]
                 }
               }
@@ -1907,7 +1919,8 @@
                     { "$ref": "#/components/schemas/KindergartenDto" },
                     { "$ref": "#/components/schemas/KinderkrippeDto" },
                     { "$ref": "#/components/schemas/MittelschuleDto" },
-                    { "$ref": "#/components/schemas/NachbarschaftstreffDto" }
+                    { "$ref": "#/components/schemas/NachbarschaftstreffDto" },
+                    { "$ref": "#/components/schemas/TagesheimDto" }
                   ]
                 }
               }
@@ -2943,7 +2956,8 @@
             "KINDERKRIPPE": "#/components/schemas/KinderkrippeDto",
             "MITTELSCHULE": "#/components/schemas/MittelschuleDto",
             "NACHBARSCHAFTSTREFF": "#/components/schemas/NachbarschaftstreffDto",
-            "HORT": "#/components/schemas/HortDto"
+            "HORT": "#/components/schemas/HortDto",
+            "TAGESHEIM": "#/components/schemas/TagesheimDto"
           }
         },
         "properties": {
@@ -2967,7 +2981,8 @@
               "GRUNDSCHULE",
               "MITTELSCHULE",
               "NACHBARSCHAFTSTREFF",
-              "HORT"
+              "HORT",
+              "TAGESHEIM"
             ]
           },
           "lfdNr": { "type": "integer", "format": "int64" },
@@ -3192,6 +3207,43 @@
           "multiPolygon": { "$ref": "#/components/schemas/MultiPolygonGeometryDto" }
         }
       },
+      "TagesheimDto": {
+        "allOf": [
+          { "$ref": "#/components/schemas/InfrastruktureinrichtungDto" },
+          {
+            "type": "object",
+            "properties": {
+              "einrichtungstraeger": {
+                "type": "string",
+                "enum": [
+                  "UNSPECIFIED",
+                  "STAEDTISCHE_EINRICHTUNG",
+                  "EINRICHTUNG_BETRIEBSTRAEGERSCHAFT",
+                  "FREIE_GEMEINNUETZIGE_SONSTIGE",
+                  "EINRICHTUNG_GESAMTSTAEDTISCH",
+                  "ELTERN_KIND_INITIATIVE",
+                  "STAATLICHE_EINRICHTUNG",
+                  "PRIVATE_TRAEGERSCHAFT",
+                  "KIRCHLICHE_TRAEGERSCHAFT"
+                ]
+              },
+              "fertigstellungsmonat": { "type": "integer", "format": "int32", "maximum": 12, "minimum": 1 },
+              "integrationseinrichtung": { "type": "boolean" },
+              "gesamtplaetzeNachBE": { "type": "integer", "format": "int32" },
+              "tagesheimplaetzeNachBE": { "type": "integer", "format": "int32" },
+              "belegungTagesheimplaetze": { "type": "integer", "format": "int32" },
+              "ueberregionaleTagesheimplaetze": { "type": "integer", "format": "int32" },
+              "sollBelegungTagesheimplaetzeKePlus": { "type": "integer", "format": "int32" },
+              "sollBelegungTagesheimplaetze": { "type": "integer", "format": "int32" },
+              "integrationsplaetzeTagesheimKePlus": { "type": "integer", "format": "int32" },
+              "integrationsplaetzeTagesheim": { "type": "integer", "format": "int32" },
+              "belegungIntegrationsplaetzeTagesheim": { "type": "integer", "format": "int32" },
+              "linkKePlus": { "type": "string" }
+            }
+          }
+        ],
+        "required": ["anlassPlanung", "nameEinrichtung", "status"]
+      },
       "UtmDto": {
         "type": "object",
         "properties": {
@@ -3398,6 +3450,7 @@
           "selectGsNachmittagBetreuung": { "type": "boolean" },
           "selectHausFuerKinder": { "type": "boolean" },
           "selectHort": { "type": "boolean" },
+          "selectTagesheim": { "type": "boolean" },
           "selectKindergarten": { "type": "boolean" },
           "selectKinderkrippe": { "type": "boolean" },
           "selectMittelschule": { "type": "boolean" },
@@ -3482,6 +3535,7 @@
           "selectKinderkrippe",
           "selectMittelschule",
           "selectNachbarschaftstreff",
+          "selectTagesheim",
           "selectWeiteresVerfahren"
         ]
       },
@@ -3501,6 +3555,7 @@
           "selectGsNachmittagBetreuung": { "type": "boolean" },
           "selectHausFuerKinder": { "type": "boolean" },
           "selectHort": { "type": "boolean" },
+          "selectTagesheim": { "type": "boolean" },
           "selectKindergarten": { "type": "boolean" },
           "selectKinderkrippe": { "type": "boolean" },
           "selectMittelschule": { "type": "boolean" },
@@ -3590,6 +3645,7 @@
           "selectKinderkrippe",
           "selectMittelschule",
           "selectNachbarschaftstreff",
+          "selectTagesheim",
           "selectWeiteresVerfahren",
           "sortBy",
           "sortOrder"
@@ -3704,7 +3760,8 @@
                   "GRUNDSCHULE",
                   "MITTELSCHULE",
                   "NACHBARSCHAFTSTREFF",
-                  "HORT"
+                  "HORT",
+                  "TAGESHEIM"
                 ]
               },
               "status": {
@@ -4677,7 +4734,8 @@
               "GRUNDSCHULE",
               "MITTELSCHULE",
               "NACHBARSCHAFTSTREFF",
-              "HORT"
+              "HORT",
+              "TAGESHEIM"
             ]
           },
           "anzahlKinderkrippengruppen": { "type": "integer", "format": "int32" },

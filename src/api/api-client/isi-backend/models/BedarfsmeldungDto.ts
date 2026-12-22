@@ -75,6 +75,7 @@ export const BedarfsmeldungDtoInfrastruktureinrichtungTypEnum = {
     Mittelschule: 'MITTELSCHULE',
     Nachbarschaftstreff: 'NACHBARSCHAFTSTREFF',
     Hort: 'HORT',
+    Tagesheim: 'TAGESHEIM',
 } as const;
 export type BedarfsmeldungDtoInfrastruktureinrichtungTypEnum = typeof BedarfsmeldungDtoInfrastruktureinrichtungTypEnum[keyof typeof BedarfsmeldungDtoInfrastruktureinrichtungTypEnum];
 

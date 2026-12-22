@@ -68,6 +68,14 @@ Name | Type
 `regionalhort` | boolean
 `kooperation` | string
 `kooperationFreieEingabe` | string
+`tagesheimplaetzeNachBE` | number
+`belegungTagesheimplaetze` | number
+`ueberregionaleTagesheimplaetze` | number
+`sollBelegungTagesheimplaetzeKePlus` | number
+`sollBelegungTagesheimplaetze` | number
+`integrationsplaetzeTagesheimKePlus` | number
+`integrationsplaetzeTagesheim` | number
+`belegungIntegrationsplaetzeTagesheim` | number
 
 ## Example
 
@@ -138,6 +146,14 @@ const example = {
   "regionalhort": null,
   "kooperation": null,
   "kooperationFreieEingabe": null,
+  "tagesheimplaetzeNachBE": null,
+  "belegungTagesheimplaetze": null,
+  "ueberregionaleTagesheimplaetze": null,
+  "sollBelegungTagesheimplaetzeKePlus": null,
+  "sollBelegungTagesheimplaetze": null,
+  "integrationsplaetzeTagesheimKePlus": null,
+  "integrationsplaetzeTagesheim": null,
+  "belegungIntegrationsplaetzeTagesheim": null,
 } satisfies UpdateInfrastruktureinrichtungRequest
 
 console.log(example)
