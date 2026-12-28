@@ -18,6 +18,7 @@ const INFRASTRUKTUREINRICHTUNGEN = [
   "selectGsNachmittagBetreuung",
   "selectHausFuerKinder",
   "selectHort",
+  "selectTagesheim",
   "selectKindergarten",
   "selectKinderkrippe",
   "selectMittelschule",

@@ -258,6 +258,23 @@
           >
             <template #activator="{ props: activatorProps }">
               <v-checkbox
+                v-model="searchQueryAndSorting.selectTagesheim"
+                :label="'Tagesheim'"
+                color="grey-darken-1"
+                hide-details
+                density="compact"
+                v-bind="activatorProps"
+              />
+            </template>
+            <span> Die Tagesheime werden in die Suche miteinbezogen. </span>
+          </v-tooltip>
+          <v-tooltip
+            location="top"
+            offset="20"
+            open-delay="500"
+          >
+            <template #activator="{ props: activatorProps }">
+              <v-checkbox
                 v-model="searchQueryAndSorting.selectNachbarschaftstreff"
                 :label="'Nachbarschaftstreff'"
                 color="grey-darken-1"
@@ -349,6 +366,7 @@ function selectAll(): void {
   searchQueryAndSorting.value.selectGsNachmittagBetreuung = true;
   searchQueryAndSorting.value.selectHausFuerKinder = true;
   searchQueryAndSorting.value.selectHort = true;
+  searchQueryAndSorting.value.selectTagesheim = true;
   searchQueryAndSorting.value.selectKinderkrippe = true;
   searchQueryAndSorting.value.selectKindergarten = true;
   searchQueryAndSorting.value.selectMittelschule = true;
@@ -364,6 +382,7 @@ function deselectAll() {
   searchQueryAndSorting.value.selectGsNachmittagBetreuung = false;
   searchQueryAndSorting.value.selectHausFuerKinder = false;
   searchQueryAndSorting.value.selectHort = false;
+  searchQueryAndSorting.value.selectTagesheim = false;
   searchQueryAndSorting.value.selectKinderkrippe = false;
   searchQueryAndSorting.value.selectKindergarten = false;
   searchQueryAndSorting.value.selectMittelschule = false;

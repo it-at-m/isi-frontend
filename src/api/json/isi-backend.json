@@ -5671,6 +5671,7 @@
           "artBaulicheNutzungBauvorhaben": { "$ref": "#/components/schemas/LookupListDto" },
           "statusInfrastruktureinrichtung": { "$ref": "#/components/schemas/LookupListDto" },
           "anlassPlanung": { "$ref": "#/components/schemas/LookupListDto" },
+          "anlassPlanungTagesheim": { "$ref": "#/components/schemas/LookupListDto" },
           "einrichtungstraeger": { "$ref": "#/components/schemas/LookupListDto" },
           "einrichtungstraegerSchulen": { "$ref": "#/components/schemas/LookupListDto" },
           "einrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort": {

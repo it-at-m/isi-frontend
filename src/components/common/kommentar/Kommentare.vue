@@ -143,6 +143,7 @@ async function saveKommentar(
           case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten:
           case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder:
           case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Hort:
+          case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Tagesheim:
             savedKommentar =
               await kommentarApi.createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(kommentar);
             break;
@@ -169,6 +170,7 @@ async function saveKommentar(
           case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten:
           case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder:
           case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Hort:
+          case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Tagesheim:
             savedKommentar =
               await kommentarApi.updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(kommentar);
             break;

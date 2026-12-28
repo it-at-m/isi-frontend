@@ -16,6 +16,7 @@ import KinderkrippeModel from "@/types/model/infrastruktureinrichtung/Kinderkrip
 import KindergartenModel from "@/types/model/infrastruktureinrichtung/KindergartenModel";
 import HausFuerKinderModel from "@/types/model/infrastruktureinrichtung/HausFuerKinderModel";
 import HortModel from "@/types/model/infrastruktureinrichtung/HortModel";
+import TagesheimModel from "@/types/model/infrastruktureinrichtung/TagesheimModel";
 import { useSaveLeave } from "@/composables/SaveLeave";
 
 interface Props {
@@ -27,7 +28,9 @@ withDefaults(defineProps<Props>(), {
 });
 
 const { formChanged } = useSaveLeave();
-const infrastruktureinrichtung = defineModel<KinderkrippeModel | KindergartenModel | HausFuerKinderModel | HortModel>({
+const infrastruktureinrichtung = defineModel<
+  KinderkrippeModel | KindergartenModel | HausFuerKinderModel | HortModel | TagesheimModel
+>({
   required: true,
 });
 </script>

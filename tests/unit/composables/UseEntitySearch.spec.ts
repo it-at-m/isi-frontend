@@ -31,6 +31,7 @@ function setzeKeineEntitaetMarkiert(): void {
   model.selectGsNachmittagBetreuung = false;
   model.selectHausFuerKinder = false;
   model.selectHort = false;
+  model.selectTagesheim = false;
   model.selectKindergarten = false;
   model.selectKinderkrippe = false;
   model.selectMittelschule = false;

@@ -24,6 +24,7 @@ export type Suchkriterien = Pick<
   | "selectGsNachmittagBetreuung"
   | "selectHausFuerKinder"
   | "selectHort"
+  | "selectTagesheim"
   | "selectKindergarten"
   | "selectKinderkrippe"
   | "selectMittelschule"
@@ -72,6 +73,7 @@ const KEINE_OBJEKTE: Suchkriterien = {
   selectGsNachmittagBetreuung: false,
   selectHausFuerKinder: false,
   selectHort: false,
+  selectTagesheim: false,
   selectKindergarten: false,
   selectKinderkrippe: false,
   selectMittelschule: false,
@@ -96,6 +98,7 @@ const INFRASTRUKTUREINRICHTUNGEN: Suchkriterien = {
   selectGsNachmittagBetreuung: true,
   selectHausFuerKinder: true,
   selectHort: true,
+  selectTagesheim: true,
   selectKindergarten: true,
   selectKinderkrippe: true,
   selectMittelschule: true,
@@ -109,6 +112,7 @@ const ALLE_OBJEKTE: Suchkriterien = {
   selectGsNachmittagBetreuung: true,
   selectHausFuerKinder: true,
   selectHort: true,
+  selectTagesheim: true,
   selectKindergarten: true,
   selectKinderkrippe: true,
   selectMittelschule: true,

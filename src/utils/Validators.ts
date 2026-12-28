@@ -16,12 +16,14 @@ import {
   KindergartenDto,
   HausFuerKinderDto,
   HortDto,
+  TagesheimDto,
   GsNachmittagBetreuungDto,
   KommentarBauvorhabenDto,
   KommentarInfrastruktureinrichtungDto,
   MittelschuleDto,
   NachbarschaftstreffDto,
   SobonBerechnungDtoSobonOrientierungswertJahrSobonUrsaechlichEnum,
+  TagesheimDtoEinrichtungstraegerEnum,
 } from "@/api/api-client/isi-backend";
 import {
   AbfrageDtoArtAbfrageEnum,
@@ -587,6 +589,17 @@ export function findFaultInHortForSave(hort: HortDto): string | null {
       (_.isNil(hort.sobonRelevant) || hort.sobonRelevant === UncertainBoolean.Unspecified)
     ) {
       validationMessage = "Bitte angeben, ob die Einrichtung SoBoN-relevant ist";
+    }
+  }
+  return validationMessage;
+}
+
+export function findFaultInTagesheimForSave(tagesheim: TagesheimDto): string | null {
+  let validationMessage: string | null;
+  validationMessage = findFaultInInfrastruktureinrichtung(tagesheim);
+  if (_.isNil(validationMessage)) {
+    if (tagesheim.einrichtungstraeger !== TagesheimDtoEinrichtungstraegerEnum.StaedtischeEinrichtung) {
+      validationMessage = "Die Art des Einrichtungsträgers muss eine städtische Einrichtung sein";
     }
   }
   return validationMessage;

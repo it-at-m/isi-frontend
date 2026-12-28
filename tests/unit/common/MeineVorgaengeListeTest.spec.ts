@@ -63,6 +63,7 @@ describe("MeineVorgaengeListeTest.spec.ts", () => {
       expect(query.selectGsNachmittagBetreuung).toBe(false);
       expect(query.selectHausFuerKinder).toBe(false);
       expect(query.selectHort).toBe(false);
+      expect(query.selectTagesheim).toBe(false);
       expect(query.selectKindergarten).toBe(false);
       expect(query.selectKinderkrippe).toBe(false);
       expect(query.selectMittelschule).toBe(false);
