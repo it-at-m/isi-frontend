@@ -14,7 +14,7 @@
       "re2js": "2.10.0"
     },
     "markdownlint-cli": {
-      "minimatch": "11.0.12"
+      "minimatch": "11.0.25"
     }
   },
   "name": "refarch-templates-docs",
