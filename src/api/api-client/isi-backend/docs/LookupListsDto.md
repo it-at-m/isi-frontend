@@ -24,6 +24,7 @@ Name | Type
 `artBaulicheNutzungBauvorhaben` | [LookupListDto](LookupListDto.md)
 `statusInfrastruktureinrichtung` | [LookupListDto](LookupListDto.md)
 `anlassPlanung` | [LookupListDto](LookupListDto.md)
+`anlassPlanungTagesheim` | [LookupListDto](LookupListDto.md)
 `einrichtungstraeger` | [LookupListDto](LookupListDto.md)
 `einrichtungstraegerSchulen` | [LookupListDto](LookupListDto.md)
 `einrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort` | [LookupListDto](LookupListDto.md)
@@ -60,6 +61,7 @@ const example = {
   "artBaulicheNutzungBauvorhaben": null,
   "statusInfrastruktureinrichtung": null,
   "anlassPlanung": null,
+  "anlassPlanungTagesheim": null,
   "einrichtungstraeger": null,
   "einrichtungstraegerSchulen": null,
   "einrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort": null,

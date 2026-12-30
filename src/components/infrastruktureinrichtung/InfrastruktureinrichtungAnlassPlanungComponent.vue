@@ -6,28 +6,39 @@
     variant="underlined"
     item-value="key"
     item-title="value"
-    :disabled="!isEditable"
+    :disabled="!props.isEditable"
     @update:model-value="formChanged"
   >
-    <template #label>Anlass der Planung <span class="text-secondary"></span></template>
+    <template #label> Anlass der Planung </template>
   </v-select>
 </template>
 
 <script setup lang="ts">
-import InfrastruktureinrichtungModel from "@/types/model/infrastruktureinrichtung/InfrastruktureinrichtungModel";
+import { computed } from "vue";
+import type InfrastruktureinrichtungModel from "@/types/model/infrastruktureinrichtung/InfrastruktureinrichtungModel";
 import { useSaveLeave } from "@/composables/SaveLeave";
 import { useLookupStore } from "@/stores/LookupStore";
-import { computed } from "vue";
+import { InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum } from "@/api/api-client/isi-backend";
 
 interface Props {
   isEditable?: boolean;
 }
 
-withDefaults(defineProps<Props>(), { isEditable: false });
+const props = withDefaults(defineProps<Props>(), {
+  isEditable: false,
+});
+
+const infrastruktureinrichtung = defineModel<InfrastruktureinrichtungModel>({
+  required: true,
+});
 
 const lookupStore = useLookupStore();
-const anlassPlanungList = computed(() => lookupStore.anlassPlanung);
-
 const { formChanged } = useSaveLeave();
-const infrastruktureinrichtung = defineModel<InfrastruktureinrichtungModel>({ required: true });
+
+const anlassPlanungList = computed(() =>
+  infrastruktureinrichtung.value.infrastruktureinrichtungTyp ===
+  InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Tagesheim
+    ? lookupStore.anlassPlanungTagesheim
+    : lookupStore.anlassPlanung,
+);
 </script>

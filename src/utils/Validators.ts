@@ -16,12 +16,14 @@ import {
   KindergartenDto,
   HausFuerKinderDto,
   HortDto,
+  TagesheimDto,
   GsNachmittagBetreuungDto,
   KommentarBauvorhabenDto,
   KommentarInfrastruktureinrichtungDto,
   MittelschuleDto,
   NachbarschaftstreffDto,
   SobonBerechnungDtoSobonOrientierungswertJahrSobonUrsaechlichEnum,
+  TagesheimDtoEinrichtungstraegerEnum,
 } from "@/api/api-client/isi-backend";
 import {
   AbfrageDtoArtAbfrageEnum,
@@ -59,6 +61,11 @@ import type { AnyAbfrageModel, AnyAbfragevarianteDto, AnyAbfragevarianteModel } 
 import { JAHR_FOERDERART_SEPERATOR, sumWohneinheitenOfBauratendateiInput } from "@/utils/BauratendateiUtils";
 import { isAdresseEmpty } from "@/utils/AdresseUtil";
 import { findFaultInPlatzverteilung } from "@/utils/Platzverteilung";
+import { useLookupStore } from "@/stores/LookupStore";
+
+function getLookupStore() {
+  return useLookupStore();
+}
 
 /**
  * Prüft die komplette Abfrage vor dem Speichern
@@ -587,6 +594,22 @@ export function findFaultInHortForSave(hort: HortDto): string | null {
       (_.isNil(hort.sobonRelevant) || hort.sobonRelevant === UncertainBoolean.Unspecified)
     ) {
       validationMessage = "Bitte angeben, ob die Einrichtung SoBoN-relevant ist";
+    }
+  }
+  return validationMessage;
+}
+
+export function findFaultInTagesheimForSave(tagesheim: TagesheimDto): string | null {
+  let validationMessage: string | null;
+  validationMessage = findFaultInInfrastruktureinrichtung(tagesheim);
+  if (_.isNil(validationMessage)) {
+    if (tagesheim.einrichtungstraeger !== TagesheimDtoEinrichtungstraegerEnum.StaedtischeEinrichtung) {
+      validationMessage = "Die Art des Einrichtungsträgers muss eine städtische Einrichtung sein";
+    }
+  }
+  if (_.isNil(validationMessage)) {
+    if (!getLookupStore().anlassPlanungTagesheim.some((entry) => entry.key === tagesheim.anlassPlanung)) {
+      validationMessage = "Der Anlass der Planung ist ungültig.";
     }
   }
   return validationMessage;

@@ -69,13 +69,20 @@ import {
     NachbarschaftstreffDtoFromJSONTyped,
     NachbarschaftstreffDtoToJSON,
 } from './NachbarschaftstreffDto';
+import type { TagesheimDto } from './TagesheimDto';
+import {
+    instanceOfTagesheimDto,
+    TagesheimDtoFromJSON,
+    TagesheimDtoFromJSONTyped,
+    TagesheimDtoToJSON,
+} from './TagesheimDto';
 
 /**
  * @type UpdateInfrastruktureinrichtungRequest
  * 
  * @export
  */
-export type UpdateInfrastruktureinrichtungRequest = GrundschuleDto | GsNachmittagBetreuungDto | HausFuerKinderDto | HortDto | KindergartenDto | KinderkrippeDto | MittelschuleDto | NachbarschaftstreffDto;
+export type UpdateInfrastruktureinrichtungRequest = GrundschuleDto | GsNachmittagBetreuungDto | HausFuerKinderDto | HortDto | KindergartenDto | KinderkrippeDto | MittelschuleDto | NachbarschaftstreffDto | TagesheimDto;
 
 export function UpdateInfrastruktureinrichtungRequestFromJSON(json: any): UpdateInfrastruktureinrichtungRequest {
     return UpdateInfrastruktureinrichtungRequestFromJSONTyped(json, false);
@@ -111,6 +118,9 @@ export function UpdateInfrastruktureinrichtungRequestFromJSONTyped(json: any, ig
     }
     if (instanceOfNachbarschaftstreffDto(json)) {
         return NachbarschaftstreffDtoFromJSONTyped(json, true);
+    }
+    if (instanceOfTagesheimDto(json)) {
+        return TagesheimDtoFromJSONTyped(json, true);
     }
     return {} as any;
 }
@@ -149,6 +159,9 @@ export function UpdateInfrastruktureinrichtungRequestToJSONTyped(value?: UpdateI
     }
     if (instanceOfNachbarschaftstreffDto(value)) {
         return NachbarschaftstreffDtoToJSON(value as NachbarschaftstreffDto);
+    }
+    if (instanceOfTagesheimDto(value)) {
+        return TagesheimDtoToJSON(value as TagesheimDto);
     }
     return {};
 }

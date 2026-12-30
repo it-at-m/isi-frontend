@@ -320,6 +320,7 @@ function suggest(query: string): void {
       selectGsNachmittagBetreuung: searchQueryForEntitiesDto.selectGsNachmittagBetreuung,
       selectHausFuerKinder: searchQueryForEntitiesDto.selectHausFuerKinder,
       selectHort: searchQueryForEntitiesDto.selectHort,
+      selectTagesheim: searchQueryForEntitiesDto.selectTagesheim,
       selectKindergarten: searchQueryForEntitiesDto.selectKindergarten,
       selectKinderkrippe: searchQueryForEntitiesDto.selectKinderkrippe,
       selectMittelschule: searchQueryForEntitiesDto.selectMittelschule,

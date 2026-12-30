@@ -22,6 +22,7 @@ interface State {
   artBaulicheNutzungBauvorhaben: LookupEntryDto[];
   statusInfrastruktureinrichtung: LookupEntryDto[];
   anlassPlanung: LookupEntryDto[];
+  anlassPlanungTagesheim: LookupEntryDto[];
   einrichtungstraeger: LookupEntryDto[];
   einrichtungstraegerSchulen: LookupEntryDto[];
   einrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort: LookupEntryDto[];
@@ -55,6 +56,7 @@ export const useLookupStore = defineStore("lookup", {
       artBaulicheNutzungBauvorhaben: [],
       statusInfrastruktureinrichtung: [],
       anlassPlanung: [],
+      anlassPlanungTagesheim: [],
       einrichtungstraeger: [],
       einrichtungstraegerSchulen: [],
       einrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort: [],
@@ -91,6 +93,7 @@ export const useLookupStore = defineStore("lookup", {
         this.setArtBaulicheNutzungBauvorhaben(lookupLists.artBaulicheNutzungBauvorhaben);
         this.setStatusInfrastruktureinrichtung(lookupLists.statusInfrastruktureinrichtung);
         this.setAnlassPlanung(lookupLists.anlassPlanung);
+        this.setAnlassPlanungTagesheim(lookupLists.anlassPlanungTagesheim);
         this.setEinrichtungstraeger(lookupLists.einrichtungstraeger);
         this.setEinrichtungstraegerSchulen(lookupLists.einrichtungstraegerSchulen);
         this.setEinrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort(
@@ -186,6 +189,11 @@ export const useLookupStore = defineStore("lookup", {
     },
     setAnlassPlanung(payload: LookupListDto | undefined): void {
       !_.isNil(payload) && !_.isNil(payload.list) ? (this.anlassPlanung = payload?.list) : (this.anlassPlanung = []);
+    },
+    setAnlassPlanungTagesheim(payload: LookupListDto | undefined): void {
+      !_.isNil(payload) && !_.isNil(payload.list)
+        ? (this.anlassPlanungTagesheim = payload?.list)
+        : (this.anlassPlanungTagesheim = []);
     },
     setEinrichtungstraeger(payload: LookupListDto | undefined): void {
       !_.isNil(payload) && !_.isNil(payload.list)

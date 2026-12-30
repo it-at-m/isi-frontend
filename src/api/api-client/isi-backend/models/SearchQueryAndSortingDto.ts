@@ -73,6 +73,10 @@ export interface SearchQueryAndSortingDto {
     /**
      * 
      */
+    selectTagesheim: boolean;
+    /**
+     * 
+     */
     selectKindergarten: boolean;
     /**
      * 
@@ -263,6 +267,7 @@ export function instanceOfSearchQueryAndSortingDto(value: object): value is Sear
     if (!('selectGsNachmittagBetreuung' in value) || value['selectGsNachmittagBetreuung'] === undefined) return false;
     if (!('selectHausFuerKinder' in value) || value['selectHausFuerKinder'] === undefined) return false;
     if (!('selectHort' in value) || value['selectHort'] === undefined) return false;
+    if (!('selectTagesheim' in value) || value['selectTagesheim'] === undefined) return false;
     if (!('selectKindergarten' in value) || value['selectKindergarten'] === undefined) return false;
     if (!('selectKinderkrippe' in value) || value['selectKinderkrippe'] === undefined) return false;
     if (!('selectMittelschule' in value) || value['selectMittelschule'] === undefined) return false;
@@ -291,6 +296,7 @@ export function SearchQueryAndSortingDtoFromJSONTyped(json: any, ignoreDiscrimin
         'selectGsNachmittagBetreuung': json['selectGsNachmittagBetreuung'],
         'selectHausFuerKinder': json['selectHausFuerKinder'],
         'selectHort': json['selectHort'],
+        'selectTagesheim': json['selectTagesheim'],
         'selectKindergarten': json['selectKindergarten'],
         'selectKinderkrippe': json['selectKinderkrippe'],
         'selectMittelschule': json['selectMittelschule'],
@@ -340,6 +346,7 @@ export function SearchQueryAndSortingDtoToJSONTyped(value?: SearchQueryAndSortin
         'selectGsNachmittagBetreuung': value['selectGsNachmittagBetreuung'],
         'selectHausFuerKinder': value['selectHausFuerKinder'],
         'selectHort': value['selectHort'],
+        'selectTagesheim': value['selectTagesheim'],
         'selectKindergarten': value['selectKindergarten'],
         'selectKinderkrippe': value['selectKinderkrippe'],
         'selectMittelschule': value['selectMittelschule'],

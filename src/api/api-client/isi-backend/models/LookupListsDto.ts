@@ -109,6 +109,10 @@ export interface LookupListsDto {
     /**
      * 
      */
+    anlassPlanungTagesheim?: LookupListDto;
+    /**
+     * 
+     */
     einrichtungstraeger?: LookupListDto;
     /**
      * 
@@ -183,6 +187,7 @@ export function LookupListsDtoFromJSONTyped(json: any, ignoreDiscriminator: bool
         'artBaulicheNutzungBauvorhaben': json['artBaulicheNutzungBauvorhaben'] == null ? undefined : LookupListDtoFromJSON(json['artBaulicheNutzungBauvorhaben']),
         'statusInfrastruktureinrichtung': json['statusInfrastruktureinrichtung'] == null ? undefined : LookupListDtoFromJSON(json['statusInfrastruktureinrichtung']),
         'anlassPlanung': json['anlassPlanung'] == null ? undefined : LookupListDtoFromJSON(json['anlassPlanung']),
+        'anlassPlanungTagesheim': json['anlassPlanungTagesheim'] == null ? undefined : LookupListDtoFromJSON(json['anlassPlanungTagesheim']),
         'einrichtungstraeger': json['einrichtungstraeger'] == null ? undefined : LookupListDtoFromJSON(json['einrichtungstraeger']),
         'einrichtungstraegerSchulen': json['einrichtungstraegerSchulen'] == null ? undefined : LookupListDtoFromJSON(json['einrichtungstraegerSchulen']),
         'einrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort': json['einrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort'] == null ? undefined : LookupListDtoFromJSON(json['einrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort']),
@@ -225,6 +230,7 @@ export function LookupListsDtoToJSONTyped(value?: LookupListsDto | null, ignoreD
         'artBaulicheNutzungBauvorhaben': LookupListDtoToJSON(value['artBaulicheNutzungBauvorhaben']),
         'statusInfrastruktureinrichtung': LookupListDtoToJSON(value['statusInfrastruktureinrichtung']),
         'anlassPlanung': LookupListDtoToJSON(value['anlassPlanung']),
+        'anlassPlanungTagesheim': LookupListDtoToJSON(value['anlassPlanungTagesheim']),
         'einrichtungstraeger': LookupListDtoToJSON(value['einrichtungstraeger']),
         'einrichtungstraegerSchulen': LookupListDtoToJSON(value['einrichtungstraegerSchulen']),
         'einrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort': LookupListDtoToJSON(value['einrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort']),

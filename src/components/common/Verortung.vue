@@ -747,21 +747,24 @@ function mittelschulsprengelGeoDataEaiToMittelschulsprengelBackend(
 }
 
 function flurstueckeToGeoJsonFeature(flurstuecke: Array<FlurstueckDto>): Array<Feature> {
-  return flurstuecke.map((flurstueck: FlurstueckDto) => {
-    return {
-      type: "Feature",
-      geometry: JSON.parse(JSON.stringify(flurstueck.multiPolygon)) as MultiPolygon,
-      properties: {
-        nummer: flurstueck.nummer,
-        zaehler: flurstueck.zaehler,
-        nenner: flurstueck.nenner,
-        eigentumsart: flurstueck.eigentumsart,
-        eigentumsartBedeutung: flurstueck.eigentumsartBedeutung,
-        flaecheQm: flurstueck.flaecheQm,
-        nummerGemarkung: flurstueck.gemarkungNummer,
-      },
-    };
-  });
+  // Flurstücke ohne geometry werden gefiltert, um ein JSON.parse(JSON.stringify(undefined)) zu vermeiden
+  return flurstuecke
+    .filter((f) => !_.isNil(f.multiPolygon))
+    .map((flurstueck: FlurstueckDto) => {
+      return {
+        type: "Feature",
+        geometry: JSON.parse(JSON.stringify(flurstueck.multiPolygon)) as MultiPolygon,
+        properties: {
+          nummer: flurstueck.nummer,
+          zaehler: flurstueck.zaehler,
+          nenner: flurstueck.nenner,
+          eigentumsart: flurstueck.eigentumsart,
+          eigentumsartBedeutung: flurstueck.eigentumsartBedeutung,
+          flaecheQm: flurstueck.flaecheQm,
+          nummerGemarkung: flurstueck.gemarkungNummer,
+        },
+      };
+    });
 }
 
 function removeChipGrundschulsprengel(nummer: number | undefined) {

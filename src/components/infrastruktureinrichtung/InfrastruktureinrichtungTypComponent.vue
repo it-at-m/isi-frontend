@@ -106,7 +106,7 @@ const {
 const infrastruktureinrichtungArt = ref<string>("UNSPECIFIED");
 const artToTypKeys: Record<string, string[]> = {
   KINDERTAGESBETREUUNG: ["UNSPECIFIED", "HAUS_FUER_KINDER", "KINDERKRIPPE", "KINDERGARTEN", "HORT"],
-  GANZTAGSBETREUUNG_GRUNDSCHULKINDER: ["UNSPECIFIED", "HAUS_FUER_KINDER", "HORT"],
+  GANZTAGSBETREUUNG_GRUNDSCHULKINDER: ["UNSPECIFIED", "HAUS_FUER_KINDER", "HORT", "TAGESHEIM"],
   SCHULEN: ["UNSPECIFIED", "GRUNDSCHULE", "MITTELSCHULE"],
   SOZIALE_EINRICHTUNGEN: ["UNSPECIFIED", "NACHBARSCHAFTSTREFF"],
   UNSPECIFIED: [InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Unspecified],
@@ -175,6 +175,7 @@ function infrastruktureinrichtungTypByPermission(): LookupEntryDto[] {
         infrastruktureinrichtungTyp.key === InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten ||
         infrastruktureinrichtungTyp.key === InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder ||
         infrastruktureinrichtungTyp.key === InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Hort ||
+        infrastruktureinrichtungTyp.key === InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Tagesheim ||
         infrastruktureinrichtungTyp.key === InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Unspecified,
     );
   }
@@ -186,7 +187,8 @@ function infrastruktureinrichtungTypByPermission(): LookupEntryDto[] {
       infrastruktureinrichtungTyp.key !== InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe &&
       infrastruktureinrichtungTyp.key !== InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten &&
       infrastruktureinrichtungTyp.key !== InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder &&
-      infrastruktureinrichtungTyp.key !== InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Hort,
+      infrastruktureinrichtungTyp.key !== InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Hort &&
+      infrastruktureinrichtungTyp.key !== InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Tagesheim,
   );
 }
 

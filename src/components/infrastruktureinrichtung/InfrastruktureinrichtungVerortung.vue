@@ -656,7 +656,10 @@ function flurstueckGeoDataEaiToFlurstueckBackend(flurstueckGeoDataEai: FeatureDt
     eigentumsart: flurstueckGeoDataEai.properties?.eigentumsart,
     eigentumsartBedeutung: flurstueckGeoDataEai.properties?.eigentumsartBedeutung,
     gemarkungNummer: flurstueckGeoDataEai.properties?.gemarkung,
-    multiPolygon: JSON.parse(JSON.stringify(flurstueckGeoDataEai.geometry)) as MultiPolygonGeometryDtoBackend,
+    multiPolygon:
+      flurstueckGeoDataEai.geometry == null
+        ? undefined
+        : (JSON.parse(JSON.stringify(flurstueckGeoDataEai.geometry)) as MultiPolygonGeometryDtoBackend),
   };
 }
 

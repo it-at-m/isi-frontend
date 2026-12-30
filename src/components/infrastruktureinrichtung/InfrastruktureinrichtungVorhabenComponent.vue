@@ -54,6 +54,7 @@ async function fetchBauvorhaben(): Promise<void> {
     selectGsNachmittagBetreuung: false,
     selectHausFuerKinder: false,
     selectHort: false,
+    selectTagesheim: false,
     selectKindergarten: false,
     selectKinderkrippe: false,
     selectMittelschule: false,

@@ -17,6 +17,7 @@ class SearchQueryAndSortingModel {
       this.selectGsNachmittagBetreuung &&
       this.selectHausFuerKinder &&
       this.selectHort &&
+      this.selectTagesheim &&
       this.selectKinderkrippe &&
       this.selectKindergarten &&
       this.selectMittelschule &&
@@ -34,6 +35,7 @@ class SearchQueryAndSortingModel {
       !this.selectGsNachmittagBetreuung &&
       !this.selectHausFuerKinder &&
       !this.selectHort &&
+      !this.selectTagesheim &&
       !this.selectKinderkrippe &&
       !this.selectKindergarten &&
       !this.selectMittelschule &&

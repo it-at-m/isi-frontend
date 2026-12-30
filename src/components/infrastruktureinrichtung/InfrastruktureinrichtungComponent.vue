@@ -3,17 +3,17 @@
     <infrastruktureinrichtung-name-component
       id="infrastruktureinrichtung_name_component"
       v-model="infrastruktureinrichtung"
-      :is-editable="isEditable"
+      :is-editable="props.isEditable"
     />
     <adresse-component
       id="infrastruktureinrichtung_adresse_component"
       v-model="infrastruktureinrichtung.adresse"
-      :is-editable="isEditable"
+      :is-editable="props.isEditable"
     />
     <infrastruktureinrichtung-verortung
       v-model="infrastruktureinrichtung.verortung"
       :adresse="infrastruktureinrichtung.adresse"
-      :is-editable="isEditable"
+      :is-editable="props.isEditable"
       @form-changed="formChanged"
     />
     <field-group-card>
@@ -25,7 +25,7 @@
           <infrastruktureinrichtung-status-component
             id="infrastruktureinrichtung_status_component"
             v-model="infrastruktureinrichtung"
-            :is-editable="isEditable"
+            :is-editable="props.isEditable"
           />
         </v-col>
         <v-col
@@ -35,7 +35,7 @@
           <infrastruktureinrichtung-anlass-planung-component
             id="infrastruktureinrichtung_anlass_planung_component"
             v-model="infrastruktureinrichtung"
-            :is-editable="isEditable"
+            :is-editable="props.isEditable"
           />
         </v-col>
         <v-col
@@ -45,7 +45,7 @@
           <infrastruktureinrichtung-fertigstellungsjahr-component
             id="infrastruktureinrichtung_fertigstellungsjahr_component"
             v-model="infrastruktureinrichtung"
-            :is-editable="isEditable"
+            :is-editable="props.isEditable"
           />
         </v-col>
         <v-col
@@ -56,7 +56,7 @@
           <infrastruktureinrichtung-fertigstellungsmonat-component
             id="infrastruktureinrichtung_fertigstellungsmonat_component"
             v-model="infrastruktureinrichtung"
-            :is-editable="isEditable"
+            :is-editable="props.isEditable"
           />
         </v-col>
         <v-col
@@ -66,7 +66,7 @@
           <infrastruktureinrichtung-vorhaben-component
             id="infrastruktureinrichtung_bauvorhaben_component"
             v-model="infrastruktureinrichtung"
-            :is-editable="isEditable"
+            :is-editable="props.isEditable"
           />
         </v-col>
         <v-col
@@ -77,7 +77,7 @@
           <infrastruktureinrichtung-kibig-web-id-component
             id="infrastruktureinrichtung_kibig_web_id_component"
             v-model="infrastruktureinrichtung"
-            :is-editable="isEditable"
+            :is-editable="props.isEditable"
           />
         </v-col>
       </v-row>
@@ -90,7 +90,7 @@
           <infrastruktureinrichtung-sobon-relevant-component
             id="infrastruktureinrichtung_sobon_relevant_component"
             v-model="infrastruktureinrichtung"
-            :is-editable="isEditable"
+            :is-editable="props.isEditable"
           />
         </v-col>
         <v-col
@@ -99,7 +99,7 @@
         >
         </v-col>
       </v-row>
-      <v-row justify="center">
+      <v-row justify="start">
         <v-col
           v-if="muenchnerKitafoerderungVisible"
           cols="12"
@@ -108,7 +108,7 @@
           <infrastruktureinrichtung-muenchner-kitafoerderung-component
             id="infrastruktureinrichtung_muenchner_kitafoerderung_component"
             v-model="infrastruktureinrichtung"
-            :is-editable="isEditable"
+            :is-editable="props.isEditable"
           />
         </v-col>
         <v-col
@@ -119,7 +119,7 @@
           <infrastruktureinrichtung-mini-kita-component
             id="infrastruktureinrichtung_mini_kita_component"
             v-model="infrastruktureinrichtung"
-            :is-editable="isEditable"
+            :is-editable="props.isEditable"
           />
         </v-col>
         <v-col
@@ -130,7 +130,7 @@
           <infrastruktureinrichtung-integrationseinrichtung-component
             id="infrastruktureinrichtung_integrationseinrichtung_component"
             v-model="infrastruktureinrichtung"
-            :is-editable="isEditable"
+            :is-editable="props.isEditable"
           />
         </v-col>
         <v-col
@@ -141,7 +141,7 @@
           <infrastruktureinrichtung-kitz-component
             id="infrastruktureinrichtung_kitz_component"
             v-model="infrastruktureinrichtung"
-            :is-editable="isEditable"
+            :is-editable="props.isEditable"
           />
         </v-col>
         <v-col
@@ -152,16 +152,15 @@
           <infrastruktureinrichtung-regionalhort-component
             id="infrastruktureinrichtung_regionalhort_component"
             v-model="infrastruktureinrichtung"
-            :is-editable="isEditable"
+            :is-editable="props.isEditable"
           />
         </v-col>
-        <!-- Auffüllen mit zusätzlicher leerer Spalte, damit die Checkboxen linksbündig angeordnet sind -->
+        <!-- Auffüllen mit zusätzlichen leeren Spalten, damit die Checkboxen linksbündig angeordnet sind -->
         <v-col
-          v-if="!kitzVisible"
+          v-if="fillerMd > 0"
           cols="12"
-          md="3"
-        >
-        </v-col>
+          :md="fillerMd"
+        />
       </v-row>
       <v-row justify="center">
         <v-col
@@ -173,7 +172,7 @@
             v-model="infrastruktureinrichtung"
             :einrichtungstraeger-list="einrichtungstraegerList"
             :is-einrichtungstraeger-required="isEinrichtungstraegerRequired"
-            :is-editable="isEditable"
+            :is-editable="props.isEditable"
           />
         </v-col>
       </v-row>
@@ -182,7 +181,7 @@
 </template>
 
 <script setup lang="ts">
-import { watch, computed } from "vue";
+import { computed } from "vue";
 import InfrastruktureinrichtungModel from "@/types/model/infrastruktureinrichtung/InfrastruktureinrichtungModel";
 import FieldGroupCard from "@/components/common/FieldGroupCard.vue";
 import InfrastruktureinrichtungNameComponent from "./InfrastruktureinrichtungNameComponent.vue";
@@ -210,50 +209,63 @@ interface Props {
 
 const { formChanged } = useSaveLeave();
 const lookupStore = useLookupStore();
-withDefaults(defineProps<Props>(), { isEditable: false });
+const props = withDefaults(defineProps<Props>(), {
+  isEditable: false,
+});
 const infrastruktureinrichtung = defineModel<InfrastruktureinrichtungModel>({ required: true });
-const emit = defineEmits(["update:modelValue"]);
 
-watch(
-  () => infrastruktureinrichtung.value.verortung,
-  () => {
-    emit("update:modelValue", infrastruktureinrichtung.value);
-  },
-  { immediate: true, deep: true },
-);
-
-const isEinrichtungstraegerRequired = computed(() => false);
+const isEinrichtungstraegerRequired = false;
 const einrichtungstraegerList = computed(() => lookupStore.einrichtungstraeger);
 const isKinderkrippeOrKindergartenOrHausFuerKinder = computed(
   () =>
-    infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
+    infrastruktureinrichtung.value.infrastruktureinrichtungTyp ===
       InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe ||
-    infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
+    infrastruktureinrichtung.value.infrastruktureinrichtungTyp ===
       InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten ||
-    infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
+    infrastruktureinrichtung.value.infrastruktureinrichtungTyp ===
       InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder,
 );
 const isKinderkrippeOrKindergartenOrHausFuerKinderHort = computed(
   () =>
     isKinderkrippeOrKindergartenOrHausFuerKinder.value ||
-    infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
+    infrastruktureinrichtung.value.infrastruktureinrichtungTyp ===
       InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Hort,
+);
+const isKinderkrippeOrKindergartenOrHausFuerKinderHortTagesheim = computed(
+  () =>
+    isKinderkrippeOrKindergartenOrHausFuerKinderHort.value ||
+    infrastruktureinrichtung.value.infrastruktureinrichtungTyp ===
+      InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Tagesheim,
 );
 const kitzVisible = computed(
   () =>
-    infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
+    infrastruktureinrichtung.value.infrastruktureinrichtungTyp ===
     InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder,
 );
 const regionalhortVisible = computed(
   () =>
-    infrastruktureinrichtung.value?.infrastruktureinrichtungTyp ===
+    infrastruktureinrichtung.value.infrastruktureinrichtungTyp ===
     InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Hort,
 );
-const einrichtungstraegerVisible = computed(() => !isKinderkrippeOrKindergartenOrHausFuerKinderHort.value);
-const fertigstellungsmonatVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
+const einrichtungstraegerVisible = computed(() => !isKinderkrippeOrKindergartenOrHausFuerKinderHortTagesheim.value);
+const fertigstellungsmonatVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHortTagesheim;
 const sobonRelevantVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
 const muenchnerKitafoerderungVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
-const kibigWebIdVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
+const kibigWebIdVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHortTagesheim;
 const miniKitaVisible = isKinderkrippeOrKindergartenOrHausFuerKinder;
-const integrationseinrichtungVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHort;
+const integrationseinrichtungVisible = isKinderkrippeOrKindergartenOrHausFuerKinderHortTagesheim;
+
+const anzahlCheckboxSpalten = computed(() => {
+  return [
+    muenchnerKitafoerderungVisible.value,
+    miniKitaVisible.value,
+    integrationseinrichtungVisible.value,
+    kitzVisible.value,
+    regionalhortVisible.value,
+  ].filter(Boolean).length;
+});
+
+const fillerMd = computed(() => {
+  return Math.max(0, 12 - anzahlCheckboxSpalten.value * 3);
+});
 </script>

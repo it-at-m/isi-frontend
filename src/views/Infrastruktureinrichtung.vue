@@ -46,6 +46,13 @@
           v-model="infrastruktureinrichtung"
           :is-editable="isEditable"
         />
+        <tagesheim-component
+          v-if="isTagesheim"
+          id="infrastruktureinrichtung_tagesheim_component"
+          ref="tagesheimComponent"
+          v-model="infrastruktureinrichtung"
+          :is-editable="isEditable"
+        />
         <gs-nachmittag-betreuung-component
           v-if="isGsNachmittagBetreuung"
           id="infrastruktureinrichtung_gsNachmittagBetreuung_component"
@@ -180,6 +187,7 @@ import {
   type GsNachmittagBetreuungDto,
   type HausFuerKinderDto,
   type HortDto,
+  type TagesheimDto,
   type InfrastruktureinrichtungDto,
   type NachbarschaftstreffDto,
   InfrastruktureinrichtungDtoStatusEnum,
@@ -194,6 +202,7 @@ import GrundschuleComponent from "@/components/infrastruktureinrichtung/Grundsch
 import GsNachmittagBetreuungComponent from "@/components/infrastruktureinrichtung/GsNachmittagBetreuungComponent.vue";
 import HausFuerKinderComponent from "@/components/infrastruktureinrichtung/HausFuerKinderComponent.vue";
 import HortComponent from "@/components/infrastruktureinrichtung/HortComponent.vue";
+import TagesheimComponent from "@/components/infrastruktureinrichtung/TagesheimComponent.vue";
 import InfrastruktureinrichtungComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungComponent.vue";
 import InfrastruktureinrichtungTypComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungTypComponent.vue";
 import KindergartenComponent from "@/components/infrastruktureinrichtung/KindergartenComponent.vue";
@@ -205,6 +214,7 @@ import GrundschuleModel from "@/types/model/infrastruktureinrichtung/Grundschule
 import GsNachmittagBetreuungModel from "@/types/model/infrastruktureinrichtung/GsNachmittagBetreuungModel";
 import HausFuerKinderModel from "@/types/model/infrastruktureinrichtung/HausFuerKinderModel";
 import HortModel from "@/types/model/infrastruktureinrichtung/HortModel";
+import TagesheimModel from "@/types/model/infrastruktureinrichtung/TagesheimModel";
 import KindergartenModel from "@/types/model/infrastruktureinrichtung/KindergartenModel";
 import KinderkrippeModel from "@/types/model/infrastruktureinrichtung/KinderkrippeModel";
 import MittelschuleModel from "@/types/model/infrastruktureinrichtung/MittelschuleModel";
@@ -215,6 +225,7 @@ import {
   createGsNachmittagBetreuungDto,
   createHausFuerKinderDto,
   createHortDto,
+  createTagesheimDto,
   createInfrastruktureinrichtungDto,
   createKindergartenDto,
   createKinderkrippeDto,
@@ -235,6 +246,7 @@ import {
   findFaultInKindergartenForSave,
   findFaultInHausFuerKinderForSave,
   findFaultInHortForSave,
+  findFaultInTagesheimForSave,
   findFaultInGsNachmittagBetreuungForSave,
   findFaultInGrundschuleForSave,
   findFaultInMittelschuleForSave,
@@ -368,6 +380,13 @@ const isHort = computed(() => {
   );
 });
 
+const isTagesheim = computed(() => {
+  return (
+    infrastruktureinrichtung.value.infrastruktureinrichtungTyp ===
+    InfrastruktureinrichtungSearchResultDtoInfrastruktureinrichtungTypEnum.Tagesheim
+  );
+});
+
 const isGsNachmittagBetreuung = computed(() => {
   return (
     infrastruktureinrichtung.value.infrastruktureinrichtungTyp ===
@@ -451,6 +470,8 @@ function validateInfrastruktureinrichtung(infrastruktureinrichtung: Infrastruktu
       return findFaultInHausFuerKinderForSave(infrastruktureinrichtung as HausFuerKinderDto);
     case InfrastruktureinrichtungSearchResultDtoInfrastruktureinrichtungTypEnum.Hort:
       return findFaultInHortForSave(infrastruktureinrichtung as HortDto);
+    case InfrastruktureinrichtungSearchResultDtoInfrastruktureinrichtungTypEnum.Tagesheim:
+      return findFaultInTagesheimForSave(infrastruktureinrichtung as TagesheimDto);
     case InfrastruktureinrichtungSearchResultDtoInfrastruktureinrichtungTypEnum.GsNachmittagBetreuung:
       return findFaultInGsNachmittagBetreuungForSave(infrastruktureinrichtung as GsNachmittagBetreuungDto);
     case InfrastruktureinrichtungSearchResultDtoInfrastruktureinrichtungTypEnum.Grundschule:
@@ -471,6 +492,7 @@ function getModelOfNewDtoForInfrastruktureinrichtungTyp(
   | KindergartenModel
   | HausFuerKinderModel
   | HortModel
+  | TagesheimModel
   | GsNachmittagBetreuungModel
   | GrundschuleModel
   | MittelschuleModel
@@ -485,6 +507,8 @@ function getModelOfNewDtoForInfrastruktureinrichtungTyp(
       return new HausFuerKinderModel(createHausFuerKinderDto());
     case InfrastruktureinrichtungSearchResultDtoInfrastruktureinrichtungTypEnum.Hort:
       return new HortModel(createHortDto());
+    case InfrastruktureinrichtungSearchResultDtoInfrastruktureinrichtungTypEnum.Tagesheim:
+      return new TagesheimModel(createTagesheimDto());
     case InfrastruktureinrichtungSearchResultDtoInfrastruktureinrichtungTypEnum.GsNachmittagBetreuung:
       return new GsNachmittagBetreuungModel(createGsNachmittagBetreuungDto());
     case InfrastruktureinrichtungSearchResultDtoInfrastruktureinrichtungTypEnum.Grundschule:
@@ -511,6 +535,7 @@ async function saveInfrastruktureinrichtung(): Promise<void> {
             case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten:
             case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder:
             case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Hort:
+            case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Tagesheim:
               savedInfrastruktureinrichtung = await createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(
                 infrastruktureinrichtung.value,
               );
@@ -532,6 +557,7 @@ async function saveInfrastruktureinrichtung(): Promise<void> {
             case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten:
             case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder:
             case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Hort:
+            case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Tagesheim:
               savedInfrastruktureinrichtung = await updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(
                 infrastruktureinrichtung.value,
               );
@@ -563,6 +589,7 @@ async function deleteInfrastruktureinrichtung(): Promise<void> {
       case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten:
       case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder:
       case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Hort:
+      case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Tagesheim:
         await deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById(infrastruktureinrichtungId);
         break;
       case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Nachbarschaftstreff:

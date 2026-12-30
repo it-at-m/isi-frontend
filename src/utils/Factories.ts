@@ -29,6 +29,7 @@ import {
   KindergartenDto,
   HausFuerKinderDto,
   HortDto,
+  TagesheimDto,
   GsNachmittagBetreuungDto,
   SchuleDto,
   GrundschuleDto,
@@ -47,6 +48,7 @@ import {
   InfrastruktureinrichtungDtoAnlassPlanungEnum,
   KinderkrippeDtoEinrichtungstraegerEnum,
   HortDtoEinrichtungstraegerEnum,
+  TagesheimDtoEinrichtungstraegerEnum,
 } from "@/api/api-client/isi-backend";
 import {
   // dreiwertiges Boolean
@@ -108,6 +110,7 @@ export function createSearchQueryAndSortingModel(): SearchQueryAndSortingModel {
     selectGsNachmittagBetreuung: true,
     selectHausFuerKinder: true,
     selectHort: true,
+    selectTagesheim: true,
     selectKindergarten: true,
     selectKinderkrippe: true,
     selectMittelschule: true,
@@ -842,6 +845,40 @@ export function createHortDto(): HortDto {
     belegungIntegrationsplaetzeHort: Number.NaN,
     linkKePlus: "",
     verteilungGrundschulsprengel: [],
+  };
+}
+
+/**
+ * TagesheimDto
+ */
+export function createTagesheimDto(): TagesheimDto {
+  return {
+    id: "",
+    createdDateTime: undefined,
+    lastModifiedDateTime: undefined,
+    bearbeitendePerson: undefined,
+    infrastruktureinrichtungTyp: InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Tagesheim,
+    lfdNr: undefined,
+    bauvorhaben: undefined,
+    adresse: createAdresseDto(),
+    verortung: undefined,
+    nameEinrichtung: "",
+    fertigstellungsjahr: undefined,
+    fertigstellungsmonat: undefined,
+    status: InfrastruktureinrichtungDtoStatusEnum.Unspecified,
+    anlassPlanung: InfrastruktureinrichtungDtoAnlassPlanungEnum.Unspecified,
+    einrichtungstraeger: TagesheimDtoEinrichtungstraegerEnum.StaedtischeEinrichtung,
+    integrationseinrichtung: false,
+    gesamtplaetzeNachBE: Number.NaN,
+    tagesheimplaetzeNachBE: Number.NaN,
+    sollBelegungTagesheimplaetzeKePlus: Number.NaN,
+    sollBelegungTagesheimplaetze: Number.NaN,
+    belegungTagesheimplaetze: Number.NaN,
+    ueberregionaleTagesheimplaetze: Number.NaN,
+    integrationsplaetzeTagesheimKePlus: Number.NaN,
+    integrationsplaetzeTagesheim: Number.NaN,
+    belegungIntegrationsplaetzeTagesheim: Number.NaN,
+    linkKePlus: "",
   };
 }
 
