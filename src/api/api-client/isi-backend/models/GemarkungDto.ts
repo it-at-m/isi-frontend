@@ -49,7 +49,7 @@ export interface GemarkungDto {
     /**
      * 
      */
-    multiPolygon: MultiPolygonGeometryDto;
+    multiPolygon?: MultiPolygonGeometryDto;
 }
 
 /**
@@ -57,7 +57,6 @@ export interface GemarkungDto {
  */
 export function instanceOfGemarkungDto(value: object): value is GemarkungDto {
     if (!('flurstuecke' in value) || value['flurstuecke'] === undefined) return false;
-    if (!('multiPolygon' in value) || value['multiPolygon'] === undefined) return false;
     return true;
 }
 
@@ -74,7 +73,7 @@ export function GemarkungDtoFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'nummer': json['nummer'] == null ? undefined : json['nummer'],
         'name': json['name'] == null ? undefined : json['name'],
         'flurstuecke': (new Set((json['flurstuecke'] as Array<any>).map(FlurstueckDtoFromJSON))),
-        'multiPolygon': MultiPolygonGeometryDtoFromJSON(json['multiPolygon']),
+        'multiPolygon': json['multiPolygon'] == null ? undefined : MultiPolygonGeometryDtoFromJSON(json['multiPolygon']),
     };
 }
 

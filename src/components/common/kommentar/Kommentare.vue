@@ -142,6 +142,7 @@ async function saveKommentar(
           case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe:
           case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten:
           case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder:
+          case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Hort:
             savedKommentar =
               await kommentarApi.createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(kommentar);
             break;
@@ -167,6 +168,7 @@ async function saveKommentar(
           case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe:
           case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten:
           case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder:
+          case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Hort:
             savedKommentar =
               await kommentarApi.updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(kommentar);
             break;
@@ -222,6 +224,7 @@ async function deleteKommentar(
         case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe:
         case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten:
         case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder:
+        case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Hort:
           await kommentarApi.deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(kommentar.id);
           break;
         case InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Nachbarschaftstreff:

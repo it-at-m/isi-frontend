@@ -47,6 +47,7 @@ describe("RouterUtil.spec.ts", () => {
     model.selectGrundschule = false;
     model.selectGsNachmittagBetreuung = false;
     model.selectHausFuerKinder = false;
+    model.selectHort = false;
     model.selectKindergarten = false;
     model.selectKinderkrippe = false;
     model.selectMittelschule = false;

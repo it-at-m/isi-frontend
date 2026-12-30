@@ -38,14 +38,13 @@ export interface ViertelDto {
     /**
      * 
      */
-    multiPolygon: MultiPolygonGeometryDto;
+    multiPolygon?: MultiPolygonGeometryDto;
 }
 
 /**
  * Check if a given object implements the ViertelDto interface.
  */
 export function instanceOfViertelDto(value: object): value is ViertelDto {
-    if (!('multiPolygon' in value) || value['multiPolygon'] === undefined) return false;
     return true;
 }
 
@@ -61,7 +60,7 @@ export function ViertelDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         
         'nummer': json['nummer'] == null ? undefined : json['nummer'],
         'flaecheQm': json['flaecheQm'] == null ? undefined : json['flaecheQm'],
-        'multiPolygon': MultiPolygonGeometryDtoFromJSON(json['multiPolygon']),
+        'multiPolygon': json['multiPolygon'] == null ? undefined : MultiPolygonGeometryDtoFromJSON(json['multiPolygon']),
     };
 }
 

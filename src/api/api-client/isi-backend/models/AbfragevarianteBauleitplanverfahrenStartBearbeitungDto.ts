@@ -75,7 +75,7 @@ export interface AbfragevarianteBauleitplanverfahrenStartBearbeitungDto {
     /**
      * 
      */
-    planart: Array<AbfragevarianteBauleitplanverfahrenStartBearbeitungDtoPlanartEnum>;
+    planart?: Array<AbfragevarianteBauleitplanverfahrenStartBearbeitungDtoPlanartEnum>;
     /**
      * 
      */
@@ -83,7 +83,7 @@ export interface AbfragevarianteBauleitplanverfahrenStartBearbeitungDto {
     /**
      * 
      */
-    realisierungVon: number;
+    realisierungVon?: number;
     /**
      * 
      */
@@ -143,7 +143,7 @@ export interface AbfragevarianteBauleitplanverfahrenStartBearbeitungDto {
     /**
      * 
      */
-    bauabschnitte: Array<BauabschnittDto>;
+    bauabschnitte?: Array<BauabschnittDto>;
     /**
      * 
      */
@@ -227,11 +227,8 @@ export type AbfragevarianteBauleitplanverfahrenStartBearbeitungDtoSobonOrientier
 export function instanceOfAbfragevarianteBauleitplanverfahrenStartBearbeitungDto(value: object): value is AbfragevarianteBauleitplanverfahrenStartBearbeitungDto {
     if (!('abfragevariantenNr' in value) || value['abfragevariantenNr'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
-    if (!('planart' in value) || value['planart'] === undefined) return false;
-    if (!('realisierungVon' in value) || value['realisierungVon'] === undefined) return false;
     if (!('gfWohnenSonderwohnformen' in value) || value['gfWohnenSonderwohnformen'] === undefined) return false;
     if (!('weSonderwohnformen' in value) || value['weSonderwohnformen'] === undefined) return false;
-    if (!('bauabschnitte' in value) || value['bauabschnitte'] === undefined) return false;
     if (!('sobonOrientierungswertJahrPlanungsursaechlich' in value) || value['sobonOrientierungswertJahrPlanungsursaechlich'] === undefined) return false;
     if (!('stammdatenGueltigAb' in value) || value['stammdatenGueltigAb'] === undefined) return false;
     return true;
@@ -253,9 +250,9 @@ export function AbfragevarianteBauleitplanverfahrenStartBearbeitungDtoFromJSONTy
         'abfragevariantenNr': json['abfragevariantenNr'],
         'name': json['name'],
         'satzungsbeschluss': json['satzungsbeschluss'] == null ? undefined : (parseDate(json['satzungsbeschluss'])),
-        'planart': json['planart'],
+        'planart': json['planart'] == null ? undefined : json['planart'],
         'planartFreieEingabe': json['planartFreieEingabe'] == null ? undefined : json['planartFreieEingabe'],
-        'realisierungVon': json['realisierungVon'],
+        'realisierungVon': json['realisierungVon'] == null ? undefined : json['realisierungVon'],
         'gfWohnenGesamt': json['gfWohnenGesamt'] == null ? undefined : json['gfWohnenGesamt'],
         'gfWohnenSobonUrsaechlich': json['gfWohnenSobonUrsaechlich'] == null ? undefined : json['gfWohnenSobonUrsaechlich'],
         'gfWohnenBestandswohnbaurecht': json['gfWohnenBestandswohnbaurecht'] == null ? undefined : json['gfWohnenBestandswohnbaurecht'],
@@ -270,7 +267,7 @@ export function AbfragevarianteBauleitplanverfahrenStartBearbeitungDtoFromJSONTy
         'weSeniorinnenWohnen': json['weSeniorinnenWohnen'] == null ? undefined : json['weSeniorinnenWohnen'],
         'weWeiteresNichtInfrastrukturrelevantesWohnen': json['weWeiteresNichtInfrastrukturrelevantesWohnen'] == null ? undefined : json['weWeiteresNichtInfrastrukturrelevantesWohnen'],
         'weAnmerkung': json['weAnmerkung'] == null ? undefined : json['weAnmerkung'],
-        'bauabschnitte': ((json['bauabschnitte'] as Array<any>).map(BauabschnittDtoFromJSON)),
+        'bauabschnitte': json['bauabschnitte'] == null ? undefined : ((json['bauabschnitte'] as Array<any>).map(BauabschnittDtoFromJSON)),
         'sobonOrientierungswertJahrPlanungsursaechlich': json['sobonOrientierungswertJahrPlanungsursaechlich'],
         'sobonBerechnung': json['sobonBerechnung'] == null ? undefined : SobonBerechnungDtoFromJSON(json['sobonBerechnung']),
         'stammdatenGueltigAb': (json['stammdatenGueltigAb'] == null ? json['stammdatenGueltigAb'] : parseDate(json['stammdatenGueltigAb'])),
@@ -317,7 +314,7 @@ export function AbfragevarianteBauleitplanverfahrenStartBearbeitungDtoToJSONType
         'weSeniorinnenWohnen': value['weSeniorinnenWohnen'],
         'weWeiteresNichtInfrastrukturrelevantesWohnen': value['weWeiteresNichtInfrastrukturrelevantesWohnen'],
         'weAnmerkung': value['weAnmerkung'],
-        'bauabschnitte': ((value['bauabschnitte'] as Array<any>).map(BauabschnittDtoToJSON)),
+        'bauabschnitte': value['bauabschnitte'] == null ? undefined : ((value['bauabschnitte'] as Array<any>).map(BauabschnittDtoToJSON)),
         'sobonOrientierungswertJahrPlanungsursaechlich': value['sobonOrientierungswertJahrPlanungsursaechlich'],
         'sobonBerechnung': SobonBerechnungDtoToJSON(value['sobonBerechnung']),
         'stammdatenGueltigAb': value['stammdatenGueltigAb'] == null ? value['stammdatenGueltigAb'] : serializeDate(value['stammdatenGueltigAb']),

@@ -124,7 +124,7 @@
           md="6"
         >
           <num-field
-            id="infrastruktureinrichtung_kindergarten_belegung_integrationsplaetze_kindergarten_ke_plus"
+            id="infrastruktureinrichtung_kindergarten_belegung_integrationsplaetze_kindergarten"
             v-model="kindergarten.belegungIntegrationsplaetzeKindergarten"
             label="Belegung Integrationsplätze Kindergarten"
             integer

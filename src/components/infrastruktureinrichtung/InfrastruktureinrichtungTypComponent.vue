@@ -70,7 +70,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import {
   InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum,
   type LookupEntryDto,
@@ -105,8 +105,8 @@ const {
 } = useSecurity();
 const infrastruktureinrichtungArt = ref<string>("UNSPECIFIED");
 const artToTypKeys: Record<string, string[]> = {
-  KINDERTAGESBETREUUNG: ["UNSPECIFIED", "HAUS_FUER_KINDER", "KINDERKRIPPE", "KINDERGARTEN"],
-  GANZTAGSBETREUUNG_GRUNDSCHULKINDER: ["UNSPECIFIED", "HAUS_FUER_KINDER"],
+  KINDERTAGESBETREUUNG: ["UNSPECIFIED", "HAUS_FUER_KINDER", "KINDERKRIPPE", "KINDERGARTEN", "HORT"],
+  GANZTAGSBETREUUNG_GRUNDSCHULKINDER: ["UNSPECIFIED", "HAUS_FUER_KINDER", "HORT"],
   SCHULEN: ["UNSPECIFIED", "GRUNDSCHULE", "MITTELSCHULE"],
   SOZIALE_EINRICHTUNGEN: ["UNSPECIFIED", "NACHBARSCHAFTSTREFF"],
   UNSPECIFIED: [InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Unspecified],
@@ -174,6 +174,7 @@ function infrastruktureinrichtungTypByPermission(): LookupEntryDto[] {
         infrastruktureinrichtungTyp.key === InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe ||
         infrastruktureinrichtungTyp.key === InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten ||
         infrastruktureinrichtungTyp.key === InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder ||
+        infrastruktureinrichtungTyp.key === InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Hort ||
         infrastruktureinrichtungTyp.key === InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Unspecified,
     );
   }
@@ -183,7 +184,9 @@ function infrastruktureinrichtungTypByPermission(): LookupEntryDto[] {
       infrastruktureinrichtungTyp.key !==
         InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Nachbarschaftstreff &&
       infrastruktureinrichtungTyp.key !== InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kinderkrippe &&
-      infrastruktureinrichtungTyp.key !== InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten,
+      infrastruktureinrichtungTyp.key !== InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Kindergarten &&
+      infrastruktureinrichtungTyp.key !== InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.HausFuerKinder &&
+      infrastruktureinrichtungTyp.key !== InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Hort,
   );
 }
 

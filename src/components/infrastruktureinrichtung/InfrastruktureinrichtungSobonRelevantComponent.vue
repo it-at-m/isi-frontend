@@ -21,6 +21,7 @@ import { notUnspecified } from "@/utils/FieldValidationRules";
 import HausFuerKinderModel from "@/types/model/infrastruktureinrichtung/HausFuerKinderModel";
 import KinderkrippeModel from "@/types/model/infrastruktureinrichtung/KinderkrippeModel";
 import KindergartenModel from "@/types/model/infrastruktureinrichtung/KindergartenModel";
+import HortModel from "@/types/model/infrastruktureinrichtung/HortModel";
 interface Props {
   isEditable?: boolean;
 }
@@ -30,7 +31,7 @@ withDefaults(defineProps<Props>(), {
 });
 
 const isSobonRelevant = ref(false);
-const infrastruktureinrichtung = defineModel<KinderkrippeModel | KindergartenModel | HausFuerKinderModel>({
+const infrastruktureinrichtung = defineModel<KinderkrippeModel | KindergartenModel | HausFuerKinderModel | HortModel>({
   required: true,
 });
 

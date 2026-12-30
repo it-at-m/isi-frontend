@@ -4,7 +4,7 @@ All URIs are relative to *http://localhost:8089*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
-| [**utm32ToWgs84**](KoordinatenApi.md#utm32towgs84) | **POST** /utm-to-wgs | Umrechnung UTM32 zu WGS84 |
+| [**utm32ToWgs84**](KoordinatenApi.md#utm32towgs84) | **POST** /utm-to-wgs | Umrechnung UTM32 (EPSG:25832) zu WGS84 |
 | [**wgs84toUtm32**](KoordinatenApi.md#wgs84toutm32) | **POST** /wgs-to-utm | Umrechnung Wgs84 zu UTM |
 
 
@@ -13,7 +13,7 @@ All URIs are relative to *http://localhost:8089*
 
 > Wgs84Dto utm32ToWgs84(utmDto)
 
-Umrechnung UTM32 zu WGS84
+Umrechnung UTM32 (EPSG:25832) zu WGS84
 
 ### Example
 

@@ -235,6 +235,7 @@ function createQuery(searchText: string) {
     selectGrundschule: false,
     selectGsNachmittagBetreuung: false,
     selectHausFuerKinder: false,
+    selectHort: false,
     selectKindergarten: false,
     selectKinderkrippe: false,
     selectMittelschule: false,

@@ -437,6 +437,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK -&gt; Abfrage wurde erfolgreich freigegeben. |  -  |
+| **400** | BAD_REQUEST -&gt; Die Abfrage konnte nicht freigegeben werden, da Pflichtangaben fehlen oder ungültig sind. |  -  |
 | **403** | FORBIDDEN -&gt; Sie haben keine Berechtigung, den Statuswechsel durchzuführen. |  -  |
 | **404** | NOT_FOUND -&gt; Es gibt keine Abfrage mit der ID. |  -  |
 | **409** | CONFLICT -&gt; Die Abfrage konnte aufgrund des aktuellen Status oder des bereits existierenden Abfragenamen nicht freigegeben werden. |  -  |

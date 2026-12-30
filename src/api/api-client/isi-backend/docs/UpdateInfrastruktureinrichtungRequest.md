@@ -65,6 +65,7 @@ Name | Type
 `belegungIntegrationsplaetzeHort` | number
 `linkKePlus` | string
 `verteilungKitaplanungsbereiche` | [Array&lt;PlatzverteilungEintragDto&gt;](PlatzverteilungEintragDto.md)
+`regionalhort` | boolean
 `kooperation` | string
 `kooperationFreieEingabe` | string
 
@@ -134,6 +135,7 @@ const example = {
   "belegungIntegrationsplaetzeHort": null,
   "linkKePlus": null,
   "verteilungKitaplanungsbereiche": null,
+  "regionalhort": null,
   "kooperation": null,
   "kooperationFreieEingabe": null,
 } satisfies UpdateInfrastruktureinrichtungRequest

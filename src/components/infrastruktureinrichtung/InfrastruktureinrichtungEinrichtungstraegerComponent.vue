@@ -51,17 +51,20 @@ import { computed } from "vue";
 import type KinderkrippeModel from "@/types/model/infrastruktureinrichtung/KinderkrippeModel";
 import type KindergartenModel from "@/types/model/infrastruktureinrichtung/KindergartenModel";
 import type HausFuerKinderModel from "@/types/model/infrastruktureinrichtung/HausFuerKinderModel";
+import HortModel from "@/types/model/infrastruktureinrichtung/HortModel";
 import InfrastruktureinrichtungLinkKePlusComponent from "@/components/infrastruktureinrichtung/InfrastruktureinrichtungLinkKePlusComponent.vue";
 
 interface Props {
   isEditable?: boolean;
 }
 withDefaults(defineProps<Props>(), { isEditable: false });
-const infrastruktureinrichtung = defineModel<KinderkrippeModel | KindergartenModel | HausFuerKinderModel>({
+const infrastruktureinrichtung = defineModel<KinderkrippeModel | KindergartenModel | HausFuerKinderModel | HortModel>({
   required: true,
 });
 const lookupStore = useLookupStore();
 const emit = defineEmits(["update:modelValue"]);
 const { formChanged } = useSaveLeave();
-const einrichtungstraegerList = computed(() => lookupStore.einrichtungstraegerKinderkrippeKindergartenHausFuerKinder);
+const einrichtungstraegerList = computed(
+  () => lookupStore.einrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort,
+);
 </script>

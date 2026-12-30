@@ -28,6 +28,7 @@ import {
   KinderkrippeDto,
   KindergartenDto,
   HausFuerKinderDto,
+  HortDto,
   GsNachmittagBetreuungDto,
   SchuleDto,
   GrundschuleDto,
@@ -45,6 +46,7 @@ import {
   SobonBerechnungDto,
   InfrastruktureinrichtungDtoAnlassPlanungEnum,
   KinderkrippeDtoEinrichtungstraegerEnum,
+  HortDtoEinrichtungstraegerEnum,
 } from "@/api/api-client/isi-backend";
 import {
   // dreiwertiges Boolean
@@ -105,6 +107,7 @@ export function createSearchQueryAndSortingModel(): SearchQueryAndSortingModel {
     selectGrundschule: true,
     selectGsNachmittagBetreuung: true,
     selectHausFuerKinder: true,
+    selectHort: true,
     selectKindergarten: true,
     selectKinderkrippe: true,
     selectMittelschule: true,
@@ -799,6 +802,45 @@ export function createHausFuerKinderDto(): HausFuerKinderDto {
     integrationsplaetzeHort: Number.NaN,
     belegungIntegrationsplaetzeHort: Number.NaN,
     verteilungKitaplanungsbereiche: [],
+    verteilungGrundschulsprengel: [],
+  };
+}
+
+/**
+ * HortDto
+ */
+export function createHortDto(): HortDto {
+  return {
+    id: "",
+    createdDateTime: undefined,
+    lastModifiedDateTime: undefined,
+    bearbeitendePerson: undefined,
+    infrastruktureinrichtungTyp: InfrastruktureinrichtungDtoInfrastruktureinrichtungTypEnum.Hort,
+    lfdNr: undefined,
+    bauvorhaben: undefined,
+    adresse: createAdresseDto(),
+    verortung: undefined,
+    nameEinrichtung: "",
+    fertigstellungsjahr: undefined,
+    fertigstellungsmonat: undefined,
+    status: InfrastruktureinrichtungDtoStatusEnum.Unspecified,
+    anlassPlanung: InfrastruktureinrichtungDtoAnlassPlanungEnum.Unspecified,
+    einrichtungstraeger: HortDtoEinrichtungstraegerEnum.Unspecified,
+    sobonRelevant: UncertainBoolean.Unspecified,
+    muenchnerKitafoerderung: false,
+    regionalhort: false,
+    integrationseinrichtung: false,
+    nameTraeger: "",
+    gesamtplaetzeNachBE: Number.NaN,
+    hortplaetzeNachBE: Number.NaN,
+    belegungHortplaetze: Number.NaN,
+    ueberregionaleHortplaetze: Number.NaN,
+    sollBelegungHortplaetzeKePlus: Number.NaN,
+    sollBelegungHortplaetze: Number.NaN,
+    integrationsplaetzeHortKePlus: Number.NaN,
+    integrationsplaetzeHort: Number.NaN,
+    belegungIntegrationsplaetzeHort: Number.NaN,
+    linkKePlus: "",
     verteilungGrundschulsprengel: [],
   };
 }

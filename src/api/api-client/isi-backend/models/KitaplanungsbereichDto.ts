@@ -38,14 +38,13 @@ export interface KitaplanungsbereichDto {
     /**
      * 
      */
-    multiPolygon: MultiPolygonGeometryDto;
+    multiPolygon?: MultiPolygonGeometryDto;
 }
 
 /**
  * Check if a given object implements the KitaplanungsbereichDto interface.
  */
 export function instanceOfKitaplanungsbereichDto(value: object): value is KitaplanungsbereichDto {
-    if (!('multiPolygon' in value) || value['multiPolygon'] === undefined) return false;
     return true;
 }
 
@@ -61,7 +60,7 @@ export function KitaplanungsbereichDtoFromJSONTyped(json: any, ignoreDiscriminat
         
         'kitaPlb': json['kitaPlb'] == null ? undefined : json['kitaPlb'],
         'kitaPlbT': json['kitaPlbT'] == null ? undefined : json['kitaPlbT'],
-        'multiPolygon': MultiPolygonGeometryDtoFromJSON(json['multiPolygon']),
+        'multiPolygon': json['multiPolygon'] == null ? undefined : MultiPolygonGeometryDtoFromJSON(json['multiPolygon']),
     };
 }
 
