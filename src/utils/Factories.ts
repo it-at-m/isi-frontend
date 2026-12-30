@@ -867,7 +867,7 @@ export function createTagesheimDto(): TagesheimDto {
     fertigstellungsmonat: undefined,
     status: InfrastruktureinrichtungDtoStatusEnum.Unspecified,
     anlassPlanung: InfrastruktureinrichtungDtoAnlassPlanungEnum.Unspecified,
-    einrichtungstraeger: KinderkrippeDtoEinrichtungstraegerEnum.StaedtischeEinrichtung,
+    einrichtungstraeger: TagesheimDtoEinrichtungstraegerEnum.StaedtischeEinrichtung,
     integrationseinrichtung: false,
     gesamtplaetzeNachBE: Number.NaN,
     tagesheimplaetzeNachBE: Number.NaN,
