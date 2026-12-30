@@ -87,5 +87,5 @@ const isTagesheim = computed(
 
 const nameTraegerVisible = computed(() => !isTagesheim.value);
 
-const einrichtungstraegerEditable = computed(() => !isTagesheim.value && props.isEditable);
+const einrichtungstraegerEditable = computed(() => (isTagesheim.value ? false : props.isEditable));
 </script>
